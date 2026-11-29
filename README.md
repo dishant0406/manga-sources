@@ -2,7 +2,7 @@
 
 This repo is a **repository of source plugins** for the Akidev manga app. The app has no source of its own: it is a renderer. It reads whatever a definition says, and a definition says which requests to make to a site and how to read the answers.
 
-Nothing in a definition is code. It is one JSON file. The engine that reads it is `desktop/manga` in the code repo (`dishant0406/akidev`, mainly `src/source.rs`, `src/eval.rs` and `src/def.rs`). The reasoning is in that repo's `pipeline/MANGA_PLAN.md`.
+Nothing in a definition is code. It is one JSON file. The engine that reads it is `crates/manga` in the code repo (`dishant0406/akidev`, mainly `src/source.rs`, `src/eval.rs` and `src/def.rs`). The reasoning is in that repo's `pipeline/MANGA_PLAN.md`.
 
 The short version of this file:
 
@@ -16,7 +16,7 @@ The short version of this file:
 ```text
 repo.json              {"name": "..."}: the repository's name
 index.json             the index (generated: see Publishing), what an app reads first
-index.json.sig         optional, a signature over index.json (not used today)
+index.json.sig         not in git: CI makes it when it publishes (see Publishing)
 themes/<id>.json       a base definition for sites that run the same CMS ("theme": true, with a "version")
 sources/<id>.json      a source (the file is named after its id)
 examples/<id>.json     sources used only to test the engine: not in the index
@@ -51,7 +51,7 @@ And only sources that are **legal to read** belong here: a public API that welco
 
 ## Adding this repository to the app
 
-Sources tab, **Add a repository**, paste the address: `github.com/<owner>/<repo>`, or `github.com/<owner>/<repo>/tree/<branch>/<folder>` when the repository is in a folder. The app reads `raw.githubusercontent.com/<owner>/<repo>/<branch>/index.json`. Any other https folder with an `index.json` works too. Plain http is accepted only for this machine, for development.
+The easy way: open `https://app.akidev.live/add?url=https%3A%2F%2Fsources.akidev.live%2Fread%2Fv1%2Findex.json` on a phone with Akidev. It adds the signed list. By hand: Sources tab, **Add a source list**, paste `sources.akidev.live/read/v1/`. Any other address works too, for example `github.com/<owner>/<repo>`, or `github.com/<owner>/<repo>/tree/<branch>/<folder>` when the repository is in a folder. The app reads `raw.githubusercontent.com/<owner>/<repo>/<branch>/index.json`. Any other https folder with an `index.json` works too. Plain http is accepted only for this machine, for development.
 
 Adding installs nothing. The repository page lists its sources, each with **Install** or **Update**. The app checks for newer versions at start.
 
@@ -223,10 +223,10 @@ cp .claude/skills/manga-sources/templates/source-json-api.json sources/my-site.j
 .claude/skills/manga-sources/scripts/check-all.sh
 ```
 
-The scripts are thin wrappers over the engine's command line, `akidev-manga-cli` (in the code repo, `desktop/manga/src/bin/cli.rs`). The raw commands, if you prefer them:
+The scripts are thin wrappers over the engine's command line, `akidev-manga-cli` (in the code repo, `crates/manga/src/bin/cli.rs`). The raw commands, if you prefer them:
 
 ```bash
-cd ../akidev/desktop
+cd ../akidev
 cargo run -p akidev-manga --bin akidev-manga-cli -- check ../../manga-sources/sources/<id>.json ../../manga-sources/fixtures/<id> --themes ../../manga-sources/themes
 cargo run -p akidev-manga --bin akidev-manga-cli -- check ... --bless          # write what the definition returns as the expected answers
 cargo run -p akidev-manga --bin akidev-manga-cli -- run ../../manga-sources/sources/<id>.json popular     # live
@@ -349,7 +349,7 @@ For a site with free titles and paid ones. The `auth` section says how to sign i
 - The app keeps only the session (Keychain on iPhone, Keystore on Android), never the password. Sign-in screen: the source's page, **Account**.
 - Test with made-up accounts: `fixtures.json` calls `sign_in` (with fake `fields`) and `sign_out`. Never `record` a real sign-in: the real tokens would land in the fixtures. Live, set `AKI_AUTH_EMAIL` and `AKI_AUTH_PASSWORD` (`AKI_AUTH_<FIELD ID>`) and `scripts/run-live.sh` signs in first, so nothing is typed on a command line.
 
-**State today:** built and tested in the engine (`desktop/manga/tests/auth.rs` in the code repo), and in the iPhone and Android apps: a source with `auth` shows an **Account** row on its settings page, with a sign-in sheet drawn from `fields`, and the session is kept in the Keychain or the Keystore. An older app ignores `auth` and shows the source signed out. A chapter can say it is locked (`chapters.chapter.locked`): the apps show a lock mark on it while signed out and ask the person to sign in when they tap it. Template: `templates/source-with-login.json`. Worked example: `templates/worked-examples/login/`. Details: `.claude/skills/manga-sources/references/format.md` (auth) and `recipes.md` (recipe 16).
+**State today:** built and tested in the engine (`crates/manga/tests/auth.rs` in the code repo), and in the iPhone and Android apps: a source with `auth` shows an **Account** row on its settings page, with a sign-in sheet drawn from `fields`, and the session is kept in the Keychain or the Keystore. An older app ignores `auth` and shows the source signed out. A chapter can say it is locked (`chapters.chapter.locked`): the apps show a lock mark on it while signed out and ask the person to sign in when they tap it. Template: `templates/source-with-login.json`. Worked example: `templates/worked-examples/login/`. Details: `.claude/skills/manga-sources/references/format.md` (auth) and `recipes.md` (recipe 16).
 
 ### Chains: `prepare` and `vars`
 
@@ -452,15 +452,15 @@ Plainly:
 - **A request to another host, or a method other than GET and POST.**
 - **A filter screen.** Filters are parsed and only passed through to a request's holes.
 
-When something needs a change in the engine, the answer is a change in the code repo, `desktop/manga/src/<file>`. See `.claude/skills/manga-sources/references/engine.md` for which file.
+When something needs a change in the engine, the answer is a change in the code repo, `crates/manga/src/<file>`. See `.claude/skills/manga-sources/references/engine.md` for which file.
 
 ## Publishing
 
 1. Edit or add `sources/<id>.json` (raise its `version`) and `themes/<id>.json`.
 2. Run the checks. `scripts/check-all.sh` runs every definition against its fixtures (and fails when `index.json` is stale). The raw form is `cargo test -p akidev-manga` in the code repo.
 3. Rewrite the index: `scripts/index.sh`, or `cargo run -p akidev-manga --bin akidev-manga-cli -- index manga-sources`. It writes `index.json` with every file's version and SHA-256. Commit it with the rest. An app refuses a file whose hash is not the index's, so a stale index breaks installs, which is why a test guards it.
-4. Optional signing: `akidev-manga-cli keygen secret.key` (keep it out of the repository), then `scripts/index.sh --key secret.key` writes `index.json` with the public key and `index.json.sig`. The app remembers the key the first time a signed repository is added and refuses the repository later if it names a different one (the person removes and re-adds it to trust a new key). Nothing here is signed today.
-5. Push. Apps see the new version at their next start.
+4. Signing happens in CI. The list in git stays unsigned; a push to `main` that passes the checks publishes a signed copy (the public key and `index.json.sig`) to `https://sources.akidev.live/read/v1/`. The secret key is the `MANGA_SIGNING_KEY` repository secret, with a backup outside this repository. The app remembers the key the first time the list is added and refuses a list later if it names a different one, so the key must never change. The upload also needs the `R2_ACCOUNT_ID`, `R2_ACCESS_KEY_ID` and `R2_SECRET_ACCESS_KEY` secrets (a Cloudflare token that can only write the `akidev-sources` bucket).
+5. Push to `main`. CI checks, signs and publishes; apps see the new version at their next start.
 
 ### The index
 
@@ -502,4 +502,4 @@ Fixtures written by hand: `madara-example` (to look like Madara's markup) and `m
 | Versions, the index, signing, CI | `.claude/skills/manga-sources/references/publishing.md` |
 | What the engine does and cannot do | `.claude/skills/manga-sources/references/engine.md` |
 | Why it is built this way | the code repo's `pipeline/MANGA_PLAN.md` and `pipeline/MANGA_SOURCES_PORT_PLAN.md` |
-| The engine itself | the code repo's `desktop/manga/src/` (`def.rs`, `source.rs`, `eval.rs`) |
+| The engine itself | the code repo's `crates/manga/src/` (`def.rs`, `source.rs`, `eval.rs`) |

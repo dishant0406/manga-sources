@@ -1,9 +1,19 @@
 name: check
 
+# Every push and pull request replays each definition against its recorded pages.
+# A push to main that passes also publishes the signed list to https://sources.akidev.live/read/v1/
+# (a Cloudflare R2 bucket), which is what the "Add Akidev sources" link in the app adds.
+
 on:
   push:
     branches: [main]
   pull_request:
+  workflow_dispatch:
+
+# Two publishes must never upload at the same time.
+concurrency:
+  group: publish
+  cancel-in-progress: false
 
 jobs:
   definitions:
@@ -20,16 +30,16 @@ jobs:
       - uses: dtolnay/rust-toolchain@stable
       - uses: Swatinem/rust-cache@v2
         with:
-          workspaces: akidev/desktop
+          workspaces: akidev
 
       - name: Build the checker
-        working-directory: akidev/desktop
+        working-directory: akidev
         run: cargo build --release -p akidev-manga --bin akidev-manga-cli
 
       - name: Every definition reads its recorded fixtures
         run: |
           set -euo pipefail
-          cli="$PWD/akidev/desktop/target/release/akidev-manga-cli"
+          cli="$PWD/akidev/target/release/akidev-manga-cli"
           for def in sources/*.json examples/*.json; do
             id="$(basename "$def" .json)"
             "$cli" check "$def" "fixtures/$id" --themes themes
@@ -38,7 +48,7 @@ jobs:
       - name: The committed index is what the CLI would write
         run: |
           set -euo pipefail
-          cli="$PWD/akidev/desktop/target/release/akidev-manga-cli"
+          cli="$PWD/akidev/target/release/akidev-manga-cli"
           cp index.json /tmp/index.committed.json
           "$cli" index .
           if ! diff -q /tmp/index.committed.json index.json >/dev/null; then
@@ -46,3 +56,40 @@ jobs:
             diff /tmp/index.committed.json index.json || true
             exit 1
           fi
+
+      # The list in git stays unsigned. The published copy is built from the same files and signed with
+      # MANGA_SIGNING_KEY, so the app can tell if the list ever changes hands.
+      - name: Publish the signed list
+        if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+        env:
+          MANGA_SIGNING_KEY: ${{ secrets.MANGA_SIGNING_KEY }}
+          AWS_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
+          AWS_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY }}
+          R2_ACCOUNT_ID: ${{ secrets.R2_ACCOUNT_ID }}
+          AWS_DEFAULT_REGION: auto
+          # R2 does not take the newer checksum headers.
+          AWS_REQUEST_CHECKSUM_CALCULATION: when_required
+          AWS_RESPONSE_CHECKSUM_VALIDATION: when_required
+        run: |
+          set -euo pipefail
+          cli="$PWD/akidev/target/release/akidev-manga-cli"
+          out="$(mktemp -d)"
+          cp -r repo.json sources themes "$out"/
+          key="$(mktemp)"
+          printf %s "$MANGA_SIGNING_KEY" > "$key"
+          "$cli" index "$out" --key "$key"
+          rm -f "$key"
+
+          endpoint="https://$R2_ACCOUNT_ID.r2.cloudflarestorage.com"
+          dest="s3://akidev-sources/read/v1"
+          upload="--endpoint-url $endpoint --cache-control public,max-age=60"
+          # Files first, then the signature, then the index that names them.
+          for folder in sources themes; do
+            aws s3 sync "$out/$folder" "$dest/$folder" --delete --content-type application/json $upload
+          done
+          aws s3 cp "$out/index.json.sig" "$dest/index.json.sig" --content-type text/plain $upload
+          aws s3 cp "$out/index.json" "$dest/index.json" --content-type application/json $upload
+
+          # What readers get is what was just signed.
+          curl -fsS "https://sources.akidev.live/read/v1/index.json" | cmp - "$out/index.json"
+          curl -fsS "https://sources.akidev.live/read/v1/index.json.sig" | cmp - "$out/index.json.sig"
