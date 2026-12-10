@@ -1,0 +1,247 @@
+{
+  "schema": 1,
+  "id": "mangadot",
+  "name": "MangaDot",
+  "version": 1,
+  "lang": [
+    "en"
+  ],
+  "nsfw": true,
+  "base_url": "https://mangadot.net",
+  "rate_per_second": 2,
+  "popular": {
+    "request": {
+      "url": "{base}/api/search?search=&sortBy=views&page={page}"
+    },
+    "format": "json",
+    "rows": "manga_list",
+"card": {
+      "id": "id",
+      "title": "title",
+      "cover": "photo",
+      "chapters": "chapter_count"
+    },
+    "total": "pagination.total_results"
+  },
+  "latest": {
+    "request": {
+      "url": "{base}/api/search?search=&sortBy=latest&page={page}"
+    },
+    "format": "json",
+    "rows": "manga_list",
+"card": {
+      "id": "id",
+      "title": "title",
+      "cover": "photo",
+      "chapters": "chapter_count"
+    },
+    "total": "pagination.total_results"
+  },
+  "search": {
+    "request": {
+      "url": "{base}/api/search?search={term}{?&genres={genre}?}&page={page}"
+    },
+    "format": "json",
+    "rows": "manga_list",
+"card": {
+      "id": "id",
+      "title": "title",
+      "cover": "photo",
+      "chapters": "chapter_count"
+    },
+    "total": "pagination.total_results"
+  },
+  "filters": [
+    {
+      "id": "genre",
+      "name": "Genre",
+      "kind": "select",
+      "options": [
+        {
+          "value": "Action",
+          "name": "Action"
+        },
+        {
+          "value": "Adventure",
+          "name": "Adventure"
+        },
+        {
+          "value": "Comedy",
+          "name": "Comedy"
+        },
+        {
+          "value": "Drama",
+          "name": "Drama"
+        },
+        {
+          "value": "Fantasy",
+          "name": "Fantasy"
+        },
+        {
+          "value": "Horror",
+          "name": "Horror"
+        },
+        {
+          "value": "Mystery",
+          "name": "Mystery"
+        },
+        {
+          "value": "Romance",
+          "name": "Romance"
+        },
+        {
+          "value": "Sci-Fi",
+          "name": "Sci-Fi"
+        },
+        {
+          "value": "Slice of Life",
+          "name": "Slice of Life"
+        },
+        {
+          "value": "Sports",
+          "name": "Sports"
+        },
+        {
+          "value": "Supernatural",
+          "name": "Supernatural"
+        },
+        {
+          "value": "Thriller",
+          "name": "Thriller"
+        },
+        {
+          "value": "Isekai",
+          "name": "Isekai"
+        },
+        {
+          "value": "Martial Arts",
+          "name": "Martial Arts"
+        },
+        {
+          "value": "Psychological",
+          "name": "Psychological"
+        },
+        {
+          "value": "Shounen",
+          "name": "Shounen"
+        },
+        {
+          "value": "Shoujo",
+          "name": "Shoujo"
+        },
+        {
+          "value": "Seinen",
+          "name": "Seinen"
+        },
+        {
+          "value": "Josei",
+          "name": "Josei"
+        }
+      ]
+    }
+  ],
+  "detail": {
+    "request": {
+      "url": "{base}/api/manga/{id}"
+    },
+    "format": "json",
+    "title": "manga.title",
+    "cover": "manga.photo",
+    "description": [
+      {
+        "path": "manga.description"
+      },
+      "plain_text"
+    ],
+    "authors": [
+      {
+        "path": "manga.authors"
+      },
+      "json",
+      {
+        "path": "*"
+      }
+    ],
+    "tags": "manga.genres.*",
+    "status": [
+      {
+        "path": "manga.status"
+      },
+      {
+        "map": [
+          [
+            "ongoing",
+            "ongoing"
+          ],
+          [
+            "completed",
+            "completed"
+          ],
+          [
+            "hiatus",
+            "hiatus"
+          ],
+          [
+            "cancelled",
+            "cancelled"
+          ]
+        ]
+      },
+      {
+        "default": "unknown"
+      }
+    ]
+  },
+  "chapters": {
+    "request": {
+      "url": "{base}/api/manga/{id}/chapters/list?lang=en"
+    },
+    "format": "json",
+    "rows": "*",
+    "chapter": {
+      "id": "id",
+      "number": "chapter_number",
+      "title": "chapter_title",
+      "date": [
+        {
+          "path": "date_added"
+        },
+        {
+          "date": [
+            "iso"
+          ]
+        }
+      ]
+    },
+    "order": "oldest-first"
+  },
+  "pages": {
+    "request": {
+      "url": "{base}/chapter/{id}?source=user"
+    },
+    "format": "html",
+    "images": [
+      {
+        "css": "script"
+      },
+      "text",
+      {
+        "regex": "enqueue\\((\".*\")\\)"
+      },
+      "json",
+      "json",
+      {
+        "path": "*"
+      },
+      {
+        "regex": "^/chapters/[^\"\\s]+\\.(?:jpg|jpeg|png|webp|avif)$"
+      },
+      "sort",
+      {
+        "template": "{base}{value}"
+      },
+      "abs"
+    ],
+    "reading": "longstrip"
+  }
+}

@@ -1,8 +1,8 @@
 # The engine: what the app does with a definition, and what it cannot do
 
-The engine is the `akidev-manga` crate in the code repo (`desktop/manga/`). The apps (iOS SwiftUI, Android) call it through a facade. A definition is **data**: the engine reads it, makes the requests it says, and reads the answers the way it says. This file is about the edges.
+The engine is the `akidev-manga` crate in the code repo (`crates/manga/`). The apps (iOS SwiftUI, Android) call it through a facade. A definition is **data**: the engine reads it, makes the requests it says, and reads the answers the way it says. This file is about the edges.
 
-Files worth knowing, all under `desktop/manga/src/`:
+Files worth knowing, all under `crates/manga/src/`:
 
 | File | Holds |
 | --- | --- |
@@ -70,7 +70,7 @@ Say these plainly to the user. Do not bend the JSON to fake them.
 | **Reading from a page's JavaScript variables by running it** | You can match text with `regex`. You cannot run code. |
 | **Anything per person** (a library, a history, a tracker login) | That is the app's database, not a source. A source's own sign-in is `auth`. |
 
-When the user asks for one of these, the answer is: "this needs a change in `desktop/manga/<file>`", with the file from the table above, and a short description of what the change would be. Do not write a source that pretends.
+When the user asks for one of these, the answer is: "this needs a change in `crates/manga/<file>`", with the file from the table above, and a short description of what the change would be. Do not write a source that pretends.
 
 ## What makes a site cheap to add
 

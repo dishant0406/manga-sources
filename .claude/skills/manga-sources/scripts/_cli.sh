@@ -7,11 +7,19 @@
 here="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 repo="$(cd "$here/../../../.." && pwd)"
 code="${CODE_REPO:-$repo/../akidev}"
-[ -d "$code/desktop/manga" ] || { echo "Set CODE_REPO to a checkout of dishant0406/akidev (not found: $code)" >&2; exit 2; }
+if [ -f "$code/crates/manga/src/bin/cli.rs" ]; then
+  crate="$code/crates/manga"
+elif [ -f "$code/desktop/manga/src/bin/cli.rs" ]; then
+  crate="$code/desktop/manga"
+else
+  echo "Set CODE_REPO to a checkout of dishant0406/akidev (manga crate not found: $code)" >&2
+  exit 2
+fi
 code="$(cd "$code" && pwd)"
+crate="$(cd "$crate" && pwd)"
 
 cli() {
-  (cd "$code/desktop" && cargo run -q -p akidev-manga --bin akidev-manga-cli -- "$@")
+  (cd "$crate" && cargo run -q -p akidev-manga --bin akidev-manga-cli -- "$@")
 }
 
 # A path as an absolute one, because `cli` runs from another folder.

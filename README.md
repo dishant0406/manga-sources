@@ -27,7 +27,7 @@ fixtures/<id>/         recorded pages and fixtures.json for a source or an examp
 
 ### The sources
 
-Nine sources, each with fixtures recorded from the live site, and one theme:
+Eight sources, each with fixtures recorded from the live site, and one theme:
 
 | Source | Site | How it reads the site |
 | --- | --- | --- |
@@ -36,7 +36,7 @@ Nine sources, each with fixtures recorded from the live site, and one theme:
 | `atumoe` | atsu.moe | a React SPA whose JSON API is open: popular is `api/home2/popular` and latest is `api/home2/recentlyUpdated` (both `offset`/`limit`, `mediums=Comic` keeps the novels out), search is a Typesense proxy at `collections/manga/documents/search` (`q={?{term}?}` keeps genre-chip browsing alive, `total` reads `found`), detail rides in the `window.mangaPage = {...}` script blob the server injects into `/manga/{id}`, chapters are `api/manga/allChapters?mangaId=` (every scanlation group's copy of every chapter, so a series with several groups repeats its numbers), and pages are `api/read/chapter?mangaId={series}&chapterId={id}` (`readChapter.pages.*.image`). Every image lives on `cdn.atsu.moe` (the origin answers 410), so covers and pages are built with a `template`, never `abs` |
 | `asurascans` | api.asurascans.com | its own JSON API: lists with `limit`/`offset` and five sorts, search with eight filters (genre, type, status, sort, order, author, artist, at least this many chapters), a detail page with authors, artists and alternative titles, every chapter in one answer with its early-access and premium flags, pages, and an optional account (email and password). The worked example in the skill's recipe 17 |
 | `dynastyscans` | dynasty-scans.com | its own JSON API, for series and for one-shots; an id is `series/<p>` or `doujins/<p>` |
-| `flamecomics` | flamecomics.xyz | a Next.js site: reads `script#__NEXT_DATA__` as JSON for detail, chapters and pages; search is its `/api/series` |
+| `mangadot` | mangadot.net | its own JSON API (`/api/search` with `sortBy=views`/`latest`, `genres=`, `/api/manga/{id}`, `/chapters/list?lang=en`); pages ride in the reader page's React Router stream, cut out with `regex` and read with a second `json` step |
 | `mangafire` | mangafire.cc | HTML cards and metadata, offset-paginated chapter lists, and page image URLs from the reader |
 | `mangakatana` | mangakatana.com | HTML cards and metadata, the full chapter table, and the ordered `thzq` image array normalized to JSON |
 | `weebcentral` | weebcentral.com | offset-paginated catalog fragments, a full chapter-list fragment, and the ordered chapter image fragment |
@@ -402,11 +402,11 @@ Its paging was got wrong twice before it was right. `?page=N` is silently ignore
 
 ### A Next.js (or similar) site that ships its data as JSON in the page
 
-Some sites render no list markup at all: the catalogue lives in a `<script>` blob the page's own JavaScript reads. `flamecomics` (Next.js, `script#__NEXT_DATA__`) is the working pattern. The blob is HTML, so the section keeps `format: html` and the expression is `[{ "css": "script#__NEXT_DATA__" }, "text", "json", { "path": … }]`. Four things that bite:
+Some sites render no list markup at all: the catalogue lives in a `<script>` blob the page's own JavaScript reads. A Next.js site with `script#__NEXT_DATA__` is the usual case. The blob is HTML, so the section keeps `format: html` and the expression is `[{ "css": "script#__NEXT_DATA__" }, "text", "json", { "path": … }]`. Four things that bite:
 
 - Once the expression has gone through `"json"`, the nodes are JSON, but the **section's format is still `html`**, so a short-form field (`"token"`) reads as CSS, not a path, and silently gives nothing. Write the path explicitly: `[{ "path": "token" }]`.
 - A JSON **object** iterated with `*` (a chapter's `images`, keyed `"0".."22"`) comes back in the object's key order, which is lexicographic: `…-09, -10, … -19, -02`. Add a `"sort"` step before the `template` that builds the address, or the pages come out of order.
-- Use `"text"`, not `"html"`, to take the script's content. `"html"` escapes `&`, `<` and `>`, so a description that holds `<p>` shows its tags as text after `plain_text`, and `Tom & Jerry` comes out as `Tom &amp;amp; Jerry`. (`flamecomics` still uses `html`; it gets away with it because its values have none of those characters.)
+- Use `"text"`, not `"html"`, to take the script's content. `"html"` escapes `&`, `<` and `>`, so a description that holds `<p>` shows its tags as text after `plain_text`, and `Tom & Jerry` comes out as `Tom &amp;amp; Jerry`.
 - A `select` filter, the `next`/`total` rule and the rest behave exactly as on a plain HTML site: the JSON detour changes only how a value is reached, not how lists page or filters fill holes.
 
 ### A Madara (WordPress) site

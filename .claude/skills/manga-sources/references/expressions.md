@@ -1,6 +1,6 @@
 # Expressions: how a value is read
 
-Every field that reads something from an answer (`rows`, `card.id`, `chapter.date`, `pages.images`, a var, ...) is an **expression**. The code is `desktop/manga/src/eval.rs` and `def.rs`.
+Every field that reads something from an answer (`rows`, `card.id`, `chapter.date`, `pages.images`, a var, ...) is an **expression**. The code is `crates/manga/src/eval.rs` and `def.rs`.
 
 ## Contents
 
@@ -195,7 +195,7 @@ A definition that can never decrypt is refused when it loads: it needs a passphr
 
 Each one was found against a live site.
 
-**1. `"html"` on a `<script>` escapes `& < >`.** The step gives the element's inner HTML as the serializer writes it, and that **escapes** `&`, `<` and `>` in a script's text. A JSON string that held `<p>Hi</p>` comes out as `&lt;p&gt;Hi&lt;/p&gt;`, so `plain_text` after it shows the tags as text, and `Tom & Jerry` comes out as `Tom &amp;amp; Jerry`. **For a script blob, use `"text"`**: `[{"css": "script#__NEXT_DATA__"}, "text", "json", ...]`. (`text` squashes runs of spaces inside a line, which JSON does not care about. `flamecomics` still uses `html` and is fine only because its values have none of those three characters.)
+**1. `"html"` on a `<script>` escapes `& < >`.** The step gives the element's inner HTML as the serializer writes it, and that **escapes** `&`, `<` and `>` in a script's text. A JSON string that held `<p>Hi</p>` comes out as `&lt;p&gt;Hi&lt;/p&gt;`, so `plain_text` after it shows the tags as text, and `Tom & Jerry` comes out as `Tom &amp;amp; Jerry`. **For a script blob, use `"text"`**: `[{"css": "script#__NEXT_DATA__"}, "text", "json", ...]`. (`text` squashes runs of spaces inside a line, which JSON does not care about.)
 
 **2. `noscript` content is invisible.** The HTML parser skips what is inside `<noscript>`. A reader that wraps each page image in a `<noscript>` fallback (MangaStream's `#readerarea`) gives `#readerarea img` nothing. Read the script blob instead (`ts_reader.run({...})`), which is the canonical image list.
 

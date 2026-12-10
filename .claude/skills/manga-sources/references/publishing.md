@@ -64,7 +64,7 @@ Optional. A signature lets an app notice if a repository **changes hands**. It d
 
 ```bash
 # once: make a key (the secret stays OUT of the repository)
-cd ../akidev/desktop
+cd ../akidev
 cargo run -q -p akidev-manga --bin akidev-manga-cli -- keygen ~/keys/manga-sources.key
 # prints the public key, and writes the secret
 

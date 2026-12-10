@@ -83,7 +83,7 @@ The facts, each proven against a live site:
 
 **Looks like:** no list markup at all. The catalogue lives in `<script id="__NEXT_DATA__" type="application/json">` that the page's own JavaScript reads.
 
-**Start from:** `templates/source-next-data.json`. Real example: `sources/flamecomics.json`.
+**Start from:** `templates/source-next-data.json`.
 
 The expression to reach the data is the same prefix every time:
 
@@ -93,12 +93,12 @@ The expression to reach the data is the same prefix every time:
 
 Things to get right:
 
-- **Use `"text"`, not `"html"`**, on the script. `html` escapes `& < >` (see `expressions.md`, trap 1). `flamecomics` uses `html` and gets away with it only because its values have none of those characters.
+- **Use `"text"`, not `"html"`**, on the script. `html` escapes `& < >` (see `expressions.md`, trap 1).
 - The blob is HTML, so the section **keeps `format: html`**. After `json`, nodes are JSON, but the section is still `html`, so a short form reads as CSS. **Write `{ "path": ... }` inside a list.**
 - A JSON **object** iterated with `*` comes out in key order, which is text order: `0, 1, 10, 11, ..., 19, 2`. For page images add `"sort"` before the `template` that builds the address.
 - Next.js sites often build image addresses from a CDN path plus fields (`{series}/{chapter}/{name}`). Use `template` (recipe 13).
 - `/_next/data/<build id>/...json` also exists, but the build id changes on every deploy. Read the page instead.
-- A site's own `/api/...` is sometimes there too (flamecomics' search is `/api/series`). Use it for search when it exists: it is JSON, not a blob.
+- A site's own `/api/...` is sometimes there too. Use it for search when it exists: it is JSON, not a blob.
 
 ## 5. A Madara (WordPress) site
 
@@ -215,7 +215,7 @@ An id is any text. It does not have to be a slug:
 
 `{id}` in `pages` is the **chapter** id, `{series}` the series id: a site whose chapter url holds both (`/series/{series}/{id}`) uses both.
 
-When a chapter id is a path too, use `{id:raw}` there as well (`flamecomics` pages: `{base}/series/{series}/{id:raw}`).
+When a chapter id is a path too, use `{id:raw}` there as well.
 
 ## 13. Covers and images that need building
 
@@ -233,7 +233,7 @@ When the images need a header (a referer the CDN checks, or none): `image_header
 
 ## 14. A source with only search
 
-`flamecomics` has only `search`. The engine reports which of popular, latest and search a source has, and a source needs at least one. A `search` with no term (`{?{term}?}`) is how a catalogue is listed when there is no popular endpoint. Write the search url so an empty term returns everything.
+A source can have only `search`. The engine reports which of popular, latest and search a source has, and a source needs at least one. A `search` with no term (`{?{term}?}`) is how a catalogue is listed when there is no popular endpoint. Write the search url so an empty term returns everything.
 
 ## 15. Writing a new theme
 

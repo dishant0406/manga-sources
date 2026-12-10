@@ -1,6 +1,6 @@
 # The format (schema 1)
 
-Everything a definition can say, and what the engine does with it. The code is `desktop/manga/src/def.rs` (the shapes), `source.rs` (what happens), `theme.rs` (themes) and `repo.rs` (the index). Where this file says "refused", the engine's `validate` rejects the definition when it is loaded, before any site is asked.
+Everything a definition can say, and what the engine does with it. The code is `crates/manga/src/def.rs` (the shapes), `source.rs` (what happens), `theme.rs` (themes) and `repo.rs` (the index). Where this file says "refused", the engine's `validate` rejects the definition when it is loaded, before any site is asked.
 
 ## Contents
 
@@ -178,7 +178,7 @@ Rows that give no `id` or no `title` are **skipped**. A repeated `id` is kept on
 
 Do not build `next` out of the request's own holes (`{"template": "{page}"}`): those are always set, so it would say a page follows for ever.
 
-`latest` has the same shape, and it has no `{term}`. `search` is where `{term}` and the filters go. A source needs at least one of the three. A source with only `search` is valid (`flamecomics` is one): the engine reports which of the three it has, so the app knows what to offer.
+`latest` has the same shape, and it has no `{term}`. `search` is where `{term}` and the filters go. A source needs at least one of the three. A source with only `search` is valid: the engine reports which of the three it has, so the app knows what to offer.
 
 ## detail
 
@@ -453,7 +453,7 @@ You do **not write the index**. `scripts/index.sh` does, from the files: the id,
 - A file may be at most 2 MB. The index may be at most 1 MB.
 - A source's file must be named `<id>.json` after its id.
 
-`voices/` holds reading-aloud models and has its own format (`desktop/manga/src/voice.rs`). This repository has none. Do not put a voice here unless that is the task.
+`voices/` holds reading-aloud models and has its own format (`crates/manga/src/voice.rs`). This repository has none. Do not put a voice here unless that is the task.
 
 ## Limits in one table
 

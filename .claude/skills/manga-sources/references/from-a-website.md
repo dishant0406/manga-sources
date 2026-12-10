@@ -23,7 +23,7 @@ Work in order. Do not write JSON before step 4.
 Check the tools and the layout once:
 
 ```bash
-ls ../akidev/desktop/manga/src/source.rs      # the code repo, next to this one (or set CODE_REPO)
+ls ../akidev/crates/manga/src/source.rs      # the code repo, next to this one (or set CODE_REPO)
 cargo --version                               # a Rust toolchain: the first script run builds the engine
 jq --version curl --version
 ```
@@ -40,7 +40,7 @@ A source is a request to a site to read its work. Akidev's rule for this reposit
 
 Ask yourself, and say what you decided:
 
-1. **Is it plainly a pirate aggregator?** Many sites that host scanlations of licensed series are. If the site is that, say so, and do not write it without the user's clear instruction. This repository's README sets the rule (only sources that are legal to read), and the code repo's port plan (`pipeline/MANGA_SOURCES_PORT_PLAN.md`, sections 6 and 7) lists "aggregators in the default repository, or a second one the person adds on purpose" as a decision for the owner. The sources here today are `asurascans` (its own JSON API), `dynastyscans`, `flamecomics` and `arenascans`. Do not treat their presence as a ruling on a new site.
+1. **Is it plainly a pirate aggregator?** Many sites that host scanlations of licensed series are. If the site is that, say so, and do not write it without the user's clear instruction. This repository's README sets the rule (only sources that are legal to read), and the code repo's port plan (`pipeline/MANGA_SOURCES_PORT_PLAN.md`, sections 6 and 7) lists "aggregators in the default repository, or a second one the person adds on purpose" as a decision for the owner. The sources here today are `asurascans` (its own JSON API), `dynastyscans` and `arenascans`. Do not treat their presence as a ruling on a new site.
 2. **Does it need a login for what the user wants?** Free titles that load without an account are fine: write the source for those. If the paid or private titles are the point, a plain sign-in (a posted email and password that answers a token, or a pasted token) is supported: see recipe 16 and `auth` in `format.md`. A sign-in that needs a captcha, a redirect ("Sign in with Google"), a code by email, or a cookie you would have to copy is **not** supported: stop and say so. A paywall you would have to get around: stop. **Never enter or ask for a real account yourself.** The person signs in in the app, and a test account goes in through the environment (`AKI_AUTH_<FIELD>`), run by the user.
 3. **Does it answer with a check page** (`Just a moment...`, a captcha, `cf-chl`)? Stop. The app has no web view and no way past a check. It fails with `wants a check before it answers`, and the app says the site is not supported from here. **Never look for a way around.** Do not suggest an unofficial relay, a clearance cookie or a header trick.
 4. **Does the site's own policy or `robots.txt` forbid it?** Read `/robots.txt` and the terms if they exist. A site that says no automated reading means no.
@@ -131,7 +131,7 @@ cp .claude/skills/manga-sources/templates/source-json-api.json sources/<id>.json
 
 Then change, in this order: `id`, `name`, `base_url`, `lang`, `nsfw`, `rate_per_second`, and then the six sections.
 
-- The id: lower case letters, digits and dashes. Short and the site's name (`mangadex`, `flamecomics`). The file is `sources/<id>.json`.
+- The id: lower case letters, digits and dashes. Short and the site's name (`mangadex`, `atumoe`). The file is `sources/<id>.json`.
 - `rate_per_second`: `1` for a small site or an API with a limit, `2` for a normal one. Never above what the site tolerates. A rate is a courtesy, and it is the engine's only protection for the site.
 - `version`: `1` for a new source.
 

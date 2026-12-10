@@ -14,7 +14,7 @@ You are working in the `manga-sources` repo, or on something that reads it. This
 - A **theme** is a base definition for sites that run the same CMS, `themes/<id>.json`. A source can `extend` it and only say what differs.
 - `index.json` is what an app reads first. It lists every file with its version and SHA-256. It is **generated**, and a stale one breaks installs.
 - `fixtures/<id>/` holds pages recorded from the live site, and `fixtures.json` with the answers the definition must return. CI replays them.
-- The engine is in the other repo, `dishant0406/akidev`, under `desktop/manga/` (`src/source.rs`, `src/eval.rs`, `src/def.rs`). In this skill `<code repo>` means a checkout of it. The usual layout is two folders side by side: `.../akidev` and `.../manga-sources`. The scripts here find it as `../akidev`, or take `CODE_REPO`.
+- The engine is in the other repo, `dishant0406/akidev`, in the `akidev-manga` crate under `crates/manga/` (`src/source.rs`, `src/eval.rs`, `src/def.rs`). In this skill `<code repo>` means a checkout of it. The usual layout is two folders side by side: `.../akidev` and `.../manga-sources`. The scripts here find it as `../akidev`, or take `CODE_REPO`.
 
 ## The golden rules
 
@@ -43,7 +43,7 @@ You are working in the `manga-sources` repo, or on something that reads it. This
 | Ship it, version it, sign the index, add the repo to the app | **Publishing** | `references/publishing.md` |
 | Tile descrambling, a check page, scripting, a sign-in that needs a captcha or a redirect | **Not supported** | `references/engine.md` (say so plainly) |
 
-If the request needs something a definition cannot say, tell the user plainly that it needs a change in `<code repo>/desktop/manga`, and name the file (see `references/engine.md`). Do not bend the JSON to fake it.
+If the request needs something a definition cannot say, tell the user plainly that it needs a change in `<code repo>/crates/manga`, and name the file (see `references/engine.md`). Do not bend the JSON to fake it.
 
 ## When the user gives you a website, an API or an idea
 

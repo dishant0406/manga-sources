@@ -59,15 +59,15 @@
       "nsfw": true
     },
     {
-      "id": "flamecomics",
-      "name": "Flame Comics",
-      "version": 2,
-      "path": "sources/flamecomics.json",
-      "sha256": "4680d4c04ef3782cecbe9823510623765a5b579168c95acb351040d9d51314cc",
+      "id": "mangadot",
+      "name": "MangaDot",
+      "version": 1,
+      "path": "sources/mangadot.json",
+      "sha256": "d86a453fc309946b5305025df3972eb2549d520ce003dd588acb939c1b36fd2a",
       "lang": [
         "en"
       ],
-      "nsfw": false
+      "nsfw": true
     },
     {
       "id": "mangafire",
