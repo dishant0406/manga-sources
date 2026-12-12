@@ -322,7 +322,7 @@ export function similarity(a, b) {
   return (2 * shared) / (a.length + b.length - 2);
 }
 
-const FIELDS = "id title{romaji english} synonyms isAdult countryOfOrigin genres averageScore popularity status startDate{year month} coverImage{large} description(asHtml:false)";
+const FIELDS = "id title{romaji english} synonyms isAdult countryOfOrigin genres averageScore popularity status startDate{year month} coverImage{extraLarge} description(asHtml:false)";
 // The best few answers, not only the first: AniList's first answer for "Kaiju No. 8" is often a spin-off.
 const ANILIST = `query($s:String){Page(perPage:6){media(search:$s,type:MANGA){${FIELDS}}}}`;
 const BY_ID = `query($id:Int){Media(id:$id){${FIELDS}}}`;
@@ -358,10 +358,12 @@ export function summarize(text) {
   return plain.slice(0, 300).replace(/\s+\S*$/, "") + "…";
 }
 
+// `v` says which fields a saved title has: 2 = synopsis, other names and the 460 px cover (AniList `extraLarge`).
 const toMeta = (m) => ({
+  v: 2,
   summary: summarize(m.description),
   title: m.title.english || m.title.romaji, names: otherNames(m, m.title.english || m.title.romaji), country: m.countryOfOrigin, genres: m.genres, rating: m.averageScore,
-  popularity: m.popularity, status: m.status, year: m.startDate?.year, month: m.startDate?.month, cover: m.coverImage?.large,
+  popularity: m.popularity, status: m.status, year: m.startDate?.year, month: m.startDate?.month, cover: m.coverImage?.extraLarge,
 });
 
 // Returns the AniList id of a name, or null. Answers are kept in state, so a name is asked once.
@@ -380,7 +382,7 @@ export async function match(name, state, allowAdult) {
 
 // Titles kept by an older run have no status or popularity yet. This fills them in.
 export async function ensureMeta(state, id) {
-  if (state.meta[id] && "summary" in state.meta[id]) return;
+  if (state.meta[id]?.v === 2) return;
   const media = (await aniList(BY_ID, { id: Number(id) })).Media;
   if (media) state.meta[id] = toMeta(media);
 }
