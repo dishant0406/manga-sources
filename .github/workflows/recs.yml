@@ -7,6 +7,9 @@ name: picks
 # It never runs for a pull request: the job reads secrets and text written by strangers.
 
 on:
+  # TRIAL ONLY: lets the first run start from this branch. Remove it before merging.
+  push:
+    branches: [daily-picks]
   schedule:
     - cron: "17 3 * * *"
   workflow_dispatch:
