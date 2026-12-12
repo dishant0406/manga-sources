@@ -1,0 +1,78 @@
+name: picks
+
+# Once a day: read what people say about manga, turn it into picks.json and publish it, signed, to
+# https://sources.akidev.live/read/v1/picks.json. All the work is in recs/recs.mjs. This file only
+# runs it, and moves the files to and from the bucket.
+#
+# It never runs for a pull request: the job reads secrets and text written by strangers.
+
+on:
+  schedule:
+    - cron: "17 3 * * *"
+  workflow_dispatch:
+
+# One run at a time, and not at the same time as the source list publish.
+concurrency:
+  group: picks
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  picks:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+
+      - name: Test the script
+        run: node --test recs/recs.test.mjs
+
+      # The state says which threads and reels were already read, so nothing is paid for twice. Without it
+      # (the first run) the job starts empty.
+      - name: Get the state
+        env:
+          AWS_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
+          AWS_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY }}
+          AWS_DEFAULT_REGION: auto
+          AWS_REQUEST_CHECKSUM_CALCULATION: when_required
+          AWS_RESPONSE_CHECKSUM_VALIDATION: when_required
+        run: |
+          mkdir -p recs-out
+          aws s3 cp s3://akidev-sources/state/recs.json recs-out/state.json \
+            --endpoint-url "https://${{ secrets.R2_ACCOUNT_ID }}.r2.cloudflarestorage.com" \
+            || echo "no state yet"
+
+      - name: Make the picks
+        env:
+          COMPOSIO_CONSUMER_KEY: ${{ secrets.COMPOSIO_CONSUMER_KEY }}
+          OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
+          PICKS_SIGNING_KEY: ${{ secrets.PICKS_SIGNING_KEY }}
+        run: node recs/recs.mjs run
+
+      - name: Publish
+        env:
+          AWS_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
+          AWS_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY }}
+          AWS_DEFAULT_REGION: auto
+          AWS_REQUEST_CHECKSUM_CALCULATION: when_required
+          AWS_RESPONSE_CHECKSUM_VALIDATION: when_required
+        run: |
+          set -euo pipefail
+          test -s recs-out/picks.json.sig
+          endpoint="https://${{ secrets.R2_ACCOUNT_ID }}.r2.cloudflarestorage.com"
+          dest="s3://akidev-sources/read/v1"
+          upload="--endpoint-url $endpoint --cache-control public,max-age=300"
+          # The signature first, then the file it signs, as with the source list.
+          aws s3 cp recs-out/picks.json.sig "$dest/picks.json.sig" --content-type text/plain $upload
+          aws s3 cp recs-out/picks.json "$dest/picks.json" --content-type application/json $upload
+          aws s3 cp recs-out/state.json "s3://akidev-sources/state/recs.json" --content-type application/json --endpoint-url "$endpoint"
+
+          # What readers get is what was just signed.
+          # (A new query string skips yesterday's copy in the cache.)
+          curl -fsS "https://sources.akidev.live/read/v1/picks.json?t=$(date +%s)" | cmp - recs-out/picks.json
