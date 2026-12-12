@@ -56,7 +56,7 @@ test("scoreItem: votes add little, so one loud thread cannot push a title far", 
   assert.equal(scoreItem(item, [{ id: 1, votes: 1, stance: "mixed" }])[1], 0.4);
 });
 
-const meta = (over) => ({ genres: [], country: "KR", status: "RELEASING", year: 2026, month: 3, popularity: 5000, rating: 60, ...over });
+const meta = (over) => ({ names: ["Other Name"], genres: [], country: "KR", status: "RELEASING", year: 2026, month: 3, popularity: 5000, rating: 60, ...over });
 const thread = (found, over = {}) => ({ day: "2026-12-12", kind: "reddit", label: "r/x", url: "https://www.reddit.com/a", found, ...over });
 
 test("buildPicks makes four lists, one list per title, and drops the overhyped", () => {
@@ -83,6 +83,7 @@ test("buildPicks makes four lists, one list per title, and drops the overhyped",
   assert.deepEqual(names.week, ["Weekly", "Today Only"]);
   assert.deepEqual(names.now, []);
   assert.ok(!JSON.stringify(lists).includes("Old Hit"));
+  assert.deepEqual(lists[0].picks[0].names, ["Other Name"]);
 });
 
 test("buildPicks: 'now' counts only the last days, and manhwa can be lifted", () => {

@@ -342,8 +342,11 @@ async function aniList(query, variables) {
   return {};
 }
 
+// Other names a source site may use for the same series (the apps search with them).
+const otherNames = (m, title) => [...new Set([m.title.romaji, m.title.english, ...(m.synonyms ?? [])].filter((n) => n && n !== title))].slice(0, 4);
+
 const toMeta = (m) => ({
-  title: m.title.english || m.title.romaji, country: m.countryOfOrigin, genres: m.genres, rating: m.averageScore,
+  title: m.title.english || m.title.romaji, names: otherNames(m, m.title.english || m.title.romaji), country: m.countryOfOrigin, genres: m.genres, rating: m.averageScore,
   popularity: m.popularity, status: m.status, year: m.startDate?.year, month: m.startDate?.month, cover: m.coverImage?.large,
 });
 
@@ -363,7 +366,7 @@ export async function match(name, state, allowAdult) {
 
 // Titles kept by an older run have no status or popularity yet. This fills them in.
 export async function ensureMeta(state, id) {
-  if (state.meta[id]?.status) return;
+  if (state.meta[id]?.names) return;
   const media = (await aniList(BY_ID, { id: Number(id) })).Media;
   if (media) state.meta[id] = toMeta(media);
 }
@@ -429,7 +432,7 @@ export function buildPicks(state, config = {}, today = day()) {
         taken.add(id);
         const m = state.meta[id];
         return {
-          anilist: Number(id), title: m.title, kind: kindOf(m.country), status: m.status, year: m.year,
+          anilist: Number(id), title: m.title, names: m.names ?? [], kind: kindOf(m.country), status: m.status, year: m.year,
           rating: m.rating, tags: (m.genres ?? []).slice(0, 4), cover: m.cover,
           mentions: entry.threads.length, score: Math.round(entry.score * 10) / 10,
           sources: entry.threads.sort((a, b) => b.score - a.score).slice(0, 3)
