@@ -322,7 +322,7 @@ export function similarity(a, b) {
   return (2 * shared) / (a.length + b.length - 2);
 }
 
-const FIELDS = "id title{romaji english} synonyms isAdult countryOfOrigin genres averageScore popularity status startDate{year month} coverImage{large}";
+const FIELDS = "id title{romaji english} synonyms isAdult countryOfOrigin genres averageScore popularity status startDate{year month} coverImage{large} description(asHtml:false)";
 // The best few answers, not only the first: AniList's first answer for "Kaiju No. 8" is often a spin-off.
 const ANILIST = `query($s:String){Page(perPage:6){media(search:$s,type:MANGA){${FIELDS}}}}`;
 const BY_ID = `query($id:Int){Media(id:$id){${FIELDS}}}`;
@@ -345,7 +345,21 @@ async function aniList(query, variables) {
 // Other names a source site may use for the same series (the apps search with them).
 const otherNames = (m, title) => [...new Set([m.title.romaji, m.title.english, ...(m.synonyms ?? [])].filter((n) => n && n !== title))].slice(0, 4);
 
+// A short plain-text synopsis: no tags, no spoilers, no "(Source: ...)", at most 300 characters.
+export function summarize(text) {
+  const plain = String(text ?? "")
+    .replace(/~!.*?!~/gs, " ")
+    .replace(/<[^>]*>/g, " ")
+    .replace(/\(Source:[^)]*\)/gi, " ")
+    .replace(/\s+/g, " ")
+    .trim();
+  if (!plain) return null;
+  if (plain.length <= 300) return plain;
+  return plain.slice(0, 300).replace(/\s+\S*$/, "") + "…";
+}
+
 const toMeta = (m) => ({
+  summary: summarize(m.description),
   title: m.title.english || m.title.romaji, names: otherNames(m, m.title.english || m.title.romaji), country: m.countryOfOrigin, genres: m.genres, rating: m.averageScore,
   popularity: m.popularity, status: m.status, year: m.startDate?.year, month: m.startDate?.month, cover: m.coverImage?.large,
 });
@@ -366,7 +380,7 @@ export async function match(name, state, allowAdult) {
 
 // Titles kept by an older run have no status or popularity yet. This fills them in.
 export async function ensureMeta(state, id) {
-  if (state.meta[id]?.names) return;
+  if (state.meta[id] && "summary" in state.meta[id]) return;
   const media = (await aniList(BY_ID, { id: Number(id) })).Media;
   if (media) state.meta[id] = toMeta(media);
 }
@@ -432,7 +446,7 @@ export function buildPicks(state, config = {}, today = day()) {
         taken.add(id);
         const m = state.meta[id];
         return {
-          anilist: Number(id), title: m.title, names: m.names ?? [], kind: kindOf(m.country), status: m.status, year: m.year,
+          anilist: Number(id), title: m.title, names: m.names ?? [], summary: m.summary ?? null, kind: kindOf(m.country), status: m.status, year: m.year,
           rating: m.rating, tags: (m.genres ?? []).slice(0, 4), cover: m.cover,
           mentions: entry.threads.length, score: Math.round(entry.score * 10) / 10,
           sources: entry.threads.sort((a, b) => b.score - a.score).slice(0, 3)

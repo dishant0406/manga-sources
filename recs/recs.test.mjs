@@ -5,7 +5,7 @@ import { cpSync, existsSync, mkdtempSync, readFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import test from "node:test";
-import { buildPicks, findComments, isRelevant, kindOf, isNew, parseTitles, prune, scoreItem, signBytes, similarity, topComments } from "./recs.mjs";
+import { buildPicks, summarize, findComments, isRelevant, kindOf, isNew, parseTitles, prune, scoreItem, signBytes, similarity, topComments } from "./recs.mjs";
 
 test("similarity: same title, small typos, other titles", () => {
   assert.equal(similarity("Berserk", "berserk"), 1);
@@ -133,4 +133,12 @@ test("signBytes matches akidev-manga-cli", { skip: !cli || !existsSync(cli) }, (
 
 test("signBytes refuses a key that is not 32 bytes", () => {
   assert.throws(() => signBytes(Buffer.from("x"), "abcd"));
+});
+
+test("summarize cuts tags, spoilers and the source line, and keeps 300 characters at most", () => {
+  assert.equal(summarize("A boy<br>runs. ~!He dies!~ (Source: Kodansha)"), "A boy runs.");
+  assert.equal(summarize(""), null);
+  assert.equal(summarize(null), null);
+  const long = summarize("word ".repeat(200));
+  assert.ok(long.length <= 301 && long.endsWith("…"));
 });
