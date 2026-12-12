@@ -1,0 +1,5 @@
+# Output and state of recs/recs.mjs, and local keys. Never commit these.
+recs-out/
+.env
+.env.*
+*.key
