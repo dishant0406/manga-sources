@@ -10,6 +10,11 @@ on:
   schedule:
     - cron: "17 3 * * *"
   workflow_dispatch:
+    inputs:
+      fresh:
+        description: "Start with an empty state: read every thread and reel again"
+        type: boolean
+        default: false
 
 # One run at a time, and not at the same time as the source list publish.
 concurrency:
@@ -37,6 +42,7 @@ jobs:
       # (the first run) the job starts empty.
       - name: Get the state
         env:
+          FRESH: ${{ inputs.fresh }}
           AWS_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
           AWS_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY }}
           AWS_DEFAULT_REGION: auto
@@ -44,9 +50,13 @@ jobs:
           AWS_RESPONSE_CHECKSUM_VALIDATION: when_required
         run: |
           mkdir -p recs-out
-          aws s3 cp s3://akidev-sources/state/recs.json recs-out/state.json \
-            --endpoint-url "https://${{ secrets.R2_ACCOUNT_ID }}.r2.cloudflarestorage.com" \
-            || echo "no state yet"
+          if [ "$FRESH" = "true" ]; then
+            echo "fresh start: the old state is not used"
+          else
+            aws s3 cp s3://akidev-sources/state/recs.json recs-out/state.json \
+              --endpoint-url "https://${{ secrets.R2_ACCOUNT_ID }}.r2.cloudflarestorage.com" \
+              || echo "no state yet"
+          fi
 
       - name: Make the picks
         env:
