@@ -50,6 +50,7 @@ jobs:
 
       - name: Make the picks
         env:
+          PERIGON_API_KEY: ${{ secrets.PERIGON_API_KEY }}
           COMPOSIO_CONSUMER_KEY: ${{ secrets.COMPOSIO_CONSUMER_KEY }}
           OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
           PICKS_SIGNING_KEY: ${{ secrets.PICKS_SIGNING_KEY }}
