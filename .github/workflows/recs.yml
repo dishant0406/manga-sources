@@ -8,7 +8,8 @@ name: picks
 
 on:
   schedule:
-    - cron: "17 3 * * *"
+    # 18:30 UTC is 00:00 in India (IST, UTC+5:30). GitHub can start a scheduled run a few minutes late.
+    - cron: "30 18 * * *"
   workflow_dispatch:
     inputs:
       fresh:
