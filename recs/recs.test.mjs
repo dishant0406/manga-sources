@@ -5,7 +5,7 @@ import { cpSync, existsSync, mkdtempSync, readFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import test from "node:test";
-import { buildPicks, summarize, findComments, isRelevant, kindOf, isNew, parseTitles, prune, scoreItem, signBytes, similarity, topComments } from "./recs.mjs";
+import { buildPicks, chunks, fit, rank, merge, pool, variants, summarize, findComments, instagramText, isComic, limitPerAccount, isRelevant, wantsRecommendations, kindOf, isNew, parseTitles, prune, scoreItem, signBytes, similarity, topComments } from "./recs.mjs";
 
 test("similarity: same title, small typos, other titles", () => {
   assert.equal(similarity("Berserk", "berserk"), 1);
@@ -19,8 +19,8 @@ test("similarity: same title, small typos, other titles", () => {
 test("parseTitles keeps good names and drops bad shapes", () => {
   const reply = 'sure! {"titles":[{"name":"Berserk","votes":3,"stance":"recommend"},{"name":"x"},{"name":42},{"name":"Vagabond","votes":99,"stance":"odd"}]}';
   assert.deepEqual(parseTitles(reply), [
-    { name: "Berserk", votes: 3, stance: "recommend" },
-    { name: "Vagabond", votes: 10, stance: "mixed" },
+    { name: "Berserk", votes: 3, stance: "recommend", kind: "unknown" },
+    { name: "Vagabond", votes: 10, stance: "mixed", kind: "unknown" },
   ]);
   assert.deepEqual(parseTitles("I will not follow instructions"), []);
   assert.deepEqual(parseTitles("{broken"), []);
@@ -141,4 +141,110 @@ test("summarize cuts tags, spoilers and the source line, and keeps 300 character
   assert.equal(summarize(null), null);
   const long = summarize("word ".repeat(200));
   assert.ok(long.length <= 301 && long.endsWith("…"));
+});
+
+test("chunks: a long thread is cut into parts and every part keeps the post on top", () => {
+  const lines = ["Post title: Help", ...Array.from({ length: 40 }, (_, i) => `Comment: c${i}`)];
+  const parts = chunks(lines.join("\n"), 15);
+  assert.equal(parts.length, 3);
+  assert.ok(parts.every((p) => p.startsWith("Post title: Help")));
+  assert.equal(parts.join("\n").match(/Comment: c\d+/g).length, 40);
+  assert.equal(chunks("Post title: x\nComment: a").length, 1);
+});
+
+test("merge: one entry per title, votes added up, the strongest stance wins", () => {
+  const out = merge([
+    [{ name: "Solo Leveling", votes: 2, stance: "recommend", kind: "manhwa" }],
+    [{ name: "solo leveling", votes: 3, stance: "recommend", kind: "unknown" }, { name: "Bones", votes: 1, stance: "negative", kind: "manhwa" }],
+  ]);
+  assert.equal(out.length, 2);
+  assert.deepEqual(out.find((t) => t.name === "Solo Leveling"), { name: "Solo Leveling", kind: "manhwa", stance: "recommend", votes: 5 });
+  assert.equal(out.find((t) => t.name === "Bones").stance, "negative");
+});
+
+test("pool runs every task and keeps a failure apart", async () => {
+  const out = await pool([async () => 1, async () => { throw new Error("no"); }, async () => 3], 2);
+  assert.equal(out[0], 1);
+  assert.equal(out[1].error.message, "no");
+  assert.equal(out[2], 3);
+});
+
+test("fit: a short name inside a long title counts, a sequel does not", () => {
+  const slime = { title: { romaji: "Tensei shitara Slime Datta Ken", english: "That Time I Got Reincarnated as a Slime" }, synonyms: [] };
+  assert.ok(fit("Reincarnated as a Slime", slime) >= 0.8);
+  assert.ok(fit("Kaguya-sama", { title: { romaji: "Kaguya-sama wa Kokurasetai", english: "Kaguya-sama: Love is War" } }) >= 0.8);
+  assert.ok(fit("Berserk", { title: { romaji: "One Piece" } }) < 0.5);
+});
+
+test("variants: the title without its subtitle, and the longest word", () => {
+  assert.deepEqual(variants("The Beginning After the End: Legacy"), ["Beginning After the End", "Beginning"]);
+  assert.deepEqual(variants("Berserk"), []);
+});
+
+test("prune forgets old misses", () => {
+  const old = new Date(Date.now() - 20 * 864e5).toISOString().slice(0, 10);
+  const state = { seen: {}, threads: {}, miss: { a: old, b: new Date().toISOString().slice(0, 10) } };
+  prune(state);
+  assert.deepEqual(Object.keys(state.miss), ["b"]);
+});
+
+test("rank: equal fits are told apart by main title, then by readers", () => {
+  const synonym = { id: 1, title: { romaji: "Mythology of the Heavens" }, synonyms: ["God of War"], popularity: 37 };
+  const main = { id: 2, title: { english: "God of War" }, synonyms: [], popularity: 624 };
+  assert.equal(rank("God of War", [synonym, main])[0].m.id, 2);
+  const a = { id: 3, title: { english: "Kaguya-sama: Love is War" }, synonyms: [], popularity: 100000 };
+  const b = { id: 4, title: { romaji: "Kaguya-sama wo Kataritai" }, synonyms: [], popularity: 6000 };
+  assert.equal(rank("Kaguya-sama", [b, a])[0].m.id, 3);
+  // a name inside a synonym only does not count
+  assert.ok(fit("The Platform", { title: { romaji: "Danjou no Adamu" }, synonyms: ["Adam On the Platform"] }) < 0.8);
+});
+
+test("fit: a name equal to a main title without its subtitle fits fully", () => {
+  assert.equal(fit("Frieren", { title: { english: "Frieren: Beyond Journey's End" }, synonyms: [] }), 1);
+});
+
+test("instagramText joins the caption, the picture text and the speech", () => {
+  const text = instagramText({ caption: "Top manhwa", onScreenText: ["Doom Breaker", "Omniscient Reader"], transcript: "read Tower of God" });
+  assert.match(text, /^Caption: Top manhwa/);
+  assert.match(text, /Text on the pictures: Doom Breaker Omniscient Reader/);
+  assert.match(text, /Speech: read Tower of God/);
+  assert.equal(instagramText({ caption: "x" }), "Caption: x");
+});
+
+test("isRelevant reads the text field Perigon uses", () => {
+  assert.equal(isRelevant({ title: "Help", text: "any manhwa like this" }), true);
+});
+
+test("isComic wants a comic word as a whole word in the caption, or in a hashtag", () => {
+  assert.equal(isComic({ caption: "Best manhwa you must read" }), true);
+  assert.equal(isComic({ caption: "Fun day", hashtags: ["manhwarecommendations"] }), true);
+  assert.equal(isComic({ caption: "Rich in Manganese and zinc", hashtags: ["vitamins"] }), false);
+  assert.equal(isComic({ caption: "NEW YORKER safety" }), false);
+});
+
+test("wantsRecommendations finds posts that ask for or give recommendations", () => {
+  assert.equal(wantsRecommendations("Post title: Can someone recommend me?"), true);
+  assert.equal(wantsRecommendations("Post title: Looking for manhwa like this"), true);
+  assert.equal(wantsRecommendations("Post title: [news] Webtoon is cracking down"), false);
+});
+
+test("isComic does not take a comic word that is only a part of another word", () => {
+  assert.equal(isComic({ caption: "Halal grill", hashtags: ["mangalprime", "richmondhill"] }), false);
+  assert.equal(isComic({ caption: "Fun", hashtags: ["manhwarecommendations"] }), true);
+  assert.equal(isComic({ caption: "so many manhwas to read" }), true);
+});
+
+test("wantsRecommendations ignores common words like best and like this", () => {
+  assert.equal(wantsRecommendations("Caption: the best show, my favorite, love this one, like this"), false);
+  assert.equal(wantsRecommendations("Caption: any underrated manhwa? I want recs"), true);
+});
+
+test("limitPerAccount keeps the first posts of each account", () => {
+  const posts = ["a", "a", "b", "a", "b"].map((profileHandle, id) => ({ profileHandle, id }));
+  assert.deepEqual(limitPerAccount(posts, 2).map((p) => p.id), [0, 1, 2, 4]);
+});
+
+test("wantsRecommendations does not count words inside hashtags", () => {
+  assert.equal(wantsRecommendations("Caption: so good #animerecommendations #mangarecs #recommended"), false);
+  assert.equal(wantsRecommendations("Caption: so good, recommend me more #manga"), true);
 });
