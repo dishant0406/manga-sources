@@ -78,6 +78,7 @@
     "reddit": 8,
     "instagram": 7,
     "instagram_pages": 4,
-    "pick_min": 0.5
+    "pick_min": 0.5,
+    "slides": 6
   }
 }

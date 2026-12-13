@@ -5,7 +5,7 @@ import { cpSync, existsSync, mkdtempSync, readFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import test from "node:test";
-import { buildPicks, chunks, fit, rank, merge, pool, variants, summarize, findComments, instagramText, isComic, limitPerAccount, isRelevant, wantsRecommendations, kindOf, isNew, parseTitles, prune, scoreItem, signBytes, similarity, topComments } from "./recs.mjs";
+import { slideLines, buildPicks, chunks, fit, fitMain, rank, merge, pool, variants, summarize, findComments, instagramText, isComic, limitPerAccount, isRelevant, wantsRecommendations, kindOf, isNew, parseTitles, prune, scoreItem, signBytes, similarity, topComments } from "./recs.mjs";
 
 test("similarity: same title, small typos, other titles", () => {
   assert.equal(similarity("Berserk", "berserk"), 1);
@@ -247,4 +247,17 @@ test("limitPerAccount keeps the first posts of each account", () => {
 test("wantsRecommendations does not count words inside hashtags", () => {
   assert.equal(wantsRecommendations("Caption: so good #animerecommendations #mangarecs #recommended"), false);
   assert.equal(wantsRecommendations("Caption: so good, recommend me more #manga"), true);
+});
+
+test("fitMain counts main titles only, so a synonym alone is never accepted at once", () => {
+  const devil = { title: { romaji: "The Devil Butler" }, synonyms: ["Magic Emperor"] };
+  assert.ok(fitMain("Magic Emperor", devil) < 0.8);
+  assert.ok(fit("Magic Emperor", devil) >= 0.8);
+  assert.equal(fitMain("Frieren", { title: { english: "Frieren: Beyond Journey's End" }, synonyms: [] }), 1);
+});
+
+test("slideLines keeps one title for each line and drops NONE and list marks", () => {
+  assert.deepEqual(slideLines("1. The Dungeon Painter\n- Fog Land\n\nNONE"), ["The Dungeon Painter", "Fog Land"]);
+  assert.deepEqual(slideLines("NONE"), []);
+  assert.deepEqual(slideLines(undefined), []);
 });
