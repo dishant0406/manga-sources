@@ -16,6 +16,10 @@ on:
         description: "Start with an empty state: read every thread and reel again"
         type: boolean
         default: false
+      genres:
+        description: "Only search these genres: all, or ids with commas (for example sports,isekai). Empty is the normal daily run."
+        type: string
+        default: ""
 
 # One run at a time, and not at the same time as the source list publish.
 concurrency:
@@ -65,6 +69,9 @@ jobs:
           COMPOSIO_CONSUMER_KEY: ${{ secrets.COMPOSIO_CONSUMER_KEY }}
           OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
           PICKS_SIGNING_KEY: ${{ secrets.PICKS_SIGNING_KEY }}
+          # A run for chosen genres leaves out the daily searches, so it has the time for the genres (a genre takes 1 to 3 minutes).
+          RECS_GENRES: ${{ inputs.genres }}
+          RECS_MINUTES: ${{ inputs.genres && '45' || '30' }}
         run: node recs/recs.mjs run
 
       - name: Publish
@@ -76,6 +83,7 @@ jobs:
           AWS_RESPONSE_CHECKSUM_VALIDATION: when_required
         run: |
           set -euo pipefail
+          shopt -s nullglob
           test -s recs-out/picks.json.sig
           test -s recs-out/picks-genres.json.sig
           endpoint="https://${{ secrets.R2_ACCOUNT_ID }}.r2.cloudflarestorage.com"
@@ -84,12 +92,19 @@ jobs:
           # The signature first, then the file it signs, as with the source list.
           aws s3 cp recs-out/picks.json.sig "$dest/picks.json.sig" --content-type text/plain $upload
           aws s3 cp recs-out/picks.json "$dest/picks.json" --content-type application/json $upload
-          # The genre rows, in a second file: the apps in the stores do not read it yet.
+          # The genres, in one file for each genre (the apps in the stores do not read them yet). The index goes last:
+          # when it lists a genre, the file of that genre is already there.
+          for file in recs-out/picks-genre-*.json; do
+            test -s "$file.sig"
+            aws s3 cp "$file.sig" "$dest/$(basename "$file").sig" --content-type text/plain $upload
+            aws s3 cp "$file" "$dest/$(basename "$file")" --content-type application/json $upload
+          done
           aws s3 cp recs-out/picks-genres.json.sig "$dest/picks-genres.json.sig" --content-type text/plain $upload
           aws s3 cp recs-out/picks-genres.json "$dest/picks-genres.json" --content-type application/json $upload
           aws s3 cp recs-out/state.json "s3://akidev-sources/state/recs.json" --content-type application/json --endpoint-url "$endpoint"
 
           # What readers get is what was just signed.
           # (A new query string skips yesterday's copy in the cache.)
-          curl -fsS "https://sources.akidev.live/read/v1/picks.json?t=$(date +%s)" | cmp - recs-out/picks.json
-          curl -fsS "https://sources.akidev.live/read/v1/picks-genres.json?t=$(date +%s)" | cmp - recs-out/picks-genres.json
+          for file in recs-out/picks.json recs-out/picks-genres.json recs-out/picks-genre-*.json; do
+            curl -fsS "https://sources.akidev.live/read/v1/$(basename "$file")?t=$(date +%s)" | cmp - "$file"
+          done

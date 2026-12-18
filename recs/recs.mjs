@@ -1,9 +1,12 @@
 // Daily manga picks. Reads Reddit threads, Instagram posts and TikTok posts that people write about manga, manhwa and
-// manhua, pulls out the titles, matches them to AniList and writes a signed picks.json (four lists) and a signed
-// picks-genres.json (one row for each genre).
+// manhua, pulls out the titles, matches them to AniList and writes a signed picks.json (four lists), and for the
+// genres one signed picks-genre-<id>.json for each genre (up to 30 titles) and a signed picks-genres.json (the index).
 //
 //   node recs/recs.mjs run [--tiny] [--reuse] [--out DIR] [--state FILE] [--map FILE]
 //   node recs/recs.mjs keygen FILE
+//
+// RECS_GENRES=all (or ids with commas, "sports,isekai") makes a run for those genres only, without the daily searches.
+// RECS_MINUTES is the time for matching titles (30 by default).
 //
 // A run only writes files in --out (default recs-out). It never uploads: the workflow does that.
 // Keys come from the environment: JUSTONE_TOKEN (JustOneAPI: Instagram and TikTok searches and comments),
@@ -16,7 +19,7 @@
 // names or links.
 
 import { createHash, createPrivateKey, generateKeyPairSync, sign } from "node:crypto";
-import { mkdir, readFile, writeFile } from "node:fs/promises";
+import { mkdir, readdir, readFile, rm, writeFile } from "node:fs/promises";
 import { join } from "node:path";
 
 const env = process.env;
@@ -199,8 +202,9 @@ export function isRequest(post, sub = {}) {
 
 // The posts of a subreddit that are read today: real threads (not removed, not adult, not pinned) with enough
 // comments, that ask for titles, are not too old and were not read before.
-export function chooseReddit(posts, sub, state, items, { max, min_comments, max_age_days = Infinity }) {
+export function chooseReddit(posts, sub, state, items, { max, min_comments, max_age_days = Infinity, about }) {
   return posts
+    .filter((p) => !about || about.test(`${p.title} ${p.text ?? ""}`))
     .filter((p) => p.id && p.created && p.title && !p.nsfw && !p.stickied && !/^\[(removed|deleted)\]/i.test(p.title))
     .filter((p) => p.comments >= min_comments && ageDays(dateOf(p.created)) <= max_age_days)
     .filter((p) => isRequest(p, sub))
@@ -420,19 +424,71 @@ async function collectTikTok(map, state, items, tiny) {
 
 // ---------- Collect: genres ----------
 
-// A few genres a day. For each one, the best TikTok posts of the month, and the threads of the recommendation
-// subreddit that talk about the genre (any age: an old thread with 500 comments is full of titles). The genre of a
-// title is never taken from these searches. AniList says it later, when the title is matched.
-async function collectGenres(map, state, items) {
+// Which genres to search today. `wanted` is the RECS_GENRES setting: "all", or ids with commas ("sports,isekai"). Without
+// it, the genres that were searched longest ago (a genre that was never searched comes first).
+export function genresToSearch(config, state, wanted = "") {
+  const list = config.list ?? [];
+  if (wanted) {
+    const ids = wanted === "all" ? list.map((g) => g.id) : wanted.split(",").map((id) => id.trim()).filter(Boolean);
+    const unknown = ids.filter((id) => !list.some((g) => g.id === id));
+    if (unknown.length) throw new Error(`unknown genre: ${unknown.join(", ")}`);
+    return list.filter((g) => ids.includes(g.id));
+  }
+  const last = (genre) => state.genres?.[genre.id]?.day ?? "";
+  return [...list].sort((a, b) => last(a).localeCompare(last(b))).slice(0, config.per_day);
+}
+
+// For each genre: the threads of the recommendation subreddits that talk about it, of any age and even small ones (the
+// threads about one genre have 5 to 70 comments, and each one lists titles of that genre). Only a thread that says the
+// genre in its title or text is kept: the search also gives threads about other things. TikTok is not searched for a genre:
+// in a test on one genre it cost 7 calls and gave no new title. The same search gives the same posts, so each search uses
+// the next pair of subreddit and word (the number of searches made for the genre, saved in the state, picks the pair; each
+// pair comes once before one comes again). The genre of a title is never taken from these searches. AniList says it later,
+// when the title is matched. Each item carries the id of its genre, so it has its own slots for comments. Returns the
+// genres whose searches all worked, with the number of searches that were made for each.
+async function collectGenres(map, state, items, wanted) {
   const config = map.genres;
-  if (!config) return;
-  for (const genre of rotate(config.list, config.per_day)) {
-    await searchTikTok(`${genre.title} manhwa`, "ONE_MONTH", map.tiktok, state, items, config.tiktok_per_genre);
-    await attempt(`genre ${genre.id} reddit`, async () => {
-      const sub = { name: config.subreddit, weight: 1, all: true };
-      const data = await justone("/api/reddit/search/v1", { keyword: `subreddit:${sub.name} ${genre.title}` });
-      addRedditPosts(findPosts(data).map(redditPost), sub, state, items, { max: config.reddit_per_genre, min_comments: config.min_comments }, map.fresh_days);
-    });
+  if (!config) return [];
+  const asked = Boolean(wanted);
+  const words = asked ? config.words_when_asked ?? 2 : config.words_per_pass ?? 1;
+  const searched = [];
+  for (const genre of genresToSearch(config, state, wanted)) {
+    const made = state.genres?.[genre.id]?.searches ?? 0;
+    let worked = true;
+    const before = items.length;
+    for (let i = 0; i < words; i++) {
+      const { subreddit, word } = searchPair(config, made + i);
+      worked &&= Boolean(await attempt(`genre ${genre.id} reddit`, async () => {
+        const sub = { name: subreddit, weight: 1, all: true };
+        const data = await justone("/api/reddit/search/v1", { keyword: `subreddit:${sub.name} ${genre.title} ${word}` });
+        addRedditPosts(findPosts(data).map(redditPost), sub, state, items, { max: config.reddit_per_genre, min_comments: config.min_comments, about: genreWords(genre) }, map.fresh_days);
+        return true;
+      }));
+    }
+    for (const item of items.slice(before)) item.genre = genre.id;
+    log(`genre ${genre.id}: ${items.length - before} new threads`);
+    if (worked) searched.push({ id: genre.id, searches: words });
+  }
+  return searched;
+}
+
+// The pair of subreddit and word for the n-th search of a genre. All the pairs come once before one comes again.
+export function searchPair({ subreddits, reddit_words }, n) {
+  const at = n % (subreddits.length * reddit_words.length);
+  return { subreddit: subreddits[at % subreddits.length], word: reddit_words[Math.floor(at / subreddits.length)] };
+}
+
+// "Sci-Fi" is written "sci-fi", "sci fi" or "Sci-Fi" in a title: the words of the genre with anything between them.
+export const genreWords = (genre) => new RegExp(`\\b${genre.title.split(/\W+/).filter(Boolean).join("\\W+")}`, "i");
+
+// A genre counts as done when its searches worked and every item of them was read (marked as read in the state). Then
+// the genre goes to the end of the line. A thread that was not read (no slot for its comments, a failed lookup) keeps the
+// genre first in line.
+export function markGenres(state, searched, items, read) {
+  for (const { id, searches } of searched) {
+    if (items.filter((item) => item.genre === id).every((item) => read.has(item.key))) {
+      state.genres = { ...state.genres, [id]: { day: day(), searches: (state.genres?.[id]?.searches ?? 0) + searches } };
+    }
   }
 }
 
@@ -547,13 +603,18 @@ export async function addComments(items, config) {
   const readable = items.filter((item) => item.count >= (item.kind === "reddit" ? 5 : config.min_comments));
   const asks = (item) => wantsRecommendations(item.text);
   const order = (a, b) => Number(asks(b)) - Number(asks(a)) || b.count * b.weight - a.count * a.weight;
-  // Each source has its own slots, so a source with big threads cannot take all of them.
-  const reddit = readable.filter((item) => item.kind === "reddit").sort(order).slice(0, config.reddit);
-  const social = async (kind, slots) => (await pickPosts(readable.filter((item) => item.kind === kind), config.pick_min)).slice(0, slots);
-  const instagram = await social("instagram", config.instagram);
-  const tiktok = await social("tiktok", config.tiktok);
-  const best = [...reddit, ...instagram, ...tiktok];
-  trace(`comments: ${reddit.length} Reddit posts (by their words), ${instagram.length} Instagram and ${tiktok.length} TikTok posts (chosen by the model, at least ${config.pick_min})`);
+  // Each source has its own slots, so a source with big threads cannot take all of them. The threads of the genre
+  // searches have slots of their own: the old, big thread of a genre must not take a slot of today's news, and a thread
+  // that is read by its title only is full of nothing.
+  const daily = readable.filter((item) => !item.genre);
+  const forGenres = readable.filter((item) => item.genre);
+  const reddit = daily.filter((item) => item.kind === "reddit").sort(order).slice(0, config.reddit);
+  const social = async (from, kind, slots) => (await pickPosts(from.filter((item) => item.kind === kind), config.pick_min)).slice(0, slots);
+  const instagram = await social(daily, "instagram", config.instagram);
+  const tiktok = await social(daily, "tiktok", config.tiktok);
+  const genreReddit = forGenres.sort(order).slice(0, config.genre_reddit ?? 24);
+  const best = [...reddit, ...instagram, ...tiktok, ...genreReddit];
+  trace(`comments: ${reddit.length} Reddit posts (by their words), ${instagram.length} Instagram and ${tiktok.length} TikTok posts (chosen by the model, at least ${config.pick_min}), ${genreReddit.length} Reddit posts for the genres`);
   const run = { blocked: 0, composioBlocked: false, fallback: config.reddit_fallback };
   // The slides of every carousel are read: the pictures come with the search, so this costs no JustOne call.
   const carousels = items.filter((item) => item.kind === "instagram" && item.type !== "reel" && item.slides?.length >= 3).slice(0, config.slides ?? 0);
@@ -574,6 +635,8 @@ export async function addComments(items, config) {
       item.partial = true; // read again tomorrow
     }
   }
+  // A thread with no comment slot is read by its title only. That is enough for news. For a genre it is not: such a thread is read again later.
+  for (const item of forGenres) if (!best.includes(item)) item.partial = true;
   return best.length;
 }
 
@@ -990,27 +1053,47 @@ export function buildPicks(state, config = {}, today = day()) {
 // in a row when AniList says so, and the best-talked-about titles come first, old threads counted. A row with fewer than
 // `genre_min` titles is left out. The rows may repeat a title that is in the four lists.
 export function buildGenres(state, config = {}, today = day()) {
-  const { genres = [], genre_size = 10, genre_min = 4 } = config;
-  const candidates = Object.entries(scoreTitles(state, config, today)).filter(([id]) => allowed(state.meta[id], config));
+  const { genre_size = 30, genre_min = 8 } = config;
   const rows = [];
-  for (const genre of genres) {
-    const inGenre = (m) => (genre.genre && (m.genres ?? []).includes(genre.genre)) || (genre.tag && (m.tags ?? []).includes(genre.tag));
-    const picks = candidates
-      .filter(([id]) => inGenre(state.meta[id]))
-      .sort((a, b) => b[1].score - a[1].score)
-      .slice(0, genre_size)
-      .map(([id, entry]) => pickView(id, entry, state));
+  for (const { genre, found } of genreCandidates(state, config, today)) {
+    const picks = found.slice(0, genre_size).map(([id, entry]) => pickView(id, entry, state));
     if (picks.length >= genre_min) rows.push({ id: genre.id, title: genre.title, picks });
   }
-  return { schema: 1, generated: new Date().toISOString(), genres: rows };
+  return { generated: new Date().toISOString(), genres: rows };
 }
 
-// Reads are forgotten after 30 days (90 for an evergreen post, so it is not paid for again). A thread is kept for the
-// two weeks that "new" looks at (60 days for an evergreen one, which feeds the gems and the genres).
+// Every title that AniList puts in a genre (or tag) and that is allowed, the best-talked-about first. The row shows the
+// first `genre_size` of them. The report counts all of them, so it shows how much the searches for a genre still need to add.
+export function genreCandidates(state, config = {}, today = day()) {
+  const { genres = [] } = config;
+  const all = Object.entries(scoreTitles(state, config, today)).filter(([id]) => allowed(state.meta[id], config));
+  return genres.map((genre) => {
+    const inGenre = (m) => (genre.genre && (m.genres ?? []).includes(genre.genre)) || (genre.tag && (m.tags ?? []).includes(genre.tag));
+    return { genre, found: all.filter(([id]) => inGenre(state.meta[id])).sort((a, b) => b[1].score - a[1].score) };
+  });
+}
+
+// The genre rows go to the apps in one file for each genre, so a phone loads only the genre that a person opens. A genre
+// file has the same shape as picks.json with one list, so the apps read it with the code that reads picks.json. The id of
+// the genre is inside the signed text, so a signed file cannot be served at the address of another genre. The index lists
+// the genres (schema 2, no picks), and it is uploaded last.
+export const genreFile = (id) => `picks-genre-${id}.json`;
+export function splitGenres({ generated, genres }) {
+  return {
+    index: { schema: 2, generated, genres: genres.map((g) => ({ id: g.id, title: g.title, count: g.picks.length, file: genreFile(g.id) })) },
+    files: genres.map((g) => ({ name: genreFile(g.id), body: { schema: 1, generated, lists: [{ id: g.id, title: g.title, picks: g.picks }] } })),
+  };
+}
+
+// Reads are forgotten after 30 days (55 for an evergreen post). A thread is kept for the two weeks that "new" looks at
+// (60 days for an evergreen one, which feeds the gems and the genres). A read must end before its thread is forgotten: if
+// not, the titles of an old thread are missing for days, and cannot be read again.
+export const READ_DAYS = { normal: 30, evergreen: 55 };
+export const THREAD_DAYS = { normal: 14, evergreen: 60 };
 export function prune(state) {
   const old = (when, days) => when < day(days);
-  for (const [key, value] of Object.entries(state.seen)) if (old(value.t, value.k ?? 30)) delete state.seen[key];
-  for (const [key, value] of Object.entries(state.threads)) if (old(value.day, value.evergreen ? 60 : 14)) delete state.threads[key];
+  for (const [key, value] of Object.entries(state.seen)) if (old(value.t, value.k ?? READ_DAYS.normal)) delete state.seen[key];
+  for (const [key, value] of Object.entries(state.threads)) if (old(value.day, value.evergreen ? THREAD_DAYS.evergreen : THREAD_DAYS.normal)) delete state.threads[key];
   for (const [key, when] of Object.entries(state.miss ?? {})) if (old(when, 14)) delete state.miss[key];
 }
 
@@ -1033,7 +1116,7 @@ async function readJson(path, fallback) {
 }
 
 // What the run found, in counts only (no titles, no text), to see if the lists are balanced.
-function report(picks, genres, state, rawNames) {
+function report(picks, genres, state, rawNames, genreConfig) {
   const count = (list, by) => list.reduce((all, x) => ({ ...all, [by(x)]: (all[by(x)] ?? 0) + 1 }), {});
   const age = (t) => { const days = ageDays(t.posted ?? t.day); return days <= 3 ? "0-3" : days <= 7 ? "4-7" : days <= 14 ? "8-14" : "15+"; };
   log("\nREPORT (counts only)");
@@ -1044,7 +1127,12 @@ function report(picks, genres, state, rawNames) {
   }
   const threads = Object.values(state.threads);
   log(`  threads kept: ${threads.length} | by source ${JSON.stringify(count(threads, (t) => t.kind))} | by age in days ${JSON.stringify(count(threads, age))}`);
-  log(`  genre rows: ${genres.genres.map((g) => `${g.id}:${g.picks.length}`).join(" ") || "none"}`);
+  // For each genre: all the titles that AniList puts in it (the row shows the best of them), how many titles of the row
+  // are in two threads or more, and how many are Reddit-first (the apps open Reddit and Instagram links only).
+  for (const { genre, found } of genreCandidates(state, genreConfig)) {
+    const row = genres.genres.find((g) => g.id === genre.id);
+    log(`  genre ${genre.id}: ${found.length} titles known, row ${row ? row.picks.length : "left out"}${row ? `, ${row.picks.filter((p) => p.mentions >= 2).length} in 2+ threads` : ""}`);
+  }
   const missed = rawNames.filter((n) => !n.matched).length;
   log(`  titles named ${rawNames.length}, found on AniList ${rawNames.length - missed}, not found ${missed} (${Math.round((100 * missed) / Math.max(1, rawNames.length))}%)`);
 }
@@ -1077,24 +1165,31 @@ async function main() {
 
   // 1. Collect (or reuse what a past run saved, to tune the next steps without paying again).
   let items = [];
+  let searched = []; // the genres whose searches all worked, with the number of searches
+  const wanted = (env.RECS_GENRES ?? "").trim();
   if (flag("--reuse")) {
     items = await readJson(join(out, "items.json"), []);
   } else {
-    await collectReddit(map, state, items, tiny);
-    await collectInstagram(map, state, items, tiny);
-    await collectTikTok(map, state, items, tiny);
-    if (!tiny) await collectGenres(map, state, items);
+    // With RECS_GENRES the run is for those genres only: the daily searches are left out, so the time and the calls go to the genres.
+    if (!wanted) {
+      await collectReddit(map, state, items, tiny);
+      await collectInstagram(map, state, items, tiny);
+      await collectTikTok(map, state, items, tiny);
+    }
+    if (!tiny) searched = await collectGenres(map, state, items, wanted);
     const read = await addComments(items, tiny ? { ...map.comments, reddit: 1, instagram: 1, tiktok: 1 } : map.comments);
     await writeFile(join(out, "items.json"), JSON.stringify(items));
     log(`comments read for ${read} posts`);
   }
-  items = interleave(items);
+  // Today's items first, then the genre items: if the time is up, the genres are searched again, the news is not lost.
+  items = [...interleave(items.filter((item) => !item.genre)), ...interleave(items.filter((item) => item.genre))];
   log(`collected ${items.length} items ${JSON.stringify(items.reduce((all, i) => ({ ...all, [i.kind]: (all[i.kind] ?? 0) + 1 }), {}))} (${used.justone} JustOne calls, ${used.composio} Composio calls)`);
 
   // 2 and 3. Extract the titles, match them, and keep each item's scores in the state.
   let named = 0;
   let lookupFailed = false;
   const rawNames = [];
+  const read = new Set(); // the items that were read completely (marked as read in the state)
   // AniList answers 30 requests a minute, so a thread that names 140 titles takes 5 minutes. When the time is up, the
   // items that are left are not marked as read, so they are read tomorrow (the titles found so far are kept, and cost nothing then).
   const deadline = Date.now() + Number(env.RECS_MINUTES || 30) * 60000;
@@ -1133,10 +1228,14 @@ async function main() {
     // today must not count as "talked about this week".
     state.threads[item.key] = { day: day(), posted: item.posted ?? day(), evergreen: Boolean(item.evergreen), kind: item.kind, label: item.label, url: item.url, found: scoreItem(item, ids) };
     // A thread whose comments could not be read, or where a lookup failed, is tried again next time.
-    if (!item.partial && !lookupFailed) state.seen[item.key] = { n: item.count, t: day(), k: item.evergreen ? 90 : 30 };
+    if (!item.partial && !lookupFailed) {
+      state.seen[item.key] = { n: item.count, t: day(), k: item.evergreen ? READ_DAYS.evergreen : READ_DAYS.normal };
+      read.add(item.key);
+    }
     named += ids.length;
   }
   log(`named ${named} titles (${used.llm} model calls)`);
+  markGenres(state, searched, items, read);
 
   // 4. Fill in what AniList says about older titles, score, save, sign.
   prune(state);
@@ -1144,29 +1243,33 @@ async function main() {
   const lists = { kind_weight: map.kind_weight, fresh_days: map.fresh_days, ...map.lists };
   const picks = buildPicks(state, lists);
   const text = JSON.stringify(picks, null, 1) + "\n";
-  // The genre file has the same 256 KB limit as the picks file in the apps. It gets fewer titles for each genre until it fits.
-  let size = map.genres?.size ?? 10;
-  let genres;
-  let genreText;
-  do {
-    genres = buildGenres(state, { ...lists, genres: map.genres?.list ?? [], genre_size: size, genre_min: map.genres?.min ?? 4 });
-    genreText = JSON.stringify(genres, null, 1) + "\n";
-  } while (Buffer.byteLength(genreText) > 240000 && --size > 3);
-  if (Buffer.byteLength(text) > 240000 || Buffer.byteLength(genreText) > 240000) throw new Error("a picks file is too big for the apps");
+  const genreConfig = { ...lists, genres: map.genres?.list ?? [], genre_size: map.genres?.size ?? 30, genre_min: map.genres?.min ?? 8 };
+  const genres = buildGenres(state, genreConfig);
+  const { index, files } = splitGenres(genres);
+  // Each file has the 256 KB limit of the apps.
+  const genreTexts = files.map((file) => ({ name: file.name, text: JSON.stringify(file.body, null, 1) + "\n" }));
+  const indexText = JSON.stringify(index, null, 1) + "\n";
+  for (const { name, text: body } of [{ name: "picks.json", text }, { name: "picks-genres.json", text: indexText }, ...genreTexts]) {
+    if (Buffer.byteLength(body) > 240000) throw new Error(`${name} is too big for the apps`);
+  }
+  // A genre that has no file today (too few titles) must not keep the file of an older run in the output folder.
+  await Promise.all((await readdir(out)).filter((name) => /^picks-genre-.*\.json(\.sig)?$/.test(name)).map((name) => rm(join(out, name))));
   await writeFile(join(out, "picks.json"), text);
-  await writeFile(join(out, "picks-genres.json"), genreText);
+  await writeFile(join(out, "picks-genres.json"), indexText);
+  for (const { name, text: body } of genreTexts) await writeFile(join(out, name), body);
   await writeFile(join(out, "names.json"), JSON.stringify(rawNames, null, 1)); // the titles the model named, to check the matching
   await writeFile(statePath, JSON.stringify(state));
   if (env.PICKS_SIGNING_KEY) {
     await writeFile(join(out, "picks.json.sig"), signBytes(Buffer.from(text), env.PICKS_SIGNING_KEY) + "\n");
-    await writeFile(join(out, "picks-genres.json.sig"), signBytes(Buffer.from(genreText), env.PICKS_SIGNING_KEY) + "\n");
+    await writeFile(join(out, "picks-genres.json.sig"), signBytes(Buffer.from(indexText), env.PICKS_SIGNING_KEY) + "\n");
+    for (const { name, text: body } of genreTexts) await writeFile(join(out, name + ".sig"), signBytes(Buffer.from(body), env.PICKS_SIGNING_KEY) + "\n");
   }
-  log(`wrote ${picks.lists.reduce((n, l) => n + l.picks.length, 0)} picks in ${picks.lists.length} lists (${Buffer.byteLength(text)} bytes) and ${genres.genres.length} genre rows (${Buffer.byteLength(genreText)} bytes) to ${out}`);
+  log(`wrote ${picks.lists.reduce((n, l) => n + l.picks.length, 0)} picks in ${picks.lists.length} lists (${Buffer.byteLength(text)} bytes) and ${genres.genres.length} genre files (${genreTexts.map((g) => Buffer.byteLength(g.text)).reduce((a, b) => a + b, 0)} bytes in all) to ${out}`);
   for (const list of picks.lists) {
     log(`\n${list.title}`);
     list.picks.forEach((p, i) => log(`${String(i + 1).padStart(2)}. ${p.title} [${p.kind}, ${p.status}, ${p.year}] score ${p.score}, ${p.mentions} threads`));
   }
-  report(picks, genres, state, rawNames);
+  report(picks, genres, state, rawNames, genreConfig);
 }
 
 if (import.meta.url === `file://${process.argv[1]}`) {

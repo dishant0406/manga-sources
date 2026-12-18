@@ -43,13 +43,15 @@
     "max_per_account": 2
   },
   "genres": {
-    "subreddit": "manhwarecommendations",
-    "per_day": 2,
-    "tiktok_per_genre": 3,
-    "reddit_per_genre": 2,
-    "min_comments": 30,
-    "size": 10,
-    "min": 4,
+    "subreddits": ["manhwarecommendations", "MangaRecommendations"],
+    "reddit_words": ["recommend", "best", "underrated", "hidden gem"],
+    "per_day": 3,
+    "words_per_pass": 1,
+    "words_when_asked": 2,
+    "reddit_per_genre": 3,
+    "min_comments": 8,
+    "size": 30,
+    "min": 8,
     "list": [
       { "id": "action", "title": "Action", "genre": "Action" },
       { "id": "adventure", "title": "Adventure", "genre": "Adventure" },
@@ -88,6 +90,6 @@
     "tiktok": 4,
     "min_comments": 25,
     "pick_min": 0.5,
-    "slides": 12
+    "slides": 12, "genre_reddit": 48
   }
 }

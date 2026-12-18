@@ -5,7 +5,7 @@ import { cpSync, existsSync, mkdtempSync, readFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import test from "node:test";
-import { ageDays, ensureMeta, interleave, readableTitle, buildGenres, buildPicks, chooseInstagram, chooseReddit, chooseTikTok, chunks, findComments, findPosts, fit, fitMain, fromHashtag, fromSearch, fromTikTok, isComic, isNew, isRequest, justone, kindOf, limitPerAccount, merge, parseTitles, pool, prune, rank, redditPost, rotate, scoreItem, signBytes, similarity, slideLines, summarize, topComments, variants, wantsRecommendations } from "./recs.mjs";
+import { ageDays, ensureMeta, interleave, readableTitle, buildGenres, buildPicks, genreCandidates, genreFile, genresToSearch, genreWords, markGenres, searchPair, splitGenres, chooseInstagram, chooseReddit, chooseTikTok, chunks, findComments, findPosts, fit, fitMain, fromHashtag, fromSearch, fromTikTok, isComic, isNew, isRequest, justone, kindOf, limitPerAccount, merge, parseTitles, pool, prune, READ_DAYS, THREAD_DAYS, rank, redditPost, rotate, scoreItem, signBytes, similarity, slideLines, summarize, topComments, variants, wantsRecommendations } from "./recs.mjs";
 
 test("similarity: same title, small typos, other titles", () => {
   assert.equal(similarity("Berserk", "berserk"), 1);
@@ -145,10 +145,39 @@ test("buildGenres: a row for each genre or tag, best first, and a thin row is le
   }
   state.meta[6] = meta({ title: "Fight", genres: ["Action"] });
   state.threads["r:6"] = thread({ 6: 1 });
-  const { schema, genres } = buildGenres(state, { genres: [{ id: "romance", title: "Romance", genre: "Romance" }, { id: "action", title: "Action", genre: "Action" }, { id: "isekai", title: "Isekai", tag: "Isekai" }], genre_size: 3, genre_min: 2 }, "2026-12-12");
-  assert.equal(schema, 1);
+  const { genres } = buildGenres(state, { genres: [{ id: "romance", title: "Romance", genre: "Romance" }, { id: "action", title: "Action", genre: "Action" }, { id: "isekai", title: "Isekai", tag: "Isekai" }], genre_size: 3, genre_min: 2 }, "2026-12-12");
   assert.deepEqual(genres.map((g) => g.id), ["romance"]);
   assert.deepEqual(genres[0].picks.map((p) => p.title), ["R5", "R4", "R3"]);
+});
+
+test("genreCandidates counts every title of a genre, not only the ones that the row shows", () => {
+  const state = { meta: {}, threads: {} };
+  for (let id = 1; id <= 5; id++) {
+    state.meta[id] = meta({ title: "R" + id, genres: ["Romance"] });
+    state.threads["r:" + id] = thread({ [id]: id });
+  }
+  const [row] = genreCandidates(state, { genres: [{ id: "romance", title: "Romance", genre: "Romance" }] }, "2026-12-12");
+  assert.equal(row.found.length, 5);
+  assert.equal(buildGenres(state, { genres: [{ id: "romance", title: "Romance", genre: "Romance" }], genre_size: 2, genre_min: 1 }, "2026-12-12").genres[0].picks.length, 2);
+});
+
+test("splitGenres: one file for each genre in the shape of picks.json, with the id inside, and an index with no picks", () => {
+  const pick = { anilist: 1, title: "A", kind: "manhwa" };
+  const { index, files } = splitGenres({ generated: "2026-12-12T00:00:00Z", genres: [{ id: "sci-fi", title: "Sci-Fi", picks: [pick] }, { id: "horror", title: "Horror", picks: [pick, pick] }] });
+  assert.deepEqual(index, { schema: 2, generated: "2026-12-12T00:00:00Z", genres: [{ id: "sci-fi", title: "Sci-Fi", count: 1, file: "picks-genre-sci-fi.json" }, { id: "horror", title: "Horror", count: 2, file: "picks-genre-horror.json" }] });
+  assert.deepEqual(files.map((f) => f.name), ["picks-genre-sci-fi.json", "picks-genre-horror.json"]);
+  assert.deepEqual(files[1].body, { schema: 1, generated: "2026-12-12T00:00:00Z", lists: [{ id: "horror", title: "Horror", picks: [pick, pick] }] });
+  assert.equal(genreFile("martial-arts"), "picks-genre-martial-arts.json");
+});
+
+test("genresToSearch: the genres searched longest ago, or the ones that were asked for", () => {
+  const config = { per_day: 2, list: ["a", "b", "c", "d"].map((id) => ({ id, title: id.toUpperCase() })) };
+  assert.deepEqual(genresToSearch(config, {}).map((g) => g.id), ["a", "b"]); // none was searched: the list order
+  const state = { genres: { a: { day: "2026-12-10", searches: 1 }, b: { day: "2026-12-12", searches: 1 }, c: { day: "2026-12-11", searches: 1 } } };
+  assert.deepEqual(genresToSearch(config, state).map((g) => g.id), ["d", "a"]); // d never, then a (the oldest)
+  assert.deepEqual(genresToSearch(config, state, "c, a").map((g) => g.id), ["a", "c"]);
+  assert.deepEqual(genresToSearch(config, state, "all").map((g) => g.id), ["a", "b", "c", "d"]);
+  assert.throws(() => genresToSearch(config, state, "a,sports"), /unknown genre: sports/);
 });
 
 test("kindOf maps the country", () => {
@@ -230,6 +259,11 @@ test("fit: a short name inside a long title counts, a sequel does not", () => {
 test("variants: the title without its subtitle, and the longest word", () => {
   assert.deepEqual(variants("The Beginning After the End: Legacy"), ["Beginning After the End", "Beginning"]);
   assert.deepEqual(variants("Berserk"), []);
+});
+
+test("a read ends before its thread is forgotten, so the titles of an old thread are never missing", () => {
+  assert.ok(READ_DAYS.evergreen < THREAD_DAYS.evergreen);
+  assert.ok(READ_DAYS.normal >= THREAD_DAYS.normal); // a recent thread is not read again after two weeks: it is not news any more
 });
 
 test("prune forgets old misses", () => {
@@ -464,4 +498,48 @@ test("ensureMeta asks AniList for 50 titles at a time, and only for titles of an
   } finally {
     globalThis.fetch = real;
   }
+});
+
+test("searchPair: every pair of subreddit and word comes once before one comes again", () => {
+  const config = { subreddits: ["a", "b"], reddit_words: ["w", "x", "y", "z"] };
+  const pairs = Array.from({ length: 8 }, (_, n) => searchPair(config, n));
+  assert.equal(new Set(pairs.map((p) => `${p.subreddit}/${p.word}`)).size, 8);
+  assert.deepEqual(searchPair(config, 8), searchPair(config, 0));
+  // An asked run (2 searches) followed by a daily run (1 search) uses 3 different pairs.
+  assert.equal(new Set([0, 1, 2].map((n) => JSON.stringify(searchPair(config, n)))).size, 3);
+});
+
+test("genreWords: the genre in a title, however it is written", () => {
+  const post = (title, text = "") => ({ title, text });
+  const about = (genre, p) => genreWords({ title: genre }).test(`${p.title} ${p.text}`);
+  assert.ok(about("Sports", post("Best sports manhwa?")));
+  assert.ok(about("Sci-Fi", post("looking for sci fi manga")));
+  assert.ok(about("Sci-Fi", post("Sci-Fi recs")));
+  assert.ok(about("Slice of Life", post("cozy", "I love slice-of-life stories")));
+  assert.ok(!about("Sports", post("Looking for manga like Kingdom and Blue Lock")));
+  assert.ok(!about("Horror", post("Romance manga recommendations!")));
+});
+
+test("chooseReddit keeps only the threads about the genre when it is asked to", () => {
+  const sub = { name: "manhwarecommendations", all: true };
+  const post = (id, title) => ({ id, created: Math.floor(Date.now() / 1000), title, comments: 20, score: 5, text: "" });
+  const posts = [post("a", "Best sports manhwa"), post("b", "Romance recs")];
+  const state = { seen: {} };
+  assert.deepEqual(chooseReddit(posts, sub, state, [], { max: 5, min_comments: 8 }).map((p) => p.id), ["a", "b"]);
+  assert.deepEqual(chooseReddit(posts, sub, state, [], { max: 5, min_comments: 8, about: genreWords({ title: "Sports" }) }).map((p) => p.id), ["a"]);
+});
+
+test("markGenres: a genre is done only when all its items were read", () => {
+  const items = [{ key: "r:1", genre: "sports" }, { key: "r:2", genre: "sports" }, { key: "r:3", genre: "isekai" }, { key: "r:9" }];
+  const state = { genres: { isekai: { day: "2026-12-01", searches: 2 } } };
+  // r:2 was not read (no slot for its comments, or a failed lookup), r:3 was.
+  markGenres(state, [{ id: "sports", searches: 2 }, { id: "isekai", searches: 1 }], items, new Set(["r:1", "r:3"]));
+  assert.equal(state.genres.sports, undefined); // not done: it comes first again
+  assert.equal(state.genres.isekai.searches, 3);
+  assert.notEqual(state.genres.isekai.day, "2026-12-01");
+  markGenres(state, [{ id: "sports", searches: 2 }], items, new Set(["r:1", "r:2", "r:3"]));
+  assert.equal(state.genres.sports.searches, 2);
+  // A genre with no thread to read (nothing new) is done too.
+  markGenres(state, [{ id: "horror", searches: 1 }], items, new Set());
+  assert.equal(state.genres.horror.searches, 1);
 });
