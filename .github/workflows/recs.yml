@@ -28,7 +28,7 @@ permissions:
 jobs:
   picks:
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 60
     steps:
       - uses: actions/checkout@v4
 
@@ -61,7 +61,7 @@ jobs:
 
       - name: Make the picks
         env:
-          PERIGON_API_KEY: ${{ secrets.PERIGON_API_KEY }}
+          JUSTONE_TOKEN: ${{ secrets.JUSTONE_TOKEN }}
           COMPOSIO_CONSUMER_KEY: ${{ secrets.COMPOSIO_CONSUMER_KEY }}
           OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
           PICKS_SIGNING_KEY: ${{ secrets.PICKS_SIGNING_KEY }}
@@ -77,14 +77,19 @@ jobs:
         run: |
           set -euo pipefail
           test -s recs-out/picks.json.sig
+          test -s recs-out/picks-genres.json.sig
           endpoint="https://${{ secrets.R2_ACCOUNT_ID }}.r2.cloudflarestorage.com"
           dest="s3://akidev-sources/read/v1"
           upload="--endpoint-url $endpoint --cache-control public,max-age=300"
           # The signature first, then the file it signs, as with the source list.
           aws s3 cp recs-out/picks.json.sig "$dest/picks.json.sig" --content-type text/plain $upload
           aws s3 cp recs-out/picks.json "$dest/picks.json" --content-type application/json $upload
+          # The genre rows, in a second file: the apps in the stores do not read it yet.
+          aws s3 cp recs-out/picks-genres.json.sig "$dest/picks-genres.json.sig" --content-type text/plain $upload
+          aws s3 cp recs-out/picks-genres.json "$dest/picks-genres.json" --content-type application/json $upload
           aws s3 cp recs-out/state.json "s3://akidev-sources/state/recs.json" --content-type application/json --endpoint-url "$endpoint"
 
           # What readers get is what was just signed.
           # (A new query string skips yesterday's copy in the cache.)
           curl -fsS "https://sources.akidev.live/read/v1/picks.json?t=$(date +%s)" | cmp - recs-out/picks.json
+          curl -fsS "https://sources.akidev.live/read/v1/picks-genres.json?t=$(date +%s)" | cmp - recs-out/picks-genres.json

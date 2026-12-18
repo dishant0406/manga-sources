@@ -5,7 +5,7 @@ import { cpSync, existsSync, mkdtempSync, readFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import test from "node:test";
-import { slideLines, buildPicks, chunks, fit, fitMain, rank, merge, pool, variants, summarize, findComments, instagramText, isComic, limitPerAccount, isRelevant, wantsRecommendations, kindOf, isNew, parseTitles, prune, scoreItem, signBytes, similarity, topComments } from "./recs.mjs";
+import { ageDays, ensureMeta, interleave, readableTitle, buildGenres, buildPicks, chooseInstagram, chooseReddit, chooseTikTok, chunks, findComments, findPosts, fit, fitMain, fromHashtag, fromSearch, fromTikTok, isComic, isNew, isRequest, justone, kindOf, limitPerAccount, merge, parseTitles, pool, prune, rank, redditPost, rotate, scoreItem, signBytes, similarity, slideLines, summarize, topComments, variants, wantsRecommendations } from "./recs.mjs";
 
 test("similarity: same title, small typos, other titles", () => {
   assert.equal(similarity("Berserk", "berserk"), 1);
@@ -86,34 +86,85 @@ test("buildPicks makes four lists, one list per title, and drops the overhyped",
   assert.deepEqual(lists[0].picks[0].names, ["Other Name"]);
 });
 
-test("buildPicks: 'now' counts only the last days, and manhwa can be lifted", () => {
+test("buildPicks: a thread counts by the day it was written, and manhwa can be lifted", () => {
   const state = {
     meta: { 1: meta({ title: "Solo", year: 2022 }), 2: meta({ title: "Naruto", country: "JP", year: 2022 }) },
-    threads: { "r:a": thread({ 1: 1, 2: 1.2 }), "r:b": thread({ 1: 5 }, { day: "2026-12-01" }) },
+    // The big thread about Solo was written 11 days ago. It was read today (day), but "this week" must not count it.
+    threads: { "r:a": thread({ 1: 1, 2: 1.2 }), "r:b": thread({ 1: 5 }, { day: "2026-12-12", posted: "2026-12-01" }) },
   };
   const week = (config) => buildPicks(state, config, "2026-12-12").lists.find((l) => l.id === "week").picks;
-  assert.deepEqual(week({}).map((p) => p.title), ["Solo", "Naruto"]);
-  const lifted = buildPicks(state, { kind_weight: { manhwa: 1.3 } }, "2026-12-12").lists.find((l) => l.id === "week").picks;
+  assert.deepEqual(week({}).map((p) => p.title), ["Naruto", "Solo"]);
+  const lifted = week({ kind_weight: { manhwa: 1.3 } });
   assert.deepEqual(lifted.map((p) => [p.title, p.kind]), [["Solo", "manhwa"], ["Naruto", "manga"]]);
   assert.equal(lifted[0].sources[0].url, "https://www.reddit.com/a");
+});
+
+test("buildPicks: an old post (evergreen) feeds the gems and never the weekly lists", () => {
+  const state = {
+    meta: { 1: meta({ title: "Old Favourite", year: 2020, status: "FINISHED", popularity: 9000, rating: 82 }), 2: meta({ title: "Hot", year: 2025 }) },
+    threads: {
+      "i:a": thread({ 1: 2 }, { kind: "instagram", url: "https://www.instagram.com/p/a/", day: "2026-12-12", posted: "2026-03-01", evergreen: true }),
+      "i:b": thread({ 1: 2 }, { kind: "instagram", url: "https://www.instagram.com/p/b/", day: "2026-12-12", posted: "2026-01-01", evergreen: true }),
+      "t:c": thread({ 2: 3 }, { kind: "tiktok", label: "TikTok", url: "https://www.tiktok.com/@a/video/1", posted: "2026-12-10" }),
+    },
+  };
+  const names = Object.fromEntries(buildPicks(state, {}, "2026-12-12").lists.map((l) => [l.id, l.picks.map((p) => p.title)]));
+  assert.deepEqual(names.gems, ["Old Favourite"]);
+  assert.deepEqual(names.week, ["Hot"]);
+  assert.deepEqual(names.now, []);
+});
+
+test("buildPicks: links the apps can open come first, and one source cannot fill a list", () => {
+  const meta1 = { 1: meta({ title: "Both", year: 2022 }) };
+  const both = { meta: meta1, threads: { "t:a": thread({ 1: 9 }, { kind: "tiktok", url: "https://www.tiktok.com/@a/video/1" }), "r:b": thread({ 1: 1 }) } };
+  const pick = buildPicks(both, {}, "2026-12-12").lists.find((l) => l.id === "week").picks[0];
+  assert.deepEqual(pick.sources.map((s) => s.kind), ["reddit", "tiktok"]);
+  const many = { meta: {}, threads: {} };
+  for (let id = 1; id <= 12; id++) {
+    many.meta[id] = meta({ title: "T" + id, year: 2022 });
+    many.threads["t:" + id] = thread({ [id]: 1 }, { kind: "tiktok", url: "https://www.tiktok.com/@a/video/" + id });
+  }
+  assert.equal(buildPicks(many, { max_unlinked_share: 0.5 }, "2026-12-12").lists.find((l) => l.id === "week").picks.length, 6);
+  // A source the apps can open is never cut: twelve Reddit picks stay twelve.
+  const linked = { meta: {}, threads: {} };
+  for (let id = 1; id <= 12; id++) { linked.meta[id] = meta({ title: "R" + id, year: 2022 }); linked.threads["r:" + id] = thread({ [id]: 1 }); }
+  assert.equal(buildPicks(linked, {}, "2026-12-12").lists.find((l) => l.id === "week").picks.length, 12);
+});
+
+test("buildPicks leaves out the titles that have a blocked tag", () => {
+  const state = { meta: { 1: meta({ title: "Clean" }), 2: meta({ title: "Blocked", tags: ["Nudity"] }) }, threads: { "r:a": thread({ 1: 1, 2: 5 }) } };
+  const picks = buildPicks(state, { exclude_tags: ["Nudity"] }, "2026-12-12").lists.flatMap((l) => l.picks.map((p) => p.title));
+  assert.deepEqual(picks, ["Clean"]);
+});
+
+test("buildGenres: a row for each genre or tag, best first, and a thin row is left out", () => {
+  const state = { meta: {}, threads: {} };
+  for (let id = 1; id <= 5; id++) {
+    state.meta[id] = meta({ title: "R" + id, genres: ["Romance"], tags: id === 5 ? ["Isekai"] : [] });
+    state.threads["r:" + id] = thread({ [id]: id });
+  }
+  state.meta[6] = meta({ title: "Fight", genres: ["Action"] });
+  state.threads["r:6"] = thread({ 6: 1 });
+  const { schema, genres } = buildGenres(state, { genres: [{ id: "romance", title: "Romance", genre: "Romance" }, { id: "action", title: "Action", genre: "Action" }, { id: "isekai", title: "Isekai", tag: "Isekai" }], genre_size: 3, genre_min: 2 }, "2026-12-12");
+  assert.equal(schema, 1);
+  assert.deepEqual(genres.map((g) => g.id), ["romance"]);
+  assert.deepEqual(genres[0].picks.map((p) => p.title), ["R5", "R4", "R3"]);
 });
 
 test("kindOf maps the country", () => {
   assert.deepEqual(["KR", "CN", "TW", "JP", undefined].map(kindOf), ["manhwa", "manhua", "manhua", "manga", "manga"]);
 });
 
-test("isRelevant keeps comic posts from a search and drops the rest", () => {
-  assert.equal(isRelevant({ title: "Best manhwa for beginners?" }), true);
-  assert.equal(isRelevant({ title: "Help", selftext: "any webtoon like this" }), true);
-  assert.equal(isRelevant({ title: "Best horror movies", subreddit: "horror" }), false);
-});
-
-test("prune forgets old reads and old threads", () => {
-  const old = "2000-01-01";
-  const state = { seen: { a: { n: 1, t: old }, b: { n: 1, t: new Date().toISOString().slice(0, 10) } }, threads: { a: { day: old }, b: { day: new Date().toISOString().slice(0, 10) } } };
+test("prune forgets old reads and old threads, and keeps an evergreen post longer", () => {
+  const today = new Date().toISOString().slice(0, 10);
+  const ago = (days) => new Date(Date.now() - days * 864e5).toISOString().slice(0, 10);
+  const state = {
+    seen: { old: { n: 1, t: "2000-01-01" }, now: { n: 1, t: today }, month: { n: 1, t: ago(40) }, evergreen: { n: 1, t: ago(40), k: 90 } },
+    threads: { old: { day: "2000-01-01" }, now: { day: today }, fortnight: { day: ago(20) }, evergreen: { day: ago(20), evergreen: true } },
+  };
   prune(state);
-  assert.deepEqual(Object.keys(state.seen), ["b"]);
-  assert.deepEqual(Object.keys(state.threads), ["b"]);
+  assert.deepEqual(Object.keys(state.seen), ["now", "evergreen"]);
+  assert.deepEqual(Object.keys(state.threads), ["now", "evergreen"]);
 });
 
 // The signature must be the same bytes the app already checks for the source list: sign one file with the
@@ -203,18 +254,6 @@ test("fit: a name equal to a main title without its subtitle fits fully", () => 
   assert.equal(fit("Frieren", { title: { english: "Frieren: Beyond Journey's End" }, synonyms: [] }), 1);
 });
 
-test("instagramText joins the caption, the picture text and the speech", () => {
-  const text = instagramText({ caption: "Top manhwa", onScreenText: ["Doom Breaker", "Omniscient Reader"], transcript: "read Tower of God" });
-  assert.match(text, /^Caption: Top manhwa/);
-  assert.match(text, /Text on the pictures: Doom Breaker Omniscient Reader/);
-  assert.match(text, /Speech: read Tower of God/);
-  assert.equal(instagramText({ caption: "x" }), "Caption: x");
-});
-
-test("isRelevant reads the text field Perigon uses", () => {
-  assert.equal(isRelevant({ title: "Help", text: "any manhwa like this" }), true);
-});
-
 test("isComic wants a comic word as a whole word in the caption, or in a hashtag", () => {
   assert.equal(isComic({ caption: "Best manhwa you must read" }), true);
   assert.equal(isComic({ caption: "Fun day", hashtags: ["manhwarecommendations"] }), true);
@@ -260,4 +299,169 @@ test("slideLines keeps one title for each line and drops NONE and list marks", (
   assert.deepEqual(slideLines("1. The Dungeon Painter\n- Fog Land\n\nNONE"), ["The Dungeon Painter", "Fog Land"]);
   assert.deepEqual(slideLines("NONE"), []);
   assert.deepEqual(slideLines(undefined), []);
+});
+
+test("rotate: a few entries a day, and every entry comes up within a few days", () => {
+  const list = ["a", "b", "c", "d", "e", "f", "g"];
+  const days = ["2026-12-10", "2026-12-11", "2026-12-12", "2026-12-13", "2026-12-14"];
+  assert.equal(rotate(list, 3, days[0]).length, 3);
+  assert.notDeepEqual(rotate(list, 3, days[0]), rotate(list, 3, days[1]));
+  assert.deepEqual([...new Set(days.flatMap((d) => rotate(list, 3, d)))].sort(), list);
+  assert.deepEqual(rotate(["a"], 3, days[0]), ["a"]);
+  assert.deepEqual(rotate(undefined, 3, days[0]), []);
+});
+
+test("ageDays counts from the date", () => {
+  assert.equal(ageDays("2026-12-10", "2026-12-12"), 2);
+  assert.equal(ageDays("2026-12-12", "2026-12-12"), 0);
+});
+
+// Reddit through Composio gives `t3` listings. JustOne gives GraphQL nodes. Both become the same post.
+test("findPosts and redditPost read both Reddit shapes", () => {
+  const classic = { data: { children: [{ kind: "t3", data: { id: "abc", title: "Recommend me a manhwa", selftext: "like Solo", score: 120, num_comments: 40, created_utc: 1797254484, link_flair_text: "Recommendation", over_18: false, stickied: false, subreddit: "manhwa" } }] } };
+  const justone = { data: { search: { posts: [{ __typename: "SubredditPost", id: "t3_xyz", postTitle: "Best gems?", commentCount: 77, score: 5, createdAt: "2026-12-10T10:00:00.000000+0000", flair: { text: "Discussion" }, isNsfw: false, isStickied: false, subreddit: { name: "manhwa", id: "t5_1" } }] } } };
+  const [a] = findPosts(classic).map(redditPost);
+  assert.deepEqual([a.id, a.title, a.comments, a.flair, a.sub, a.nsfw], ["abc", "Recommend me a manhwa", 40, "Recommendation", "manhwa", false]);
+  const [b] = findPosts(justone).map(redditPost);
+  assert.deepEqual([b.id, b.title, b.comments, b.flair, b.sub], ["xyz", "Best gems?", 77, "Discussion", "manhwa"]);
+  assert.equal(findPosts({ nothing: [1, 2, { subreddit: { id: "t5_1" } }] }).length, 0);
+});
+
+test("findComments reads Composio comments and JustOne comments", () => {
+  const justone = { postInfoById: { commentForest: { trees: [{ node: { __typename: "Comment", score: 4, content: { markdown: "Read Berserk" } } }] } } };
+  assert.deepEqual(findComments(justone), [{ text: "Read Berserk", score: 4 }]);
+});
+
+test("isRequest: the recommendation subreddits are trusted, the others must ask for titles", () => {
+  const post = (title, flair = "", text = "") => ({ title, flair, text });
+  assert.equal(isRequest(post("Weekly chat"), { all: true }), true);
+  assert.equal(isRequest(post("Best manhwa like Solo Leveling? Looking for more")), true);
+  assert.equal(isRequest(post("Funny panel"), {}), false);
+  assert.equal(isRequest(post("Funny panel", "Recommendation")), true);
+  assert.equal(isRequest(post("What are you reading this week?"), { also: "what are you reading" }), true);
+});
+
+test("chooseReddit keeps real, new threads that ask for titles, most comments first", () => {
+  const now = Date.now() / 1000;
+  const p = (id, over = {}) => ({ id, title: "Recommend me a manhwa", text: "", score: 5, comments: 50, created: now - 86400, flair: "", nsfw: false, stickied: false, sub: "x", ...over });
+  const state = { seen: { "r:read": { n: 50, t: "2026-12-10" } } };
+  const posts = [p("a", { comments: 30 }), p("b", { comments: 90 }), p("read"), p("nsfw", { nsfw: true }), p("pinned", { stickied: true }), p("few", { comments: 3 }), p("old", { created: now - 40 * 86400 }), p("gone", { title: "[removed]" })];
+  const got = chooseReddit(posts, {}, state, [{ key: "r:dup" }], { max: 5, min_comments: 12, max_age_days: 8 });
+  assert.deepEqual(got.map((x) => x.id), ["b", "a"]);
+  assert.deepEqual(chooseReddit(posts, {}, state, [{ key: "r:b" }], { max: 1, min_comments: 12, max_age_days: 8 }).map((x) => x.id), ["a"]);
+});
+
+test("fromSearch and fromHashtag give one post shape", () => {
+  const search = { code: "AAA", user: { username: "u1" }, caption: { text: "Best manhwa" }, like_count: 10, comment_count: 2, taken_at: 1797254484, product_type: "clips",
+    carousel_media: [{ image_versions: { items: [{ width: 1440, url: "big" }, { width: 750, url: "mid" }] } }] };
+  const hashtag = { shortcode: "BBB", owner: { username: "u2" }, edge_media_to_caption: { edges: [{ node: { text: "Top manga" } }] }, edge_liked_by: { count: 99 },
+    edge_media_to_comment: { count: 7 }, taken_at_timestamp: 1797254484, product_type: "feed",
+    edge_sidecar_to_children: { edges: [{ node: { display_resources: [{ src: "small", config_width: 320 }, { src: "mid", config_width: 750 }] } }] } };
+  const a = fromSearch(search);
+  const b = fromHashtag(hashtag);
+  assert.deepEqual([a.code, a.profileHandle, a.caption, a.likes, a.comments, a.posted, a.reel, a.slides], ["AAA", "u1", "Best manhwa", 10, 2, "2026-12-14", true, ["mid"]]);
+  assert.deepEqual([b.code, b.profileHandle, b.caption, b.likes, b.comments, b.reel, b.slides], ["BBB", "u2", "Top manga", 99, 7, false, ["mid"]]);
+  assert.equal(fromSearch({ code: "C" }).caption, "");
+});
+
+test("chooseInstagram: recent posts and old favourites are told apart, and an account gives a few", () => {
+  const config = { fresh_days: 14, min_reaction: 20, evergreen_min_likes: 1000, max_per_account: 2, fresh_per_day: 3, evergreen_per_day: 1, exclude_handles: ["spam"] };
+  const post = (code, over = {}) => ({ code, profileHandle: code, caption: "Best manhwa", likes: 100, comments: 5, posted: "2026-12-10", reel: false, slides: [], ...over });
+  const posts = [
+    post("a1", { profileHandle: "a", likes: 900 }), post("a2", { profileHandle: "a", likes: 800 }), post("a3", { profileHandle: "a", likes: 700 }),
+    post("b", { likes: 500 }), post("tiny", { likes: 3, comments: 1 }), post("news", { caption: "Rich in Manganese" }), post("spam", { profileHandle: "spam" }),
+    post("old1", { posted: "2026-03-01", likes: 5000 }), post("old2", { posted: "2026-03-01", likes: 4000 }), post("oldlow", { posted: "2026-03-01", likes: 200 }),
+  ];
+  const got = chooseInstagram(posts, config, { seen: {} }, "2026-12-12").map((p) => p.code);
+  assert.deepEqual(got, ["a1", "a2", "b", "old1"]);
+  const read = chooseInstagram(posts, config, { seen: { "i:b": { n: 5, t: "2026-12-11" } } }, "2026-12-12").map((p) => p.code);
+  assert.ok(!read.includes("b"));
+});
+
+test("fromTikTok and chooseTikTok keep liked comic posts, most liked first", () => {
+  const entry = (id, desc, likes, over = {}) => ({ aweme_info: { aweme_id: id, desc, author: { unique_id: over.author ?? id }, statistics: { digg_count: likes, comment_count: 10, play_count: 1 }, create_time: 1797254484, text_extra: over.tags ?? [] } });
+  const posts = [entry("1", "mr a's farm #manhwarecommendation", 9000), entry("2", "cooking", 90000), entry("3", "best manga", 100), entry("4", "manhwa gems", 20000, { author: "x" }), entry("5", "manhwa gems 2", 8000, { author: "x" }), entry("6", "manhwa gems 3", 7000, { author: "x" }), entry("7", "x", 5000, { tags: [{ hashtag_name: "webtoon" }] })].map(fromTikTok);
+  assert.equal(posts[0].posted, "2026-12-14");
+  const got = chooseTikTok(posts, { min_likes: 3000, max_per_account: 2 }, { seen: {} }).map((p) => p.code);
+  assert.deepEqual(got, ["4", "1", "5", "7"]); // "6" is a third post of the same account
+});
+
+test("normal keys: a Korean or Chinese title is not empty, so it can be matched", () => {
+  assert.equal(similarity("나 혼자만 레벨업", "나 혼자만 레벨업"), 1);
+  assert.ok(similarity("나 혼자만 레벨업", "나 혼자만 레벨") > 0.7);
+  assert.ok(similarity("나 혼자만 레벨업", "전지적 독자 시점") < 0.3);
+  assert.ok(fit("나 혼자만 레벨업", { title: { romaji: "Solo Leveling", english: null, native: "나 혼자만 레벨업" }, synonyms: [] }) >= 0.8);
+});
+
+test("justone: a failed call never shows the token", async () => {
+  process.env.JUSTONE_TOKEN = "SECRET-TOKEN-123";
+  const real = globalThis.fetch;
+  try {
+    globalThis.fetch = async () => new Response("no", { status: 400 });
+    await assert.rejects(() => justone("/api/x", { keyword: "a" }), (error) => { assert.ok(!error.message.includes("SECRET")); return /HTTP 400/.test(error.message); });
+    globalThis.fetch = async () => new Response(JSON.stringify({ code: 100, message: "bad" }), { status: 200 });
+    await assert.rejects(() => justone("/api/x"), (error) => { assert.ok(!error.message.includes("SECRET")); return /code 100/.test(error.message); });
+    let asked;
+    globalThis.fetch = async (url) => { asked = url; return new Response(JSON.stringify({ code: 0, data: { ok: 1 } }), { status: 200 }); };
+    assert.deepEqual(await justone("/api/y", { keyword: "manhwa recommendations" }), { ok: 1 });
+    assert.equal(asked.searchParams.get("token"), "SECRET-TOKEN-123");
+    assert.equal(asked.searchParams.get("keyword"), "manhwa recommendations");
+  } finally {
+    globalThis.fetch = real;
+  }
+});
+
+test("parseTitles drops the labels of a caption, and fit offers a name that is part of a long name", () => {
+  const reply = '{"titles":[{"name":"Name","votes":1,"stance":"mixed","kind":"manhwa"},{"name":"Title","votes":1},{"name":"Eleceed","votes":2,"stance":"recommend","kind":"manhwa"}]}';
+  assert.deepEqual(parseTitles(reply).map((t) => t.name), ["Eleceed"]);
+  const lucky = { title: { romaji: "Dingji Qiyun", english: "Lucky Me: I Secretly Cultivated for 1,000 Years", native: "顶级气运" }, synonyms: ["Top Tier Providence: Secretly Cultivate for a Thousand Years"] };
+  assert.ok(fit("Top Tier Providence", lucky) >= 0.85);
+  assert.ok(fitMain("Top Tier Providence", lucky) < 0.8); // not accepted at once: the model decides
+});
+
+test("interleave gives every source its turn", () => {
+  const items = [{ kind: "reddit", n: 1 }, { kind: "reddit", n: 2 }, { kind: "reddit", n: 3 }, { kind: "tiktok", n: 4 }, { kind: "instagram", n: 5 }, { kind: "tiktok", n: 6 }];
+  const order = interleave(items).map((i) => i.kind);
+  assert.deepEqual(order.slice(0, 3).sort(), ["instagram", "reddit", "tiktok"]);
+  assert.equal(order.length, 6);
+  assert.deepEqual(interleave([]), []);
+});
+
+test("buildPicks shows the written name of a work that has no English title, and keeps its romaji as another name", () => {
+  const state = { meta: { 1: meta({ title: "Bukbu Daegongui Michin Derilsawi", names: ["Crazy Son-in-Law"], year: 2022 }) }, alias: { 1: "Grand Duke of the North's Crazy Son-in-Law" }, threads: { "r:a": thread({ 1: 2 }) } };
+  const pick = buildPicks(state, {}, "2026-12-12").lists.flatMap((l) => l.picks)[0];
+  assert.equal(pick.title, "Grand Duke of the North's Crazy Son-in-Law");
+  assert.deepEqual(pick.names, ["Bukbu Daegongui Michin Derilsawi", "Crazy Son-in-Law"]);
+});
+
+test("readableTitle: the AniList synonym nearest to the written name, or nothing", () => {
+  const work = { title: { romaji: "Bukbu Daegongui Michin Derilsawi", english: null }, synonyms: ["북부 대공의 미친 사위", "Grand Duke of the North's Crazy Son-in-Law", "Crazy Son-in-Law"] };
+  assert.equal(readableTitle(work, "Grand Duke of the North's Crazy Son-in-Law"), "Grand Duke of the North's Crazy Son-in-Law");
+  assert.equal(readableTitle(work, "Grand Duke North Crazy Son in Law"), "Grand Duke of the North's Crazy Son-in-Law");
+  assert.equal(readableTitle(work, "Something else"), undefined); // a name that is not alike is never shown
+  assert.equal(readableTitle(work, "Bukbu Daegongui Michin Derilsawi"), undefined); // people wrote the romaji
+  assert.equal(readableTitle({ ...work, title: { ...work.title, english: "Crazy Son-in-Law" } }, "Grand Duke of the North's Crazy Son-in-Law"), undefined); // it has an English title
+  assert.equal(readableTitle({ title: { romaji: "Xyz Abc", english: null }, synonyms: ["악녀는 아가님을 지켜요"] }, "악녀는 아가님을 지켜요"), undefined); // Latin letters only
+});
+
+test("ensureMeta asks AniList for 50 titles at a time, and only for titles of an older kind", async () => {
+  const real = globalThis.fetch;
+  let requests = 0;
+  try {
+    globalThis.fetch = async (url, init) => {
+      requests++;
+      const ids = JSON.parse(init.body).variables.ids;
+      const media = ids.map((id) => ({ id, title: { romaji: "R" + id, english: "E" + id, native: "N" + id }, synonyms: [], countryOfOrigin: "KR", genres: ["Action"], tags: [{ name: "Nudity", rank: 73 }, { name: "Gore", rank: 20 }], coverImage: {}, startDate: {} }));
+      return new Response(JSON.stringify({ data: { Page: { media } } }), { status: 200 });
+    };
+    const state = { meta: { 900: { v: 3, title: "kept" } } };
+    const ids = Array.from({ length: 51 }, (_, i) => i + 1);
+    await ensureMeta(state, [...ids, 900, 1]);
+    assert.equal(requests, 2); // 51 titles of an old kind, in two requests, and the title that is up to date is not asked
+    assert.equal(state.meta[900].title, "kept");
+    assert.equal(state.meta[7].v, 3);
+    assert.deepEqual(state.meta[7].tags, ["Nudity"]); // a tag below rank 50 is left out, one above is kept, and none is cut by a count
+  } finally {
+    globalThis.fetch = real;
+  }
 });
