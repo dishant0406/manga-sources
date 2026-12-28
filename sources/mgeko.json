@@ -1,0 +1,118 @@
+{
+  "schema": 1,
+  "id": "mgeko",
+  "name": "Mgeko",
+  "version": 1,
+  "lang": ["en"],
+  "nsfw": false,
+  "base_url": "https://www.mgeko.cc",
+  "rate_per_second": 2,
+  "page_size": 24,
+  "popular": {
+    "request": {
+      "url": "{base}/browse-comics/?order=views&page={page}"
+    },
+    "rows": "article.comic-card",
+    "next": "#pages a.step[aria-label=\"Next page\"]",
+    "card": {
+      "id": [
+        { "css": "a[href^='/manga/']" },
+        { "attr": "href" },
+        { "regex": "/manga/([^/]+)/?$" }
+      ],
+      "title": ".name",
+      "cover": [
+        { "css": "img" },
+        { "attr": "data-src|src" }
+      ],
+      "chapters": ".meta"
+    }
+  },
+  "latest": {
+    "request": {
+      "url": "{base}/jumbo/manga/?page={page}"
+    },
+    "rows": "article.novel-item",
+    "next": "link[rel=\"next\"]@href",
+    "card": {
+      "id": [
+        { "css": "a[href^='/manga/']" },
+        { "attr": "href" },
+        { "regex": "/manga/([^/]+)/?$" }
+      ],
+      "title": "a.bookname",
+      "cover": [
+        { "css": "img" },
+        { "attr": "data-src|src" }
+      ],
+      "chapters": "a.chapter-title"
+    }
+  },
+  "search": {
+    "request": {
+      "url": "{base}/browse-comics/?page={page}{?&q={term}?}"
+    },
+    "rows": "article.comic-card",
+    "next": "#pages a.step[aria-label=\"Next page\"]",
+    "card": {
+      "id": [
+        { "css": "a[href^='/manga/']" },
+        { "attr": "href" },
+        { "regex": "/manga/([^/]+)/?$" }
+      ],
+      "title": ".name",
+      "cover": [
+        { "css": "img" },
+        { "attr": "data-src|src" }
+      ],
+      "chapters": ".meta"
+    }
+  },
+  "detail": {
+    "request": {
+      "url": "{base}/manga/{id}/"
+    },
+    "title": "h1[itemprop=\"name\"]",
+    "cover": "meta[property=\"og:image\"]@content",
+    "description": ".description",
+    "authors": [
+      { "css": ".author a span[itemprop=\"author\"]" },
+      "text",
+      { "replace": { "from": "(?i)^\\s*updating\\s*$", "to": "" } },
+      "non_empty"
+    ],
+    "tags": ".categories ul li a",
+    "status": "strong[class]"
+  },
+  "chapters": {
+    "request": {
+      "url": "{base}/manga/{id}/all-chapters/"
+    },
+    "rows": "ul.chapter-list li",
+    "chapter": {
+      "id": [
+        { "css": "a" },
+        { "attr": "href" },
+        { "regex": "/reader/en/([^/]+)/?$" }
+      ],
+      "number": "strong.chapter-title",
+      "title": "strong.chapter-title",
+      "date": [
+        { "css": "time.chapter-update" },
+        { "attr": "datetime" },
+        { "date": ["MMM. d, yyyy", "MMM d, yyyy"] }
+      ]
+    },
+    "order": "newest-first"
+  },
+  "pages": {
+    "request": {
+      "url": "{base}/reader/en/{id}/"
+    },
+    "images": [
+      { "css": "img.mgr-page[src*='/sv2/'], img.mgr-page[src*='/fastcdn/']" },
+      { "attr": "src|data-src" }
+    ],
+    "reading": "longstrip"
+  }
+}

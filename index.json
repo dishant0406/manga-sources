@@ -5,9 +5,9 @@
     {
       "id": "arenascans",
       "name": "Arena Scans",
-      "version": 6,
+      "version": 7,
       "path": "sources/arenascans.json",
-      "sha256": "dd809e89ce03a0c3a8d958cab3e0d46735f6ba28fc76fe140b5fb93dab4e9c63",
+      "sha256": "3bf3ca5be943c66574c03e31b9715ed282aff8ec329e4ab5a6d901cbdaa21c59",
       "lang": [
         "en"
       ],
@@ -86,6 +86,53 @@
       "version": 1,
       "path": "sources/mangakatana.json",
       "sha256": "0d6c0bcc6aaf9c148ed629e0aec993a2999e87d9e4cf6eb149b6be2c60aa3f4c",
+      "lang": [
+        "en"
+      ],
+      "nsfw": false
+    },
+    {
+      "id": "mangapill",
+      "name": "Mangapill",
+      "version": 1,
+      "path": "sources/mangapill.json",
+      "sha256": "a7bca15404fabc1f58c74259832f6efb42da284aaa9eb28b44f230e014a6739e",
+      "lang": [
+        "en"
+      ],
+      "nsfw": false
+    },
+    {
+      "id": "manhuaplus",
+      "name": "ManhuaPlus",
+      "version": 1,
+      "path": "sources/manhuaplus.json",
+      "sha256": "7561b96894aae2de3d3574dd5d0ae4ceeab355acd3a5d08969f5e4f19ef1c3de",
+      "lang": [
+        "en"
+      ],
+      "nsfw": false,
+      "requires": [
+        "madara"
+      ]
+    },
+    {
+      "id": "manhwahq",
+      "name": "ManhwaHQ",
+      "version": 1,
+      "path": "sources/manhwahq.json",
+      "sha256": "f1e76e4dcfd3df3f36577cc0ee6dacc70eb794358b22ba242560dd621427191c",
+      "lang": [
+        "en"
+      ],
+      "nsfw": true
+    },
+    {
+      "id": "mgeko",
+      "name": "Mgeko",
+      "version": 1,
+      "path": "sources/mgeko.json",
+      "sha256": "c822060efcd39bafd0055dd315a32f1f36a01052fa5f8e299190e497acf10ad7",
       "lang": [
         "en"
       ],

@@ -1,0 +1,4581 @@
+{
+  "calls": [
+    {
+      "expect": {
+        "has_next": true,
+        "items": [
+          {
+            "chapters": 286,
+            "cover": "https://manhwahq.com/uploads/covers/the-beginning-after-the-end_card.webp",
+            "id": "the-beginning-after-the-end",
+            "title": "The Beginning After the End"
+          },
+          {
+            "chapters": 191,
+            "cover": "https://manhwahq.com/uploads/covers/revenge-of-the-iron-blooded-sword-hound_card.webp",
+            "id": "revenge-of-the-iron-blooded-sword-hound",
+            "title": "Revenge of the Sword Clan's Hound"
+          },
+          {
+            "chapters": 225,
+            "cover": "https://manhwahq.com/uploads/covers/the-worlds-best-engineer_card.webp",
+            "id": "the-worlds-best-engineer",
+            "title": "The Greatest Estate Developer"
+          },
+          {
+            "chapters": 324,
+            "cover": "https://manhwahq.com/uploads/covers/omniscient-readers-viewpoint_card.webp",
+            "id": "omniscient-readers-viewpoint",
+            "title": "Omniscient Reader's Viewpoint"
+          },
+          {
+            "chapters": 206,
+            "cover": "https://manhwahq.com/uploads/covers/solo-leveling-manhwa_card.webp",
+            "id": "solo-leveling-manhwa",
+            "title": "Solo Leveling"
+          },
+          {
+            "chapters": 233,
+            "cover": "https://manhwahq.com/uploads/covers/pick-me-up-infinite-gacha_card.webp",
+            "id": "pick-me-up-infinite-gacha",
+            "title": "Pick Me Up, Infinite Gacha"
+          },
+          {
+            "chapters": 230,
+            "cover": "https://manhwahq.com/uploads/covers/pick-me-up_card.webp",
+            "id": "pick-me-up",
+            "title": "Pick Me Up, Infinite Gacha"
+          },
+          {
+            "chapters": 139,
+            "cover": "https://manhwahq.com/uploads/covers/the-extras-academy-survival-guide_card.webp",
+            "id": "the-extras-academy-survival-guide",
+            "title": "The Extra's Academy Survival Guide"
+          },
+          {
+            "chapters": 226,
+            "cover": "https://manhwahq.com/uploads/covers/swordmasters-youngest-son_card.webp",
+            "id": "swordmasters-youngest-son",
+            "title": "Swordmaster's Youngest Son"
+          },
+          {
+            "chapters": 223,
+            "cover": "https://manhwahq.com/uploads/covers/the-swordmasters-son_card.webp",
+            "id": "the-swordmasters-son",
+            "title": "The Swordmaster's Son"
+          },
+          {
+            "chapters": 201,
+            "cover": "https://manhwahq.com/uploads/covers/infinite-mage_card.webp",
+            "id": "infinite-mage",
+            "title": "Infinite Mage"
+          },
+          {
+            "chapters": 120,
+            "cover": "https://manhwahq.com/uploads/covers/the-regressed-mercenarys-machinations_card.webp",
+            "id": "the-regressed-mercenarys-machinations",
+            "title": "The Regressed Mercenary's Machinations"
+          },
+          {
+            "chapters": 153,
+            "cover": "https://manhwahq.com/uploads/covers/star-embracing-swordmaste_card.webp",
+            "id": "star-embracing-swordmaste",
+            "title": "Star-Embracing Swordmaster"
+          },
+          {
+            "chapters": 159,
+            "cover": "https://manhwahq.com/uploads/covers/the-regressed-son-of-a-duke-is-an-assassin_card.webp",
+            "id": "the-regressed-son-of-a-duke-is-an-assassin",
+            "title": "The Regressed Son of a Duke Is an Assassin"
+          },
+          {
+            "chapters": 174,
+            "cover": "https://manhwahq.com/uploads/covers/player-who-returned-10000-years-later_card.webp",
+            "id": "player-who-returned-10000-years-later",
+            "title": "Player Who Returned 10,000 Years Later"
+          },
+          {
+            "chapters": 109,
+            "cover": "https://manhwahq.com/uploads/covers/magic-academys-genius-blinker_card.webp",
+            "id": "magic-academys-genius-blinker",
+            "title": "Magic Academy's Genius Blinker"
+          },
+          {
+            "chapters": 201,
+            "cover": "https://manhwahq.com/uploads/covers/return-of-the-disaster-class-hero_card.webp",
+            "id": "return-of-the-disaster-class-hero",
+            "title": "Return of the Disaster-Class Hero"
+          },
+          {
+            "chapters": 205,
+            "cover": "https://manhwahq.com/uploads/covers/the-return-of-the-disaster-class-hero_card.webp",
+            "id": "the-return-of-the-disaster-class-hero",
+            "title": "The Return of the Disaster-Class Hero"
+          },
+          {
+            "chapters": 168,
+            "cover": "https://manhwahq.com/uploads/covers/academys-genius-swordmaster_card.webp",
+            "id": "academys-genius-swordmaster",
+            "title": "Academy's Genius Swordmaster"
+          },
+          {
+            "chapters": 161,
+            "cover": "https://manhwahq.com/uploads/covers/academys-genius-swordsman_card.webp",
+            "id": "academys-genius-swordsman",
+            "title": "The Academy's Genius Swordsman"
+          },
+          {
+            "chapters": 91,
+            "cover": "https://manhwahq.com/uploads/covers/the-max-level-players-100th-regression_card.webp",
+            "id": "the-max-level-players-100th-regression",
+            "title": "The Max-Level Player's 100th Regression"
+          },
+          {
+            "chapters": 282,
+            "cover": "https://manhwahq.com/uploads/covers/mercenary-enrollment_card.webp",
+            "id": "mercenary-enrollment",
+            "title": "Mercenary Enrollment"
+          },
+          {
+            "chapters": 121,
+            "cover": "https://manhwahq.com/uploads/covers/childhood-friend-of-the-zenith_card.webp",
+            "id": "childhood-friend-of-the-zenith",
+            "title": "Childhood Friend of the Zenith"
+          },
+          {
+            "chapters": 141,
+            "cover": "https://manhwahq.com/uploads/covers/i-killed-an-academy-player_card.webp",
+            "id": "i-killed-an-academy-player",
+            "title": "I Killed the Academy Player"
+          }
+        ]
+      },
+      "op": "popular",
+      "page": 1
+    },
+    {
+      "expect": {
+        "has_next": true,
+        "items": [
+          {
+            "chapters": 244,
+            "cover": "https://manhwahq.com/uploads/covers/the-chaebeols-youngest-son_card.webp",
+            "id": "the-chaebeols-youngest-son",
+            "title": "The Chaebeol's Youngest Son"
+          },
+          {
+            "chapters": 27,
+            "cover": "https://manhwahq.com/uploads/covers/the-bourgeoisie-hero_card.webp",
+            "id": "the-bourgeoisie-hero",
+            "title": "The Bourgeoisie Hero"
+          },
+          {
+            "chapters": 17,
+            "cover": "https://manhwahq.com/uploads/covers/second-life-maxing-out-my-proficiency-to-become-the-stronges.webp",
+            "id": "second-life-maxing-out-my-proficiency-to-become-the-strongest-for-my-daughter",
+            "title": "Second Life: Maxing Out My Proficiency to Become the Strongest for My Daughter"
+          },
+          {
+            "chapters": 129,
+            "cover": "https://manhwahq.com/uploads/covers/the-spy-life-in-the-demonic-sect_card.webp",
+            "id": "the-spy-life-in-the-demonic-sect",
+            "title": "Survival (SAITO Takao)"
+          },
+          {
+            "chapters": 13,
+            "cover": "https://manhwahq.com/uploads/covers/the-academy-veteran-breaks-the-game.webp",
+            "id": "the-academy-veteran-breaks-the-game",
+            "title": "The Academy Veteran Breaks the Game"
+          },
+          {
+            "chapters": 10,
+            "cover": "https://manhwahq.com/uploads/covers/the-former-pastors-otherworldly-life.webp",
+            "id": "the-former-pastors-otherworldly-life",
+            "title": "The Former Pastor’s Otherworldly Life"
+          },
+          {
+            "chapters": 12,
+            "cover": "https://manhwahq.com/uploads/covers/invincible-mumu_card.webp",
+            "id": "invincible-mumu",
+            "title": "Invincible Mumu"
+          },
+          {
+            "chapters": 26,
+            "cover": "https://manhwahq.com/uploads/covers/all-round-farmer-with-slime-synthesis_card.webp",
+            "id": "all-round-farmer-with-slime-synthesis",
+            "title": "The Ultimate Farmer with Slime Fusion"
+          },
+          {
+            "chapters": 257,
+            "cover": "https://manhwahq.com/uploads/covers/the-player-that-cant-level-up_card.webp",
+            "id": "the-player-that-cant-level-up",
+            "title": "The Player That Can’t Level Up"
+          },
+          {
+            "chapters": 304,
+            "cover": "https://manhwahq.com/uploads/covers/the-tutorial-is-too-hard_card.webp",
+            "id": "the-tutorial-is-too-hard",
+            "title": "The Tutorial Is Too Hard"
+          },
+          {
+            "chapters": 30,
+            "cover": "https://manhwahq.com/uploads/covers/the-sacred-beast-tamer-who-summoned-a-lizard-actually-a-divi_card.webp",
+            "id": "the-sacred-beast-tamer-who-summoned-a-lizard-actually-a-divine-dragon-living-a-pioneering-life-on-the-dragons-back",
+            "title": "The Sacred Beast Tamer Who Summoned a Lizard (Actually a Divine Dragon), Living a Pioneering Life on the Dragon's Back"
+          },
+          {
+            "chapters": 48,
+            "cover": "https://manhwahq.com/uploads/covers/reincarnated-the-hero-marries-the-sage-after-becoming-engage_card.webp",
+            "id": "reincarnated-the-hero-marries-the-sage-after-becoming-engaged-to-a-former-rival-we-became-the-strongest-couple",
+            "title": "Reincarnated — the Hero Marries the Sage: After Becoming Engaged to a Former Rival, We Became the Strongest Couple"
+          },
+          {
+            "chapters": 71,
+            "cover": "https://manhwahq.com/uploads/covers/my-daughters-s-rank-adventurers-have-a-severe-obsession-with_card.webp",
+            "id": "my-daughters-s-rank-adventurers-have-a-severe-obsession-with-their-father",
+            "title": "S-Rank Boukensha de Aru Ore no Musume-tachi wa Juudo no Father-con deshita"
+          },
+          {
+            "chapters": 5,
+            "cover": "https://manhwahq.com/uploads/covers/one-skeleton-per-second-i-unleashed-the-undead-calamity-duri.webp",
+            "id": "one-skeleton-per-second-i-unleashed-the-undead-calamity-during-the-college-entrance-exam",
+            "title": "One Skeleton per Second: I Unleashed the Undead Calamity During the College Entrance Exam!"
+          },
+          {
+            "chapters": 163,
+            "cover": "https://manhwahq.com/uploads/covers/the-constellations-are-my-disciples_card.webp",
+            "id": "the-constellations-are-my-disciples",
+            "title": "The Constellations Are My Disciples"
+          },
+          {
+            "chapters": 74,
+            "cover": "https://manhwahq.com/uploads/covers/a-rank-boukensha-no-slow-life_card.webp",
+            "id": "a-rank-boukensha-no-slow-life",
+            "title": "A-Rank Boukensha no Slow Life"
+          },
+          {
+            "chapters": 169,
+            "cover": "https://manhwahq.com/uploads/covers/hundred-years-game_card.webp",
+            "id": "hundred-years-game",
+            "title": "Hundred Years Game"
+          },
+          {
+            "chapters": 37,
+            "cover": "https://manhwahq.com/uploads/covers/a-skeleton-who-was-the-brave_card.webp",
+            "id": "a-skeleton-who-was-the-brave",
+            "title": "A Skeleton who was The Brave."
+          },
+          {
+            "chapters": 1,
+            "cover": "https://manhwahq.com/uploads/covers/married-women-addiction-raw.webp",
+            "id": "married-women-addiction-raw",
+            "title": "Married Women Addiction"
+          },
+          {
+            "chapters": 1,
+            "cover": "https://manhwahq.com/uploads/covers/the-unstoppable-married-women-i-ve-met-raw.webp",
+            "id": "the-unstoppable-married-women-i-ve-met-raw",
+            "title": "The Unstoppable Married Women I"
+          },
+          {
+            "chapters": 29,
+            "cover": "https://manhwahq.com/uploads/covers/i-banged-all-my-classmates-after-graduation_card.webp",
+            "id": "i-banged-all-my-classmates-after-graduation",
+            "title": "I Banged All My Classmates After Graduation"
+          },
+          {
+            "chapters": 97,
+            "cover": "https://manhwahq.com/uploads/covers/high-martial-arts-sweeping-through-three-thousand-emperors-w_card.webp",
+            "id": "high-martial-arts-sweeping-through-three-thousand-emperors-with-one-hand",
+            "title": "High Martial Arts: Sweeping Through Three Thousand Emperors With One Hand!"
+          },
+          {
+            "chapters": 120,
+            "cover": "https://manhwahq.com/uploads/covers/entomologist-in-sichuan-tang-clan_card.webp",
+            "id": "entomologist-in-sichuan-tang-clan",
+            "title": "Entomologist in Sichuan Tang Clan"
+          },
+          {
+            "chapters": 4,
+            "cover": "https://mangadistrict.com/data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%201%201%22%2F%3E",
+            "id": "home-sweet-home-toonx",
+            "title": "Home Sweet Home? (ToonX)"
+          }
+        ]
+      },
+      "op": "latest",
+      "page": 1
+    },
+    {
+      "expect": {
+        "has_next": true,
+        "items": [
+          {
+            "chapters": 291,
+            "cover": "https://manhwahq.com/uploads/covers/solo-max-level-newbie.webp",
+            "id": "solo-max-level-newbie",
+            "title": "Solo Max-Level Newbie"
+          },
+          {
+            "chapters": 160,
+            "cover": "https://manhwahq.com/uploads/covers/solo-farming-in-the-tower_card.webp",
+            "id": "solo-farming-in-the-tower",
+            "title": "Solo Farming in the Tower"
+          },
+          {
+            "chapters": 206,
+            "cover": "https://manhwahq.com/uploads/covers/solo-leveling-manhwa_card.webp",
+            "id": "solo-leveling-manhwa",
+            "title": "Solo Leveling"
+          },
+          {
+            "chapters": 32,
+            "cover": "https://manhwahq.com/uploads/covers/solo-swordmaster.webp",
+            "id": "solo-swordmaster",
+            "title": "Solo Swordmaster"
+          },
+          {
+            "chapters": 15,
+            "cover": "https://manhwahq.com/uploads/covers/vrmmo-chronicles-of-a-solo-cleric-surprise-im-actually-a-ber_card.webp",
+            "id": "vrmmo-chronicles-of-a-solo-cleric-surprise-im-actually-a-berserker",
+            "title": "Solo Shinkan no VRMMO Boukenki"
+          },
+          {
+            "chapters": 210,
+            "cover": "https://manhwahq.com/uploads/covers/bug-player_card.webp",
+            "id": "bug-player",
+            "title": "Solo Glitch Player"
+          },
+          {
+            "chapters": 100,
+            "cover": "https://manhwahq.com/uploads/covers/solo-resurrection_card.webp",
+            "id": "solo-resurrection",
+            "title": "Solo Resurrection"
+          },
+          {
+            "chapters": 229,
+            "cover": "https://manhwahq.com/uploads/covers/solo-spell-caster_card.webp",
+            "id": "solo-spell-caster",
+            "title": "Solo Spell Caster"
+          },
+          {
+            "chapters": 70,
+            "cover": "https://manhwahq.com/uploads/covers/solo-eating-to-overpowered_card.webp",
+            "id": "solo-eating-to-overpowered",
+            "title": "Solo Eating to Overpowered"
+          },
+          {
+            "chapters": 96,
+            "cover": "https://manhwahq.com/uploads/covers/emperor-of-solo-play_card.webp",
+            "id": "emperor-of-solo-play",
+            "title": "Emperor of Solo Play"
+          },
+          {
+            "chapters": 57,
+            "cover": "https://manhwahq.com/uploads/covers/im-the-guild-receptionist-but-since-i-dont-want-to-work-over_card.webp",
+            "id": "im-the-guild-receptionist-but-since-i-dont-want-to-work-overtime-i-think-ill-just-solo-the-boss",
+            "title": "I'm the Guild Receptionist, but Since I Don't Want to Work Overtime, I Think I'll Just Solo the Boss"
+          },
+          {
+            "chapters": 54,
+            "cover": "https://manhwahq.com/uploads/covers/experience-distribution-ability-solo-life-of-the-strongest-p_card.webp",
+            "id": "experience-distribution-ability-solo-life-of-the-strongest-point-gifter-in-a-different-world",
+            "title": "The Strongest Solo Life in Another World of a Point Gifter《Experience Value Distributor》"
+          },
+          {
+            "chapters": 27,
+            "cover": "https://manhwahq.com/uploads/covers/the-solo-necromancer-leading-an-immortal-army-transfers-to-b_card.webp",
+            "id": "the-solo-necromancer-leading-an-immortal-army-transfers-to-become-an-sss-rank-adventurer",
+            "title": "The Solo Necromancer Leading an Immortal Army Transfers to become an SSS-Rank Adventurer"
+          },
+          {
+            "chapters": 3,
+            "cover": "https://manhwahq.com/uploads/covers/motae-solo_card.webp",
+            "id": "motae-solo",
+            "title": "Motae Solo"
+          },
+          {
+            "chapters": 227,
+            "cover": "https://manhwahq.com/uploads/covers/the-lone-necromancer_card.webp",
+            "id": "the-lone-necromancer",
+            "title": "The Lone Necromancer"
+          },
+          {
+            "chapters": 109,
+            "cover": "https://manhwahq.com/uploads/covers/i-took-over-the-academy-with-a-single-sashimi-knife_card.webp",
+            "id": "i-took-over-the-academy-with-a-single-sashimi-knife",
+            "title": "I Took Over the Academy With a Single Sashimi Knife"
+          },
+          {
+            "chapters": 30,
+            "cover": "https://manhwahq.com/uploads/covers/30-years-have-passed-since-the-prologue_card.webp",
+            "id": "30-years-have-passed-since-the-prologue",
+            "title": "30 Years Have Passed Since the Prologue"
+          },
+          {
+            "chapters": 40,
+            "cover": "https://manhwahq.com/uploads/covers/never-just-friends-raw_card.webp",
+            "id": "never-just-friends-raw",
+            "title": "Never Just Friends"
+          },
+          {
+            "chapters": 51,
+            "cover": "https://manhwahq.com/uploads/covers/only-i-have-an-ex-grade-summon_card.webp",
+            "id": "only-i-have-an-ex-grade-summon",
+            "title": "Only I Have an EX-Grade Summon"
+          },
+          {
+            "chapters": 40,
+            "cover": "https://manhwahq.com/uploads/covers/never-just-friends_card.webp",
+            "id": "never-just-friends",
+            "title": "Never Just Friends"
+          },
+          {
+            "chapters": 101,
+            "cover": "https://manhwahq.com/uploads/covers/addicted-to-my-mom-official_card.webp",
+            "id": "addicted-to-my-mom-official",
+            "title": "Addicted to My Mom"
+          },
+          {
+            "chapters": 27,
+            "cover": "https://manhwahq.com/uploads/covers/cuck-thology_card.webp",
+            "id": "cuck-thology",
+            "title": "Cuck-thology"
+          },
+          {
+            "chapters": 236,
+            "cover": "https://manhwahq.com/uploads/covers/the-lady-wants-to-rest_card.webp",
+            "id": "the-lady-wants-to-rest",
+            "title": "The Lady Wants to Rest"
+          }
+        ]
+      },
+      "op": "search",
+      "term": "solo"
+    },
+    {
+      "expect": {
+        "authors": [
+          "TurtleMe"
+        ],
+        "cover": "https://manhwahq.com/uploads/covers/the-beginning-after-the-end_card.webp",
+        "description": "King Grey has unrivaled strength, wealth, and prestige in a world governed by martial ability. However, solitude lingers closely behind those with great power. Beneath the glamorous exterior of a powerful king lurks the shell of man, devoid of purpose and will. Reincarnated into a new world filled with magic and monsters, the king has a second chance to relive his life. Correcting the mistakes of his past will not be his only challenge, however. Underneath the peace and prosperity of the new world is an undercurrent threatening to destroy everything he has worked for, questioning his role and reason for being born again. --- Original Webcomic: - Digital - Volumes Official Translations: - Japanese - Spanish - T.Chinese - French - Korean: - Daum - KakaoPage - Thai: - Kakao Webtoon - Lezhin - S.Chinese: - KuaiKan - AC.QQ - BiliBili",
+        "status": "ongoing",
+        "tags": [
+          "Action",
+          "Adventure",
+          "Drama",
+          "Fantasy",
+          "Horror",
+          "Supernatural"
+        ],
+        "title": "The Beginning After the End"
+      },
+      "id": "the-beginning-after-the-end",
+      "op": "details"
+    },
+    {
+      "expect": [
+        {
+          "date_ms": 1793292067000,
+          "id": "99178677-chapter-259",
+          "number": 259.0,
+          "scanlator": null,
+          "title": "Chapter 259"
+        },
+        {
+          "date_ms": 1792688487000,
+          "id": "52149282-chapter-258",
+          "number": 258.0,
+          "scanlator": null,
+          "title": "Chapter 258"
+        },
+        {
+          "date_ms": 1792083844000,
+          "id": "44244571-chapter-257",
+          "number": 257.0,
+          "scanlator": null,
+          "title": "Chapter 257"
+        },
+        {
+          "date_ms": 1791477529000,
+          "id": "87215176-chapter-256",
+          "number": 256.0,
+          "scanlator": null,
+          "title": "Chapter 256"
+        },
+        {
+          "date_ms": 1790873681000,
+          "id": "17296257-chapter-255",
+          "number": 255.0,
+          "scanlator": null,
+          "title": "Chapter 255"
+        },
+        {
+          "date_ms": 1790267839000,
+          "id": "60266862-chapter-254",
+          "number": 254.0,
+          "scanlator": null,
+          "title": "Chapter 254"
+        },
+        {
+          "date_ms": 1789663392000,
+          "id": "52362151-chapter-253",
+          "number": 253.0,
+          "scanlator": null,
+          "title": "Chapter 253"
+        },
+        {
+          "date_ms": 1789057428000,
+          "id": "95332756-chapter-252",
+          "number": 252.0,
+          "scanlator": null,
+          "title": "Chapter 252"
+        },
+        {
+          "date_ms": 1788454746000,
+          "id": "25413837-chapter-251",
+          "number": 251.0,
+          "scanlator": null,
+          "title": "Chapter 251"
+        },
+        {
+          "date_ms": null,
+          "id": "68384442-chapter-250",
+          "number": 250.0,
+          "scanlator": null,
+          "title": "Chapter 250"
+        },
+        {
+          "date_ms": 1787875200000,
+          "id": "43910504-chapter-249",
+          "number": 249.0,
+          "scanlator": null,
+          "title": "Chapter 249"
+        },
+        {
+          "date_ms": 1787875200000,
+          "id": "90939899-chapter-248",
+          "number": 248.0,
+          "scanlator": null,
+          "title": "Chapter 248"
+        },
+        {
+          "date_ms": 1786406400000,
+          "id": "70858818-chapter-247",
+          "number": 247.0,
+          "scanlator": null,
+          "title": "Chapter 247"
+        },
+        {
+          "date_ms": 1785888000000,
+          "id": "27888213-chapter-246",
+          "number": 246.0,
+          "scanlator": null,
+          "title": "Chapter 246"
+        },
+        {
+          "date_ms": 1785888000000,
+          "id": "97807132-chapter-245",
+          "number": 245.0,
+          "scanlator": null,
+          "title": "Chapter 245"
+        },
+        {
+          "date_ms": 1785024000000,
+          "id": "54836527-chapter-244",
+          "number": 244.0,
+          "scanlator": null,
+          "title": "Chapter 244"
+        },
+        {
+          "date_ms": null,
+          "id": "34755446-chapter-243",
+          "number": 243.0,
+          "scanlator": null,
+          "title": "Chapter 243"
+        },
+        {
+          "date_ms": 1783814400000,
+          "id": "81784841-chapter-242",
+          "number": 242.0,
+          "scanlator": null,
+          "title": "Chapter 242"
+        },
+        {
+          "date_ms": 1783814400000,
+          "id": "61703760-chapter-241",
+          "number": 241.0,
+          "scanlator": null,
+          "title": "Chapter 241"
+        },
+        {
+          "date_ms": 1783036800000,
+          "id": "18733155-chapter-240",
+          "number": 240.0,
+          "scanlator": null,
+          "title": "Chapter 240"
+        },
+        {
+          "date_ms": null,
+          "id": "73093911-chapter-239",
+          "number": 239.0,
+          "scanlator": null,
+          "title": "Chapter 239"
+        },
+        {
+          "date_ms": 1781654400000,
+          "id": "26064516-chapter-238",
+          "number": 238.0,
+          "scanlator": null,
+          "title": "Chapter 238"
+        },
+        {
+          "date_ms": 1780272000000,
+          "id": "27835481-chapter-237",
+          "number": 237.0,
+          "scanlator": null,
+          "title": "Chapter 237"
+        },
+        {
+          "date_ms": 1779494400000,
+          "id": "70806086-chapter-236",
+          "number": 236.0,
+          "scanlator": null,
+          "title": "Chapter 236"
+        },
+        {
+          "date_ms": 1779148800000,
+          "id": "54783795-chapter-235",
+          "number": 235.0,
+          "scanlator": null,
+          "title": "Chapter 235"
+        },
+        {
+          "date_ms": null,
+          "id": "97754400-chapter-234",
+          "number": 234.0,
+          "scanlator": null,
+          "title": "Chapter 234"
+        },
+        {
+          "date_ms": 1778025600000,
+          "id": "63938853-chapter-233",
+          "number": 233.0,
+          "scanlator": null,
+          "title": "Chapter 233"
+        },
+        {
+          "date_ms": 1777420800000,
+          "id": "16909458-chapter-232",
+          "number": 232.0,
+          "scanlator": null,
+          "title": "Chapter 232"
+        },
+        {
+          "date_ms": 1776556800000,
+          "id": "90887167-chapter-231",
+          "number": 231.0,
+          "scanlator": null,
+          "title": "Chapter 231"
+        },
+        {
+          "date_ms": null,
+          "id": "43857772-chapter-230",
+          "number": 230.0,
+          "scanlator": null,
+          "title": "Chapter 230"
+        },
+        {
+          "date_ms": 1775520000000,
+          "id": "96953466-chapter-229",
+          "number": 229.0,
+          "scanlator": null,
+          "title": "Chapter 229"
+        },
+        {
+          "date_ms": 1774569600000,
+          "id": "53982861-chapter-228",
+          "number": 228.0,
+          "scanlator": null,
+          "title": "Chapter 228"
+        },
+        {
+          "date_ms": 1773964800000,
+          "id": "43577456-chapter-227",
+          "number": 227.0,
+          "scanlator": null,
+          "title": "Chapter 227"
+        },
+        {
+          "date_ms": null,
+          "id": "90606851-chapter-226",
+          "number": 226.0,
+          "scanlator": null,
+          "title": "Chapter 226"
+        },
+        {
+          "date_ms": 1751500800000,
+          "id": "16629142-chapter-225",
+          "number": 225.0,
+          "scanlator": null,
+          "title": "Chapter 225"
+        },
+        {
+          "date_ms": 1750982400000,
+          "id": "63658537-chapter-224",
+          "number": 224.0,
+          "scanlator": null,
+          "title": "Chapter 224"
+        },
+        {
+          "date_ms": 1750377600000,
+          "id": "51695036-chapter-223",
+          "number": 223.0,
+          "scanlator": null,
+          "title": "Chapter 223"
+        },
+        {
+          "date_ms": 1749772800000,
+          "id": "98724431-chapter-222",
+          "number": 222.0,
+          "scanlator": null,
+          "title": "Chapter 222"
+        },
+        {
+          "date_ms": 1749168000000,
+          "id": "24746722-chapter-221_1",
+          "number": 221.0,
+          "scanlator": null,
+          "title": "Chapter 221"
+        },
+        {
+          "date_ms": 1748563200000,
+          "id": "71776117-chapter-220",
+          "number": 220.0,
+          "scanlator": null,
+          "title": "Chapter 220"
+        },
+        {
+          "date_ms": 1747958400000,
+          "id": "76908665-chapter-219",
+          "number": 219.0,
+          "scanlator": null,
+          "title": "Chapter 219"
+        },
+        {
+          "date_ms": 1747440000000,
+          "id": "29879270-chapter-218",
+          "number": 218.0,
+          "scanlator": null,
+          "title": "Chapter 218"
+        },
+        {
+          "date_ms": null,
+          "id": "94181303-chapter-217",
+          "number": 217.0,
+          "scanlator": null,
+          "title": "Chapter 217"
+        },
+        {
+          "date_ms": 1746230400000,
+          "id": "47151908-chapter-216",
+          "number": 216.0,
+          "scanlator": null,
+          "title": "Chapter 216"
+        },
+        {
+          "date_ms": 1745625600000,
+          "id": "67232989-chapter-215",
+          "number": 215.0,
+          "scanlator": null,
+          "title": "Chapter 215"
+        },
+        {
+          "date_ms": 1744848000000,
+          "id": "20203594-chapter-214",
+          "number": 214.0,
+          "scanlator": null,
+          "title": "Chapter 214"
+        },
+        {
+          "date_ms": null,
+          "id": "86063723-chapter-213",
+          "number": 213.0,
+          "scanlator": null,
+          "title": "Chapter 213"
+        },
+        {
+          "date_ms": null,
+          "id": "39034328-chapter-212",
+          "number": 212.0,
+          "scanlator": null,
+          "title": "Chapter 212"
+        },
+        {
+          "date_ms": 1743292800000,
+          "id": "59115409-chapter-211",
+          "number": 211.0,
+          "scanlator": null,
+          "title": "Chapter 211"
+        },
+        {
+          "date_ms": 1742515200000,
+          "id": "12086014-chapter-210",
+          "number": 210.0,
+          "scanlator": null,
+          "title": "Chapter 210"
+        },
+        {
+          "date_ms": 1741910400000,
+          "id": "45115100-chapter-209",
+          "number": 209.0,
+          "scanlator": null,
+          "title": "Chapter 209"
+        },
+        {
+          "date_ms": null,
+          "id": "92144495-chapter-208",
+          "number": 208.0,
+          "scanlator": null,
+          "title": "Chapter 208"
+        },
+        {
+          "date_ms": 1740700800000,
+          "id": "54270158-chapter-207",
+          "number": 207.0,
+          "scanlator": null,
+          "title": "Chapter 207"
+        },
+        {
+          "date_ms": null,
+          "id": "11299553-chapter-206",
+          "number": 206.0,
+          "scanlator": null,
+          "title": "Chapter 206"
+        },
+        {
+          "date_ms": 1738281600000,
+          "id": "81218472-chapter-205",
+          "number": 205.0,
+          "scanlator": null,
+          "title": "Chapter 205"
+        },
+        {
+          "date_ms": 1737676800000,
+          "id": "38247867-chapter-204",
+          "number": 204.0,
+          "scanlator": null,
+          "title": "Chapter 204"
+        },
+        {
+          "date_ms": 1737072000000,
+          "id": "90373530-chapter-203",
+          "number": 203.0,
+          "scanlator": null,
+          "title": "Chapter 203"
+        },
+        {
+          "date_ms": null,
+          "id": "47402925-chapter-202",
+          "number": 202.0,
+          "scanlator": null,
+          "title": "Chapter 202"
+        },
+        {
+          "date_ms": null,
+          "id": "27321844-chapter-201",
+          "number": 201.0,
+          "scanlator": null,
+          "title": "Chapter 201"
+        },
+        {
+          "date_ms": 1735257600000,
+          "id": "74351239-chapter-200",
+          "number": 200.0,
+          "scanlator": null,
+          "title": "Chapter 200"
+        },
+        {
+          "date_ms": 1734652800000,
+          "id": "74017032-chapter-199",
+          "number": 199.0,
+          "scanlator": null,
+          "title": "Chapter 199"
+        },
+        {
+          "date_ms": 1734134400000,
+          "id": "31046427-chapter-198",
+          "number": 198.0,
+          "scanlator": null,
+          "title": "Chapter 198"
+        },
+        {
+          "date_ms": 1733443200000,
+          "id": "38951138-chapter-197",
+          "number": 197.0,
+          "scanlator": null,
+          "title": "Chapter 197"
+        },
+        {
+          "date_ms": 1732838400000,
+          "id": "85980533-chapter-196",
+          "number": 196.0,
+          "scanlator": null,
+          "title": "Chapter 196"
+        },
+        {
+          "date_ms": 1732233600000,
+          "id": "65899452-chapter-195",
+          "number": 195.0,
+          "scanlator": null,
+          "title": "Chapter 195"
+        },
+        {
+          "date_ms": 1731628800000,
+          "id": "22928847-chapter-194",
+          "number": 194.0,
+          "scanlator": null,
+          "title": "Chapter 194"
+        },
+        {
+          "date_ms": 1731024000000,
+          "id": "30833558-chapter-193",
+          "number": 193.0,
+          "scanlator": null,
+          "title": "Chapter 193"
+        },
+        {
+          "date_ms": 1730419200000,
+          "id": "77862953-chapter-192",
+          "number": 192.0,
+          "scanlator": null,
+          "title": "Chapter 192"
+        },
+        {
+          "date_ms": 1729814400000,
+          "id": "57781872-chapter-191",
+          "number": 191.0,
+          "scanlator": null,
+          "title": "Chapter 191"
+        },
+        {
+          "date_ms": 1729382400000,
+          "id": "14811267-chapter-190",
+          "number": 190.0,
+          "scanlator": null,
+          "title": "Chapter 190"
+        },
+        {
+          "date_ms": 1729382400000,
+          "id": "48599381-chapter-189",
+          "number": 189.0,
+          "scanlator": null,
+          "title": "Chapter 189"
+        },
+        {
+          "date_ms": 1723161600000,
+          "id": "78046499-chapter-188-5",
+          "number": 188.5,
+          "scanlator": null,
+          "title": "Chapter 188.5"
+        },
+        {
+          "date_ms": null,
+          "id": "86164079-chapter-188-1",
+          "number": 188.1,
+          "scanlator": null,
+          "title": "Chapter 188.1"
+        },
+        {
+          "date_ms": 1722470400000,
+          "id": "91569986-chapter-188",
+          "number": 188.0,
+          "scanlator": null,
+          "title": "Chapter 188"
+        },
+        {
+          "date_ms": 1721865600000,
+          "id": "21651067-chapter-187",
+          "number": 187.0,
+          "scanlator": null,
+          "title": "Chapter 187"
+        },
+        {
+          "date_ms": 1721260800000,
+          "id": "64621672-chapter-186",
+          "number": 186.0,
+          "scanlator": null,
+          "title": "Chapter 186"
+        },
+        {
+          "date_ms": null,
+          "id": "84702753-chapter-185",
+          "number": 185.0,
+          "scanlator": null,
+          "title": "Chapter 185"
+        },
+        {
+          "date_ms": 1720051200000,
+          "id": "37673358-chapter-184",
+          "number": 184.0,
+          "scanlator": null,
+          "title": "Chapter 184"
+        },
+        {
+          "date_ms": 1719446400000,
+          "id": "57754439-chapter-183",
+          "number": 183.0,
+          "scanlator": null,
+          "title": "Chapter 183"
+        },
+        {
+          "date_ms": 1718841600000,
+          "id": "10725044-chapter-182",
+          "number": 182.0,
+          "scanlator": null,
+          "title": "Chapter 182"
+        },
+        {
+          "date_ms": 1718323200000,
+          "id": "30806125-chapter-181",
+          "number": 181.0,
+          "scanlator": null,
+          "title": "Chapter 181"
+        },
+        {
+          "date_ms": 1717718400000,
+          "id": "73776730-chapter-180",
+          "number": 180.0,
+          "scanlator": null,
+          "title": "Chapter 180"
+        },
+        {
+          "date_ms": 1717113600000,
+          "id": "35780066-chapter-179",
+          "number": 179.0,
+          "scanlator": null,
+          "title": "Chapter 179"
+        },
+        {
+          "date_ms": 1716508800000,
+          "id": "82809461-chapter-178",
+          "number": 178.0,
+          "scanlator": null,
+          "title": "Chapter 178"
+        },
+        {
+          "date_ms": 1715990400000,
+          "id": "98831752-chapter-177",
+          "number": 177.0,
+          "scanlator": null,
+          "title": "Chapter 177"
+        },
+        {
+          "date_ms": null,
+          "id": "55861147-chapter-176",
+          "number": 176.0,
+          "scanlator": null,
+          "title": "Chapter 176"
+        },
+        {
+          "date_ms": 1703462400000,
+          "id": "47193648-chapter-175-8-8",
+          "number": 175.88,
+          "scanlator": null,
+          "title": "Chapter 175.88"
+        },
+        {
+          "date_ms": 1702857600000,
+          "id": "88606157-chapter-175-8-7",
+          "number": 175.87,
+          "scanlator": null,
+          "title": "Chapter 175.87"
+        },
+        {
+          "date_ms": 1702339200000,
+          "id": "41576762-chapter-175-8-6",
+          "number": 175.86,
+          "scanlator": null,
+          "title": "Chapter 175.86"
+        },
+        {
+          "date_ms": 1702339200000,
+          "id": "84547367-chapter-175-8-5",
+          "number": 175.85,
+          "scanlator": null,
+          "title": "Chapter 175.85"
+        },
+        {
+          "date_ms": 1702339200000,
+          "id": "37517972-chapter-175-8-4",
+          "number": 175.84,
+          "scanlator": null,
+          "title": "Chapter 175.84"
+        },
+        {
+          "date_ms": 1700352000000,
+          "id": "80488577-chapter-175-8-3",
+          "number": 175.83,
+          "scanlator": null,
+          "title": "Chapter 175.83"
+        },
+        {
+          "date_ms": 1700352000000,
+          "id": "33459182-chapter-175-8-2",
+          "number": 175.82,
+          "scanlator": null,
+          "title": "Chapter 175.82"
+        },
+        {
+          "date_ms": 1700352000000,
+          "id": "76429787-chapter-175-8-1",
+          "number": 175.81,
+          "scanlator": null,
+          "title": "Chapter 175.81"
+        },
+        {
+          "date_ms": 1699315200000,
+          "id": "54582312-chapter-175-8",
+          "number": 175.8,
+          "scanlator": null,
+          "title": "Chapter 175.8"
+        },
+        {
+          "date_ms": 1681516800000,
+          "id": "66545813-chapter-175-7",
+          "number": 175.7,
+          "scanlator": null,
+          "title": "Chapter 175.7"
+        },
+        {
+          "date_ms": 1681516800000,
+          "id": "19516418-chapter-175-6",
+          "number": 175.6,
+          "scanlator": null,
+          "title": "Chapter 175.6"
+        },
+        {
+          "date_ms": 1676678400000,
+          "id": "93494127-chapter-175-5",
+          "number": 175.5,
+          "scanlator": null,
+          "title": "Chapter 175.5"
+        },
+        {
+          "date_ms": 1716336000000,
+          "id": "17606661-chapter-175-21",
+          "number": 175.21,
+          "scanlator": null,
+          "title": "Chapter 175.21 - The Story Thus Far (S1-5 Recap)"
+        },
+        {
+          "date_ms": 1715558400000,
+          "id": "11398838-chapter-175-20",
+          "number": 175.2,
+          "scanlator": null,
+          "title": "Chapter 175.20 - Side Story - Jasmine Wind-Borne - Ep. 10 (The End)"
+        },
+        {
+          "date_ms": 1715558400000,
+          "id": "58037358-chapter-175-19",
+          "number": 175.19,
+          "scanlator": null,
+          "title": "Chapter 175.19 - Side Story - Jasmine Wind-Borne - Ep. 9"
+        },
+        {
+          "date_ms": 1715558400000,
+          "id": "15066753-chapter-175-18",
+          "number": 175.18,
+          "scanlator": null,
+          "title": "Chapter 175.18 - Side Story - Jasmine Wind-Borne - Ep. 8"
+        },
+        {
+          "date_ms": 1715558400000,
+          "id": "79889404-chapter-175-17",
+          "number": 175.17,
+          "scanlator": null,
+          "title": "Chapter 175.17 - Side Story - Jasmine Wind-Borne - Ep. 7"
+        },
+        {
+          "date_ms": 1715558400000,
+          "id": "36918799-chapter-175-16",
+          "number": 175.16,
+          "scanlator": null,
+          "title": "Chapter 175.16 - Side Story - Jasmine Wind-Borne - Ep. 6"
+        },
+        {
+          "date_ms": 1715558400000,
+          "id": "83948194-chapter-175-15",
+          "number": 175.15,
+          "scanlator": null,
+          "title": "Chapter 175.15 - Side Story - Jasmine Wind-Borne - Ep. 5"
+        },
+        {
+          "date_ms": 1715558400000,
+          "id": "40977589-chapter-175-14",
+          "number": 175.14,
+          "scanlator": null,
+          "title": "Chapter 175.14 - Side Story - Jasmine Wind-Borne - Ep. 4"
+        },
+        {
+          "date_ms": 1715558400000,
+          "id": "71771824-chapter-175-13",
+          "number": 175.13,
+          "scanlator": null,
+          "title": "Chapter 175.13 - Side Story - Jasmine Wind-Borne - Ep. 3"
+        },
+        {
+          "date_ms": 1715558400000,
+          "id": "28801219-chapter-175-12",
+          "number": 175.12,
+          "scanlator": null,
+          "title": "Chapter 175.12 - Side Story - Jasmine Wind-Borne - Ep. 2"
+        },
+        {
+          "date_ms": 1715558400000,
+          "id": "75830614-chapter-175-11",
+          "number": 175.11,
+          "scanlator": null,
+          "title": "Chapter 175.11 - Side Story - Jasmine Wind-Borne - Ep. 1"
+        },
+        {
+          "date_ms": 1715558400000,
+          "id": "85376547-chapter-175-10",
+          "number": 175.1,
+          "scanlator": null,
+          "title": "Chapter 175.10 - Side Story - Jasmine Wind-Borne - Ep. 0 TEASER"
+        },
+        {
+          "date_ms": 1674518400000,
+          "id": "71883438-chapter-175",
+          "number": 175.0,
+          "scanlator": null,
+          "title": "Chapter 175"
+        },
+        {
+          "date_ms": 1673740800000,
+          "id": "28912833-chapter-174",
+          "number": 174.0,
+          "scanlator": null,
+          "title": "Chapter 174"
+        },
+        {
+          "date_ms": null,
+          "id": "44935124-chapter-173",
+          "number": 173.0,
+          "scanlator": null,
+          "title": "Chapter 173"
+        },
+        {
+          "date_ms": 1672012800000,
+          "id": "91964519-chapter-172",
+          "number": 172.0,
+          "scanlator": null,
+          "title": "Chapter 172"
+        },
+        {
+          "date_ms": 1671148800000,
+          "id": "17986810-chapter-171",
+          "number": 171.0,
+          "scanlator": null,
+          "title": "Chapter 171"
+        },
+        {
+          "date_ms": 1670544000000,
+          "id": "65016205-chapter-170",
+          "number": 170.0,
+          "scanlator": null,
+          "title": "Chapter 170"
+        },
+        {
+          "date_ms": 1670025600000,
+          "id": "92075010-chapter-169-5",
+          "number": 169.5,
+          "scanlator": null,
+          "title": "Chapter 169.5"
+        },
+        {
+          "date_ms": 1669334400000,
+          "id": "45948927-chapter-169",
+          "number": 169.0,
+          "scanlator": null,
+          "title": "Chapter 169"
+        },
+        {
+          "date_ms": 1668816000000,
+          "id": "88919532-chapter-168",
+          "number": 168.0,
+          "scanlator": null,
+          "title": "Chapter 168"
+        },
+        {
+          "date_ms": 1668124800000,
+          "id": "27118193-chapter-167",
+          "number": 167.0,
+          "scanlator": null,
+          "title": "Chapter 167"
+        },
+        {
+          "date_ms": 1667520000000,
+          "id": "70088798-chapter-166",
+          "number": 166.0,
+          "scanlator": null,
+          "title": "Chapter 166"
+        },
+        {
+          "date_ms": 1666310400000,
+          "id": "54066507-chapter-165",
+          "number": 165.0,
+          "scanlator": null,
+          "title": "Chapter 165"
+        },
+        {
+          "date_ms": 1665705600000,
+          "id": "97037112-chapter-164",
+          "number": 164.0,
+          "scanlator": null,
+          "title": "Chapter 164"
+        },
+        {
+          "date_ms": 1665100800000,
+          "id": "35235773-chapter-163",
+          "number": 163.0,
+          "scanlator": null,
+          "title": "Chapter 163"
+        },
+        {
+          "date_ms": 1664496000000,
+          "id": "78206378-chapter-162",
+          "number": 162.0,
+          "scanlator": null,
+          "title": "Chapter 162"
+        },
+        {
+          "date_ms": 1663891200000,
+          "id": "62184087-chapter-161",
+          "number": 161.0,
+          "scanlator": null,
+          "title": "Chapter 161"
+        },
+        {
+          "date_ms": 1663286400000,
+          "id": "15154692-chapter-160",
+          "number": 160.0,
+          "scanlator": null,
+          "title": "Chapter 160"
+        },
+        {
+          "date_ms": 1662681600000,
+          "id": "82937412-chapter-159",
+          "number": 159.0,
+          "scanlator": null,
+          "title": "Chapter 159"
+        },
+        {
+          "date_ms": 1662163200000,
+          "id": "39966807-chapter-158",
+          "number": 158.0,
+          "scanlator": null,
+          "title": "Chapter 158"
+        },
+        {
+          "date_ms": 1661472000000,
+          "id": "31636358-chapter-157",
+          "number": 157.0,
+          "scanlator": null,
+          "title": "Chapter 157"
+        },
+        {
+          "date_ms": 1660867200000,
+          "id": "78665753-chapter-156",
+          "number": 156.0,
+          "scanlator": null,
+          "title": "Chapter 156"
+        },
+        {
+          "date_ms": null,
+          "id": "58584672-chapter-155",
+          "number": 155.0,
+          "scanlator": null,
+          "title": "Chapter 155"
+        },
+        {
+          "date_ms": 1657843200000,
+          "id": "15614067-chapter-154",
+          "number": 154.0,
+          "scanlator": null,
+          "title": "Chapter 154"
+        },
+        {
+          "date_ms": null,
+          "id": "39753938-chapter-153",
+          "number": 153.0,
+          "scanlator": null,
+          "title": "Chapter 153"
+        },
+        {
+          "date_ms": 1656633600000,
+          "id": "86783333-chapter-152",
+          "number": 152.0,
+          "scanlator": null,
+          "title": "Chapter 152"
+        },
+        {
+          "date_ms": 1656028800000,
+          "id": "66702252-chapter-151",
+          "number": 151.0,
+          "scanlator": null,
+          "title": "Chapter 151"
+        },
+        {
+          "date_ms": 1655424000000,
+          "id": "23731647-chapter-150",
+          "number": 150.0,
+          "scanlator": null,
+          "title": "Chapter 150"
+        },
+        {
+          "date_ms": null,
+          "id": "56850529-chapter-149",
+          "number": 149.0,
+          "scanlator": null,
+          "title": "Chapter 149"
+        },
+        {
+          "date_ms": 1654214400000,
+          "id": "99821134-chapter-148",
+          "number": 148.0,
+          "scanlator": null,
+          "title": "Chapter 148"
+        },
+        {
+          "date_ms": 1653609600000,
+          "id": "13667055-chapter-147",
+          "number": 147.0,
+          "scanlator": null,
+          "title": "Chapter 147"
+        },
+        {
+          "date_ms": 1653004800000,
+          "id": "56637660-chapter-146",
+          "number": 146.0,
+          "scanlator": null,
+          "title": "Chapter 146"
+        },
+        {
+          "date_ms": 1652400000000,
+          "id": "76718741-chapter-145",
+          "number": 145.0,
+          "scanlator": null,
+          "title": "Chapter 145"
+        },
+        {
+          "date_ms": null,
+          "id": "29689346-chapter-144",
+          "number": 144.0,
+          "scanlator": null,
+          "title": "Chapter 144"
+        },
+        {
+          "date_ms": 1651190400000,
+          "id": "67563683-chapter-143",
+          "number": 143.0,
+          "scanlator": null,
+          "title": "Chapter 143"
+        },
+        {
+          "date_ms": 1650585600000,
+          "id": "20534288-chapter-142",
+          "number": 142.0,
+          "scanlator": null,
+          "title": "Chapter 142"
+        },
+        {
+          "date_ms": 1649980800000,
+          "id": "40615369-chapter-141",
+          "number": 141.0,
+          "scanlator": null,
+          "title": "Chapter 141"
+        },
+        {
+          "date_ms": null,
+          "id": "83585974-chapter-140",
+          "number": 140.0,
+          "scanlator": null,
+          "title": "Chapter 140"
+        },
+        {
+          "date_ms": 1648771200000,
+          "id": "46258542-chapter-139",
+          "number": 139.0,
+          "scanlator": null,
+          "title": "Chapter 139"
+        },
+        {
+          "date_ms": 1648166400000,
+          "id": "93287937-chapter-138",
+          "number": 138.0,
+          "scanlator": null,
+          "title": "Chapter 138"
+        },
+        {
+          "date_ms": 1647561600000,
+          "id": "93075068-chapter-137",
+          "number": 137.0,
+          "scanlator": null,
+          "title": "Chapter 137"
+        },
+        {
+          "date_ms": null,
+          "id": "50104463-chapter-136",
+          "number": 136.0,
+          "scanlator": null,
+          "title": "Chapter 136"
+        },
+        {
+          "date_ms": null,
+          "id": "66126754-chapter-135",
+          "number": 135.0,
+          "scanlator": null,
+          "title": "Chapter 135"
+        },
+        {
+          "date_ms": 1645747200000,
+          "id": "23156149-chapter-134",
+          "number": 134.0,
+          "scanlator": null,
+          "title": "Chapter 134"
+        },
+        {
+          "date_ms": 1645142400000,
+          "id": "56971696-chapter-133",
+          "number": 133.0,
+          "scanlator": null,
+          "title": "Chapter 133"
+        },
+        {
+          "date_ms": null,
+          "id": "14001091-chapter-132",
+          "number": 132.0,
+          "scanlator": null,
+          "title": "Chapter 132"
+        },
+        {
+          "date_ms": null,
+          "id": "30023382-chapter-131",
+          "number": 131.0,
+          "scanlator": null,
+          "title": "Chapter 131"
+        },
+        {
+          "date_ms": 1643328000000,
+          "id": "77052777-chapter-130",
+          "number": 130.0,
+          "scanlator": null,
+          "title": "Chapter 130"
+        },
+        {
+          "date_ms": 1642723200000,
+          "id": "22398987-chapter-129",
+          "number": 129.0,
+          "scanlator": null,
+          "title": "Chapter 129"
+        },
+        {
+          "date_ms": 1642118400000,
+          "id": "65369592-chapter-128",
+          "number": 128.0,
+          "scanlator": null,
+          "title": "Chapter 128"
+        },
+        {
+          "date_ms": null,
+          "id": "77333093-chapter-127",
+          "number": 127.0,
+          "scanlator": null,
+          "title": "Chapter 127"
+        },
+        {
+          "date_ms": 1640908800000,
+          "id": "30303698-chapter-126",
+          "number": 126.0,
+          "scanlator": null,
+          "title": "Chapter 126"
+        },
+        {
+          "date_ms": 1634256000000,
+          "id": "14281407-chapter-125",
+          "number": 125.0,
+          "scanlator": null,
+          "title": "Chapter 125"
+        },
+        {
+          "date_ms": 1633651200000,
+          "id": "57252012-chapter-124",
+          "number": 124.0,
+          "scanlator": null,
+          "title": "Chapter 124"
+        },
+        {
+          "date_ms": 1633046400000,
+          "id": "69215513-chapter-123",
+          "number": 123.0,
+          "scanlator": null,
+          "title": "Chapter 123"
+        },
+        {
+          "date_ms": 1632441600000,
+          "id": "22186118-chapter-122",
+          "number": 122.0,
+          "scanlator": null,
+          "title": "Chapter 122"
+        },
+        {
+          "date_ms": 1631836800000,
+          "id": "96163827-chapter-121",
+          "number": 121.0,
+          "scanlator": null,
+          "title": "Chapter 121"
+        },
+        {
+          "date_ms": null,
+          "id": "49134432-chapter-120",
+          "number": 120.0,
+          "scanlator": null,
+          "title": "Chapter 120"
+        },
+        {
+          "date_ms": 1631232000000,
+          "id": "82192848-chapter-119",
+          "number": 119.0,
+          "scanlator": null,
+          "title": "Chapter 119"
+        },
+        {
+          "date_ms": 1630022400000,
+          "id": "39222243-chapter-118",
+          "number": 118.0,
+          "scanlator": null,
+          "title": "Chapter 118"
+        },
+        {
+          "date_ms": 1629417600000,
+          "id": "79597274-chapter-117",
+          "number": 117.0,
+          "scanlator": null,
+          "title": "Chapter 117"
+        },
+        {
+          "date_ms": 1628899200000,
+          "id": "36626669-chapter-116",
+          "number": 116.0,
+          "scanlator": null,
+          "title": "Chapter 116"
+        },
+        {
+          "date_ms": 1628294400000,
+          "id": "16545588-chapter-115",
+          "number": 115.0,
+          "scanlator": null,
+          "title": "Chapter 115"
+        },
+        {
+          "date_ms": 1627948800000,
+          "id": "63574983-chapter-114",
+          "number": 114.0,
+          "scanlator": null,
+          "title": "Chapter 114"
+        },
+        {
+          "date_ms": null,
+          "id": "71479694-chapter-113",
+          "number": 113.0,
+          "scanlator": null,
+          "title": "Chapter 113"
+        },
+        {
+          "date_ms": 1625270400000,
+          "id": "28509089-chapter-112",
+          "number": 112.0,
+          "scanlator": null,
+          "title": "Chapter 112"
+        },
+        {
+          "date_ms": 1624752000000,
+          "id": "98428008-chapter-111",
+          "number": 111.0,
+          "scanlator": null,
+          "title": "Chapter 111"
+        },
+        {
+          "date_ms": 1624060800000,
+          "id": "55457403-chapter-110",
+          "number": 110.0,
+          "scanlator": null,
+          "title": "Chapter 110"
+        },
+        {
+          "date_ms": null,
+          "id": "44207261-chapter-109",
+          "number": 109.0,
+          "scanlator": null,
+          "title": "Chapter 109"
+        },
+        {
+          "date_ms": 1622764800000,
+          "id": "87177866-chapter-108",
+          "number": 108.0,
+          "scanlator": null,
+          "title": "Chapter 108"
+        },
+        {
+          "date_ms": 1622246400000,
+          "id": "52845459-chapter-107",
+          "number": 107.0,
+          "scanlator": null,
+          "title": "Chapter 107"
+        },
+        {
+          "date_ms": 1621555200000,
+          "id": "95816064-chapter-106",
+          "number": 106.0,
+          "scanlator": null,
+          "title": "Chapter 106"
+        },
+        {
+          "date_ms": 1620950400000,
+          "id": "25897145-chapter-105",
+          "number": 105.0,
+          "scanlator": null,
+          "title": "Chapter 105"
+        },
+        {
+          "date_ms": null,
+          "id": "68867750-chapter-104",
+          "number": 104.0,
+          "scanlator": null,
+          "title": "Chapter 104"
+        },
+        {
+          "date_ms": 1619827200000,
+          "id": "88948831-chapter-103",
+          "number": 103.0,
+          "scanlator": null,
+          "title": "Chapter 103"
+        },
+        {
+          "date_ms": 1619136000000,
+          "id": "41919436-chapter-102",
+          "number": 102.0,
+          "scanlator": null,
+          "title": "Chapter 102"
+        },
+        {
+          "date_ms": 1618531200000,
+          "id": "62000517-chapter-101",
+          "number": 101.0,
+          "scanlator": null,
+          "title": "Chapter 101"
+        },
+        {
+          "date_ms": null,
+          "id": "14971122-chapter-100",
+          "number": 100.0,
+          "scanlator": null,
+          "title": "Chapter 100"
+        },
+        {
+          "date_ms": 1617408000000,
+          "id": "92893593-chapter-99",
+          "number": 99.0,
+          "scanlator": null,
+          "title": "Chapter 99"
+        },
+        {
+          "date_ms": 1616716800000,
+          "id": "45864198-chapter-98",
+          "number": 98.0,
+          "scanlator": null,
+          "title": "Chapter 98"
+        },
+        {
+          "date_ms": 1616112000000,
+          "id": "23187543-chapter-97",
+          "number": 97.0,
+          "scanlator": null,
+          "title": "Chapter 97"
+        },
+        {
+          "date_ms": null,
+          "id": "66158148-chapter-96",
+          "number": 96.0,
+          "scanlator": null,
+          "title": "Chapter 96"
+        },
+        {
+          "date_ms": null,
+          "id": "27246333-chapter-95",
+          "number": 95.0,
+          "scanlator": null,
+          "title": "Chapter 95"
+        },
+        {
+          "date_ms": 1614297600000,
+          "id": "70216938-chapter-94",
+          "number": 94.0,
+          "scanlator": null,
+          "title": "Chapter 94"
+        },
+        {
+          "date_ms": 1613779200000,
+          "id": "15069963-chapter-93",
+          "number": 93.0,
+          "scanlator": null,
+          "title": "Chapter 93"
+        },
+        {
+          "date_ms": null,
+          "id": "58040568-chapter-92",
+          "number": 92.0,
+          "scanlator": null,
+          "title": "Chapter 92"
+        },
+        {
+          "date_ms": null,
+          "id": "19128753-chapter-91",
+          "number": 91.0,
+          "scanlator": null,
+          "title": "Chapter 91"
+        },
+        {
+          "date_ms": 1611964800000,
+          "id": "62099358-chapter-90",
+          "number": 90.0,
+          "scanlator": null,
+          "title": "Chapter 90"
+        },
+        {
+          "date_ms": 1611360000000,
+          "id": "48532092-chapter-89",
+          "number": 89.0,
+          "scanlator": null,
+          "title": "Chapter 89"
+        },
+        {
+          "date_ms": 1610841600000,
+          "id": "95561487-chapter-88",
+          "number": 88.0,
+          "scanlator": null,
+          "title": "Chapter 88"
+        },
+        {
+          "date_ms": null,
+          "id": "60708462-chapter-87",
+          "number": 87.0,
+          "scanlator": null,
+          "title": "Chapter 87"
+        },
+        {
+          "date_ms": 1609632000000,
+          "id": "17737857-chapter-86",
+          "number": 86.0,
+          "scanlator": null,
+          "title": "Chapter 86"
+        },
+        {
+          "date_ms": 1606608000000,
+          "id": "56649672-chapter-85",
+          "number": 85.0,
+          "scanlator": null,
+          "title": "Chapter 85 - Anticipation"
+        },
+        {
+          "date_ms": 1606003200000,
+          "id": "13679067-chapter-84",
+          "number": 84.0,
+          "scanlator": null,
+          "title": "Chapter 84 - A Gentlemen's Agreement"
+        },
+        {
+          "date_ms": 1606003200000,
+          "id": "68826042-chapter-83",
+          "number": 83.0,
+          "scanlator": null,
+          "title": "Chapter 83"
+        },
+        {
+          "date_ms": 1606003200000,
+          "id": "25855437-chapter-82",
+          "number": 82.0,
+          "scanlator": null,
+          "title": "Chapter 82"
+        },
+        {
+          "date_ms": 1606003200000,
+          "id": "64767252-chapter-81",
+          "number": 81.0,
+          "scanlator": null,
+          "title": "Chapter 81"
+        },
+        {
+          "date_ms": 1606003200000,
+          "id": "21796647-chapter-80",
+          "number": 80.0,
+          "scanlator": null,
+          "title": "Chapter 80"
+        },
+        {
+          "date_ms": 1606003200000,
+          "id": "23334795-chapter-79",
+          "number": 79.0,
+          "scanlator": null,
+          "title": "Chapter 79"
+        },
+        {
+          "date_ms": 1606003200000,
+          "id": "66305400-chapter-78",
+          "number": 78.0,
+          "scanlator": null,
+          "title": "Chapter 78"
+        },
+        {
+          "date_ms": 1606003200000,
+          "id": "47261797-chapter-77",
+          "number": 77.0,
+          "scanlator": null,
+          "title": "Chapter 77"
+        },
+        {
+          "date_ms": 1606003200000,
+          "id": "90232402-chapter-76",
+          "number": 76.0,
+          "scanlator": null,
+          "title": "Chapter 76"
+        },
+        {
+          "date_ms": 1606003200000,
+          "id": "43203007-chapter-75",
+          "number": 75.0,
+          "scanlator": null,
+          "title": "Chapter 75"
+        },
+        {
+          "date_ms": 1606003200000,
+          "id": "86173612-chapter-74",
+          "number": 74.0,
+          "scanlator": null,
+          "title": "Chapter 74"
+        },
+        {
+          "date_ms": 1606003200000,
+          "id": "11158425-chapter-73",
+          "number": 73.0,
+          "scanlator": null,
+          "title": "Chapter 73"
+        },
+        {
+          "date_ms": 1606003200000,
+          "id": "54129030-chapter-72",
+          "number": 72.0,
+          "scanlator": null,
+          "title": "Chapter 72"
+        },
+        {
+          "date_ms": 1606003200000,
+          "id": "97099635-chapter-71",
+          "number": 71.0,
+          "scanlator": null,
+          "title": "Chapter 71"
+        },
+        {
+          "date_ms": 1606003200000,
+          "id": "50070240-chapter-70",
+          "number": 70.0,
+          "scanlator": null,
+          "title": "Chapter 70"
+        },
+        {
+          "date_ms": 1606003200000,
+          "id": "47194350-chapter-69",
+          "number": 69.0,
+          "scanlator": null,
+          "title": "Chapter 69 - Elijah Knight"
+        },
+        {
+          "date_ms": 1606003200000,
+          "id": "94223745-chapter-68",
+          "number": 68.0,
+          "scanlator": null,
+          "title": "Chapter 68"
+        },
+        {
+          "date_ms": 1606003200000,
+          "id": "63003772-chapter-67",
+          "number": 67.0,
+          "scanlator": null,
+          "title": "Chapter 67"
+        },
+        {
+          "date_ms": 1606003200000,
+          "id": "20033167-chapter-66",
+          "number": 66.0,
+          "scanlator": null,
+          "title": "Chapter 66"
+        },
+        {
+          "date_ms": 1606003200000,
+          "id": "67062562-chapter-65",
+          "number": 65.0,
+          "scanlator": null,
+          "title": "Chapter 65"
+        },
+        {
+          "date_ms": 1606003200000,
+          "id": "24091957-chapter-64",
+          "number": 64.0,
+          "scanlator": null,
+          "title": "Chapter 64"
+        },
+        {
+          "date_ms": 1606003200000,
+          "id": "26900400-chapter-63",
+          "number": 63.0,
+          "scanlator": null,
+          "title": "Chapter 63"
+        },
+        {
+          "date_ms": 1606003200000,
+          "id": "73929795-chapter-62",
+          "number": 62.0,
+          "scanlator": null,
+          "title": "Chapter 62"
+        },
+        {
+          "date_ms": 1606003200000,
+          "id": "30959190-chapter-61",
+          "number": 61.0,
+          "scanlator": null,
+          "title": "Chapter 61"
+        },
+        {
+          "date_ms": 1606003200000,
+          "id": "77988585-chapter-60",
+          "number": 60.0,
+          "scanlator": null,
+          "title": "Chapter 60"
+        },
+        {
+          "date_ms": 1606003200000,
+          "id": "42550429-chapter-59",
+          "number": 59.0,
+          "scanlator": null,
+          "title": "Chapter 59"
+        },
+        {
+          "date_ms": 1606003200000,
+          "id": "85521034-chapter-58",
+          "number": 58.0,
+          "scanlator": null,
+          "title": "Chapter 58"
+        },
+        {
+          "date_ms": 1606003200000,
+          "id": "48167315-chapter-57",
+          "number": 57.0,
+          "scanlator": null,
+          "title": "Chapter 57"
+        },
+        {
+          "date_ms": 1606003200000,
+          "id": "91137920-chapter-56",
+          "number": 56.0,
+          "scanlator": null,
+          "title": "Chapter 56"
+        },
+        {
+          "date_ms": 1606003200000,
+          "id": "52226105-chapter-55",
+          "number": 55.0,
+          "scanlator": null,
+          "title": "Chapter 55"
+        },
+        {
+          "date_ms": 1606003200000,
+          "id": "95196710-chapter-54",
+          "number": 54.0,
+          "scanlator": null,
+          "title": "Chapter 54"
+        },
+        {
+          "date_ms": 1606003200000,
+          "id": "56284895-chapter-53",
+          "number": 53.0,
+          "scanlator": null,
+          "title": "Chapter 53"
+        },
+        {
+          "date_ms": 1606003200000,
+          "id": "99255500-chapter-52",
+          "number": 52.0,
+          "scanlator": null,
+          "title": "Chapter 52"
+        },
+        {
+          "date_ms": 1606003200000,
+          "id": "60343685-chapter-51",
+          "number": 51.0,
+          "scanlator": null,
+          "title": "Chapter 51"
+        },
+        {
+          "date_ms": 1606003200000,
+          "id": "13314290-chapter-50",
+          "number": 50.0,
+          "scanlator": null,
+          "title": "Chapter 50"
+        },
+        {
+          "date_ms": 1606003200000,
+          "id": "48734928-chapter-49",
+          "number": 49.0,
+          "scanlator": null,
+          "title": "Chapter 49"
+        },
+        {
+          "date_ms": 1606003200000,
+          "id": "95764323-chapter-48",
+          "number": 48.0,
+          "scanlator": null,
+          "title": "Chapter 48"
+        },
+        {
+          "date_ms": 1606003200000,
+          "id": "43118042-chapter-47",
+          "number": 47.0,
+          "scanlator": null,
+          "title": "Chapter 47"
+        },
+        {
+          "date_ms": 1606003200000,
+          "id": "90147437-chapter-46",
+          "number": 46.0,
+          "scanlator": null,
+          "title": "Chapter 46"
+        },
+        {
+          "date_ms": 1606003200000,
+          "id": "39059252-chapter-45",
+          "number": 45.0,
+          "scanlator": null,
+          "title": "Chapter 45"
+        },
+        {
+          "date_ms": 1606003200000,
+          "id": "86088647-chapter-44",
+          "number": 44.0,
+          "scanlator": null,
+          "title": "Chapter 44"
+        },
+        {
+          "date_ms": 1606003200000,
+          "id": "35000462-chapter-43",
+          "number": 43.0,
+          "scanlator": null,
+          "title": "Chapter 43"
+        },
+        {
+          "date_ms": 1606003200000,
+          "id": "82029857-chapter-42",
+          "number": 42.0,
+          "scanlator": null,
+          "title": "Chapter 42"
+        },
+        {
+          "date_ms": 1606003200000,
+          "id": "30941672-chapter-41",
+          "number": 41.0,
+          "scanlator": null,
+          "title": "Chapter 41"
+        },
+        {
+          "date_ms": 1606003200000,
+          "id": "77971067-chapter-40",
+          "number": 40.0,
+          "scanlator": null,
+          "title": "Chapter 40"
+        },
+        {
+          "date_ms": 1606003200000,
+          "id": "44091007-chapter-39",
+          "number": 39.0,
+          "scanlator": null,
+          "title": "Chapter 39"
+        },
+        {
+          "date_ms": 1606003200000,
+          "id": "87061612-chapter-38",
+          "number": 38.0,
+          "scanlator": null,
+          "title": "Chapter 38"
+        },
+        {
+          "date_ms": null,
+          "id": "28281585-chapter-37",
+          "number": 37.0,
+          "scanlator": null,
+          "title": "Chapter 37"
+        },
+        {
+          "date_ms": 1606003200000,
+          "id": "71252190-chapter-36",
+          "number": 36.0,
+          "scanlator": null,
+          "title": "Chapter 36"
+        },
+        {
+          "date_ms": 1606003200000,
+          "id": "24222795-chapter-35",
+          "number": 35.0,
+          "scanlator": null,
+          "title": "Chapter 35"
+        },
+        {
+          "date_ms": 1606003200000,
+          "id": "67193400-chapter-34",
+          "number": 34.0,
+          "scanlator": null,
+          "title": "Chapter 34"
+        },
+        {
+          "date_ms": 1606003200000,
+          "id": "64384957-chapter-33",
+          "number": 33.0,
+          "scanlator": null,
+          "title": "Chapter 33"
+        },
+        {
+          "date_ms": 1606003200000,
+          "id": "17355562-chapter-32",
+          "number": 32.0,
+          "scanlator": null,
+          "title": "Chapter 32"
+        },
+        {
+          "date_ms": 1606003200000,
+          "id": "60326167-chapter-31",
+          "number": 31.0,
+          "scanlator": null,
+          "title": "Chapter 31"
+        },
+        {
+          "date_ms": 1606003200000,
+          "id": "13296772-chapter-30",
+          "number": 30.0,
+          "scanlator": null,
+          "title": "Chapter 30"
+        },
+        {
+          "date_ms": 1606003200000,
+          "id": "67950562-chapter-29",
+          "number": 29.0,
+          "scanlator": null,
+          "title": "Chapter 29"
+        },
+        {
+          "date_ms": 1606003200000,
+          "id": "24979957-chapter-28",
+          "number": 28.0,
+          "scanlator": null,
+          "title": "Chapter 28"
+        },
+        {
+          "date_ms": 1606003200000,
+          "id": "44023560-chapter-27",
+          "number": 27.0,
+          "scanlator": null,
+          "title": "Chapter 27"
+        },
+        {
+          "date_ms": 1606003200000,
+          "id": "91052955-chapter-26",
+          "number": 26.0,
+          "scanlator": null,
+          "title": "Chapter 26"
+        },
+        {
+          "date_ms": 1606003200000,
+          "id": "48082350-chapter-25",
+          "number": 25.0,
+          "scanlator": null,
+          "title": "Chapter 25"
+        },
+        {
+          "date_ms": 1606003200000,
+          "id": "95111745-chapter-24",
+          "number": 24.0,
+          "scanlator": null,
+          "title": "Chapter 24"
+        },
+        {
+          "date_ms": 1606003200000,
+          "id": "80126932-chapter-23",
+          "number": 23.0,
+          "scanlator": null,
+          "title": "Chapter 23"
+        },
+        {
+          "date_ms": 1606003200000,
+          "id": "37156327-chapter-22",
+          "number": 22.0,
+          "scanlator": null,
+          "title": "Chapter 22"
+        },
+        {
+          "date_ms": 1606003200000,
+          "id": "84185722-chapter-21",
+          "number": 21.0,
+          "scanlator": null,
+          "title": "Chapter 21"
+        },
+        {
+          "date_ms": 1606003200000,
+          "id": "41215117-chapter-20",
+          "number": 20.0,
+          "scanlator": null,
+          "title": "Chapter 20"
+        },
+        {
+          "date_ms": 1606003200000,
+          "id": "32848353-chapter-19",
+          "number": 19.0,
+          "scanlator": null,
+          "title": "Chapter 19"
+        },
+        {
+          "date_ms": 1606003200000,
+          "id": "75818958-chapter-18",
+          "number": 18.0,
+          "scanlator": null,
+          "title": "Chapter 18"
+        },
+        {
+          "date_ms": 1606003200000,
+          "id": "20671983-chapter-17",
+          "number": 17.0,
+          "scanlator": null,
+          "title": "Chapter 17"
+        },
+        {
+          "date_ms": 1606003200000,
+          "id": "63642588-chapter-16",
+          "number": 16.0,
+          "scanlator": null,
+          "title": "Chapter 16"
+        },
+        {
+          "date_ms": 1606003200000,
+          "id": "24730773-chapter-15",
+          "number": 15.0,
+          "scanlator": null,
+          "title": "Chapter 15"
+        },
+        {
+          "date_ms": 1606003200000,
+          "id": "67701378-chapter-14",
+          "number": 14.0,
+          "scanlator": null,
+          "title": "Chapter 14"
+        },
+        {
+          "date_ms": 1606003200000,
+          "id": "12554403-chapter-13",
+          "number": 13.0,
+          "scanlator": null,
+          "title": "Chapter 13"
+        },
+        {
+          "date_ms": 1606003200000,
+          "id": "55525008-chapter-12",
+          "number": 12.0,
+          "scanlator": null,
+          "title": "Chapter 12"
+        },
+        {
+          "date_ms": 1606003200000,
+          "id": "16613193-chapter-11",
+          "number": 11.0,
+          "scanlator": null,
+          "title": "Chapter 11 - Moving On"
+        },
+        {
+          "date_ms": 1606003200000,
+          "id": "59583798-chapter-10",
+          "number": 10.0,
+          "scanlator": null,
+          "title": "Chapter 10"
+        },
+        {
+          "date_ms": 1606003200000,
+          "id": "49145242-chapter-9",
+          "number": 9.0,
+          "scanlator": null,
+          "title": "Chapter 9 - Teamwork"
+        },
+        {
+          "date_ms": 1606003200000,
+          "id": "96174637-chapter-8",
+          "number": 8.0,
+          "scanlator": null,
+          "title": "Chapter 8 - Ambush"
+        },
+        {
+          "date_ms": 1606003200000,
+          "id": "23755024-chapter-7",
+          "number": 7.0,
+          "scanlator": null,
+          "title": "Chapter 7 - The Sparring Match"
+        },
+        {
+          "date_ms": 1606003200000,
+          "id": "70784419-chapter-6",
+          "number": 6.0,
+          "scanlator": null,
+          "title": "Chapter 6 - Let The Journey Begin!"
+        },
+        {
+          "date_ms": 1606003200000,
+          "id": "86806710-chapter-5",
+          "number": 5.0,
+          "scanlator": null,
+          "title": "Chapter 5 - The Mana Core"
+        },
+        {
+          "date_ms": 1606003200000,
+          "id": "43836105-chapter-4",
+          "number": 4.0,
+          "scanlator": null,
+          "title": "Chapter 4 - Almost There"
+        },
+        {
+          "date_ms": 1606003200000,
+          "id": "59858396-chapter-3",
+          "number": 3.0,
+          "scanlator": null,
+          "title": "Chapter 3 - (Not) A Doting Mother"
+        },
+        {
+          "date_ms": 1606003200000,
+          "id": "16887791-chapter-2",
+          "number": 2.0,
+          "scanlator": null,
+          "title": "Chapter 2 - My Life Now"
+        },
+        {
+          "date_ms": 1606003200000,
+          "id": "32910082-chapter-1",
+          "number": 1.0,
+          "scanlator": null,
+          "title": "Chapter 1 - The End Of The Tunnel"
+        }
+      ],
+      "id": "the-beginning-after-the-end",
+      "op": "chapters"
+    },
+    {
+      "expect": {
+        "headers": {
+          "referer": "https://manhwahq.com/"
+        },
+        "images": [
+          "https://www.mangaread.org/wp-content/uploads/WP-manga/data/manga_5df361d6cb74a/5ecafd338a7d935527d80ff1757761a9/1.jpg",
+          "https://www.mangaread.org/wp-content/uploads/WP-manga/data/manga_5df361d6cb74a/5ecafd338a7d935527d80ff1757761a9/2.jpg",
+          "https://www.mangaread.org/wp-content/uploads/WP-manga/data/manga_5df361d6cb74a/5ecafd338a7d935527d80ff1757761a9/3.jpg",
+          "https://www.mangaread.org/wp-content/uploads/WP-manga/data/manga_5df361d6cb74a/5ecafd338a7d935527d80ff1757761a9/4.jpg",
+          "https://www.mangaread.org/wp-content/uploads/WP-manga/data/manga_5df361d6cb74a/5ecafd338a7d935527d80ff1757761a9/5.jpg",
+          "https://www.mangaread.org/wp-content/uploads/WP-manga/data/manga_5df361d6cb74a/5ecafd338a7d935527d80ff1757761a9/6.jpg",
+          "https://www.mangaread.org/wp-content/uploads/WP-manga/data/manga_5df361d6cb74a/5ecafd338a7d935527d80ff1757761a9/7.jpg",
+          "https://www.mangaread.org/wp-content/uploads/WP-manga/data/manga_5df361d6cb74a/5ecafd338a7d935527d80ff1757761a9/8.jpg",
+          "https://www.mangaread.org/wp-content/uploads/WP-manga/data/manga_5df361d6cb74a/5ecafd338a7d935527d80ff1757761a9/9.jpg",
+          "https://www.mangaread.org/wp-content/uploads/WP-manga/data/manga_5df361d6cb74a/5ecafd338a7d935527d80ff1757761a9/10.jpg",
+          "https://www.mangaread.org/wp-content/uploads/WP-manga/data/manga_5df361d6cb74a/5ecafd338a7d935527d80ff1757761a9/11.jpg",
+          "https://www.mangaread.org/wp-content/uploads/WP-manga/data/manga_5df361d6cb74a/5ecafd338a7d935527d80ff1757761a9/12.jpg",
+          "https://www.mangaread.org/wp-content/uploads/WP-manga/data/manga_5df361d6cb74a/5ecafd338a7d935527d80ff1757761a9/13.jpg"
+        ],
+        "reading": "long_strip"
+      },
+      "id": "99178677-chapter-259",
+      "op": "pages",
+      "series": "the-beginning-after-the-end"
+    },
+    {
+      "expect": {
+        "authors": [
+          "WAN.Z"
+        ],
+        "cover": "https://manhwahq.com/uploads/covers/solo-max-level-newbie.webp",
+        "description": "Solo Max-Level Newbie Jinhyuk, a gaming Nutuber, was the only person who saw the ending of the game “Tower of Trials”. However, when the game’s popularity declined, it became difficult for him to continue making a living as a gaming Nutuber. Since he already saw the ending of the game, he was about to quit playing. But that day, “Tower of Trials” became reality, and Jinhyuk, who knew about every single thing in the game, took over everything faster than anyone possibly could! “I’ll show you what a true pro is like.”",
+        "status": "ongoing",
+        "tags": [
+          "Action",
+          "Fantasy"
+        ],
+        "title": "Solo Max-Level Newbie"
+      },
+      "id": "solo-max-level-newbie",
+      "op": "details"
+    },
+    {
+      "expect": [
+        {
+          "date_ms": 1797548698000,
+          "id": "58775882-chapter-290",
+          "number": 290.0,
+          "scanlator": null,
+          "title": "Chapter 290"
+        },
+        {
+          "date_ms": 1796331445000,
+          "id": "91135736-chapter-289",
+          "number": 289.0,
+          "scanlator": null,
+          "title": "Chapter 289"
+        },
+        {
+          "date_ms": 1795807630000,
+          "id": "48165131-chapter-288",
+          "number": 288.0,
+          "scanlator": null,
+          "title": "Chapter 288"
+        },
+        {
+          "date_ms": 1795807630000,
+          "id": "36518226-chapter-287",
+          "number": 287.0,
+          "scanlator": null,
+          "title": "Chapter 287"
+        },
+        {
+          "date_ms": 1795250459000,
+          "id": "83547621-chapter-286",
+          "number": 286.0,
+          "scanlator": null,
+          "title": "Chapter 286"
+        },
+        {
+          "date_ms": 1794663414000,
+          "id": "83018156-chapter-285",
+          "number": 285.0,
+          "scanlator": null,
+          "title": "Chapter 285"
+        },
+        {
+          "date_ms": 1794016293000,
+          "id": "40047551-chapter-284",
+          "number": 284.0,
+          "scanlator": null,
+          "title": "Chapter 284"
+        },
+        {
+          "date_ms": 1793305700000,
+          "id": "28400646-chapter-283",
+          "number": 283.0,
+          "scanlator": null,
+          "title": "Chapter 283"
+        },
+        {
+          "date_ms": 1792770865000,
+          "id": "75430041-chapter-282",
+          "number": 282.0,
+          "scanlator": null,
+          "title": "Chapter 282"
+        },
+        {
+          "date_ms": 1792105858000,
+          "id": "55348960-chapter-281",
+          "number": 281.0,
+          "scanlator": null,
+          "title": "Chapter 281"
+        },
+        {
+          "date_ms": 1791699854000,
+          "id": "12378355-chapter-280",
+          "number": 280.0,
+          "scanlator": null,
+          "title": "Chapter 280"
+        },
+        {
+          "date_ms": 1790881364000,
+          "id": "63067631-chapter-279",
+          "number": 279.0,
+          "scanlator": null,
+          "title": "Chapter 279"
+        },
+        {
+          "date_ms": 1790284097000,
+          "id": "16038236-chapter-278",
+          "number": 278.0,
+          "scanlator": null,
+          "title": "Chapter 278"
+        },
+        {
+          "date_ms": 1789720221000,
+          "id": "44236897-chapter-277",
+          "number": 277.0,
+          "scanlator": null,
+          "title": "Chapter 277"
+        },
+        {
+          "date_ms": 1789088122000,
+          "id": "87207502-chapter-276",
+          "number": 276.0,
+          "scanlator": null,
+          "title": "Chapter 276"
+        },
+        {
+          "date_ms": 1788493709000,
+          "id": "71185211-chapter-275",
+          "number": 275.0,
+          "scanlator": null,
+          "title": "Chapter 275"
+        },
+        {
+          "date_ms": 1787875200000,
+          "id": "24155816-chapter-274",
+          "number": 274.0,
+          "scanlator": null,
+          "title": "Chapter 274"
+        },
+        {
+          "date_ms": 1787270400000,
+          "id": "52354477-chapter-273",
+          "number": 273.0,
+          "scanlator": null,
+          "title": "Chapter 273"
+        },
+        {
+          "date_ms": 1786665600000,
+          "id": "95325082-chapter-272",
+          "number": 272.0,
+          "scanlator": null,
+          "title": "Chapter 272"
+        },
+        {
+          "date_ms": 1785974400000,
+          "id": "79302791-chapter-271",
+          "number": 271.0,
+          "scanlator": null,
+          "title": "Chapter 271"
+        },
+        {
+          "date_ms": 1785456000000,
+          "id": "32273396-chapter-270",
+          "number": 270.0,
+          "scanlator": null,
+          "title": "Chapter 270"
+        },
+        {
+          "date_ms": 1784764800000,
+          "id": "52898770-chapter-269",
+          "number": 269.0,
+          "scanlator": null,
+          "title": "Chapter 269"
+        },
+        {
+          "date_ms": 1784246400000,
+          "id": "99928165-chapter-268",
+          "number": 268.0,
+          "scanlator": null,
+          "title": "Chapter 268"
+        },
+        {
+          "date_ms": null,
+          "id": "96398840-chapter-267",
+          "number": 267.0,
+          "scanlator": null,
+          "title": "Chapter 267"
+        },
+        {
+          "date_ms": 1783036800000,
+          "id": "53428235-chapter-266",
+          "number": 266.0,
+          "scanlator": null,
+          "title": "Chapter 266"
+        },
+        {
+          "date_ms": 1782432000000,
+          "id": "69450526-chapter-265",
+          "number": 265.0,
+          "scanlator": null,
+          "title": "Chapter 265"
+        },
+        {
+          "date_ms": 1781740800000,
+          "id": "26479921-chapter-264",
+          "number": 264.0,
+          "scanlator": null,
+          "title": "Chapter 264"
+        },
+        {
+          "date_ms": null,
+          "id": "42502212-chapter-263",
+          "number": 263.0,
+          "scanlator": null,
+          "title": "Chapter 263"
+        },
+        {
+          "date_ms": 1780617600000,
+          "id": "89531607-chapter-262",
+          "number": 262.0,
+          "scanlator": null,
+          "title": "Chapter 262"
+        },
+        {
+          "date_ms": 1780012800000,
+          "id": "15553898-chapter-261",
+          "number": 261.0,
+          "scanlator": null,
+          "title": "Chapter 261"
+        },
+        {
+          "date_ms": 1780012800000,
+          "id": "62583293-chapter-260",
+          "number": 260.0,
+          "scanlator": null,
+          "title": "Chapter 260"
+        },
+        {
+          "date_ms": 1779321600000,
+          "id": "86434001-chapter-259",
+          "number": 259.0,
+          "scanlator": null,
+          "title": "Chapter 259"
+        },
+        {
+          "date_ms": 1778803200000,
+          "id": "39404606-chapter-258",
+          "number": 258.0,
+          "scanlator": null,
+          "title": "Chapter 258"
+        },
+        {
+          "date_ms": null,
+          "id": "23698911-chapter-257",
+          "number": 257.0,
+          "scanlator": null,
+          "title": "Chapter 257"
+        },
+        {
+          "date_ms": null,
+          "id": "66669516-chapter-256",
+          "number": 256.0,
+          "scanlator": null,
+          "title": "Chapter 256"
+        },
+        {
+          "date_ms": 1777420800000,
+          "id": "86750597-chapter-255",
+          "number": 255.0,
+          "scanlator": null,
+          "title": "Chapter 255"
+        },
+        {
+          "date_ms": 1776470400000,
+          "id": "39721202-chapter-254",
+          "number": 254.0,
+          "scanlator": null,
+          "title": "Chapter 254"
+        },
+        {
+          "date_ms": null,
+          "id": "97147155-chapter-253",
+          "number": 253.0,
+          "scanlator": null,
+          "title": "Chapter 253"
+        },
+        {
+          "date_ms": 1775260800000,
+          "id": "50117760-chapter-252",
+          "number": 252.0,
+          "scanlator": null,
+          "title": "Chapter 252"
+        },
+        {
+          "date_ms": 1775088000000,
+          "id": "70198841-chapter-251",
+          "number": 251.0,
+          "scanlator": null,
+          "title": "Chapter 251"
+        },
+        {
+          "date_ms": 1774137600000,
+          "id": "93617830-chapter-250",
+          "number": 250.0,
+          "scanlator": null,
+          "title": "Chapter 250"
+        },
+        {
+          "date_ms": null,
+          "id": "10056116-chapter-249",
+          "number": 249.0,
+          "scanlator": null,
+          "title": "Chapter 249"
+        },
+        {
+          "date_ms": null,
+          "id": "57085511-chapter-248",
+          "number": 248.0,
+          "scanlator": null,
+          "title": "Chapter 248"
+        },
+        {
+          "date_ms": 1772323200000,
+          "id": "48755062-chapter-247",
+          "number": 247.0,
+          "scanlator": null,
+          "title": "Chapter 247"
+        },
+        {
+          "date_ms": 1771545600000,
+          "id": "95784457-chapter-246",
+          "number": 246.0,
+          "scanlator": null,
+          "title": "Chapter 246"
+        },
+        {
+          "date_ms": null,
+          "id": "75703376-chapter-245",
+          "number": 245.0,
+          "scanlator": null,
+          "title": "Chapter 245"
+        },
+        {
+          "date_ms": null,
+          "id": "32732771-chapter-244",
+          "number": 244.0,
+          "scanlator": null,
+          "title": "Chapter 244"
+        },
+        {
+          "date_ms": 1769990400000,
+          "id": "56872642-chapter-243",
+          "number": 243.0,
+          "scanlator": null,
+          "title": "Chapter 243"
+        },
+        {
+          "date_ms": 1769126400000,
+          "id": "13902037-chapter-242",
+          "number": 242.0,
+          "scanlator": null,
+          "title": "Chapter 242"
+        },
+        {
+          "date_ms": 1768521600000,
+          "id": "83820956-chapter-241",
+          "number": 241.0,
+          "scanlator": null,
+          "title": "Chapter 241"
+        },
+        {
+          "date_ms": null,
+          "id": "40850351-chapter-240",
+          "number": 240.0,
+          "scanlator": null,
+          "title": "Chapter 240"
+        },
+        {
+          "date_ms": null,
+          "id": "39517691-chapter-239",
+          "number": 239.0,
+          "scanlator": null,
+          "title": "Chapter 239"
+        },
+        {
+          "date_ms": 1766707200000,
+          "id": "82488296-chapter-238",
+          "number": 238.0,
+          "scanlator": null,
+          "title": "Chapter 238"
+        },
+        {
+          "date_ms": 1766188800000,
+          "id": "94451797-chapter-237",
+          "number": 237.0,
+          "scanlator": null,
+          "title": "Chapter 237"
+        },
+        {
+          "date_ms": 1765670400000,
+          "id": "47422402-chapter-236",
+          "number": 236.0,
+          "scanlator": null,
+          "title": "Chapter 236"
+        },
+        {
+          "date_ms": 1764892800000,
+          "id": "31400111-chapter-235",
+          "number": 235.0,
+          "scanlator": null,
+          "title": "Chapter 235"
+        },
+        {
+          "date_ms": 1764288000000,
+          "id": "74370716-chapter-234",
+          "number": 234.0,
+          "scanlator": null,
+          "title": "Chapter 234"
+        },
+        {
+          "date_ms": 1763683200000,
+          "id": "86334217-chapter-233",
+          "number": 233.0,
+          "scanlator": null,
+          "title": "Chapter 233"
+        },
+        {
+          "date_ms": 1763164800000,
+          "id": "39304822-chapter-232",
+          "number": 232.0,
+          "scanlator": null,
+          "title": "Chapter 232"
+        },
+        {
+          "date_ms": 1762646400000,
+          "id": "23282531-chapter-231",
+          "number": 231.0,
+          "scanlator": null,
+          "title": "Chapter 231"
+        },
+        {
+          "date_ms": 1761868800000,
+          "id": "66253136-chapter-230",
+          "number": 230.0,
+          "scanlator": null,
+          "title": "Chapter 230"
+        },
+        {
+          "date_ms": 1761264000000,
+          "id": "63377246-chapter-229",
+          "number": 229.0,
+          "scanlator": null,
+          "title": "Chapter 229"
+        },
+        {
+          "date_ms": 1760659200000,
+          "id": "20406641-chapter-228",
+          "number": 228.0,
+          "scanlator": null,
+          "title": "Chapter 228"
+        },
+        {
+          "date_ms": 1760054400000,
+          "id": "20193772-chapter-227",
+          "number": 227.0,
+          "scanlator": null,
+          "title": "Chapter 227"
+        },
+        {
+          "date_ms": 1759449600000,
+          "id": "67223167-chapter-226",
+          "number": 226.0,
+          "scanlator": null,
+          "title": "Chapter 226"
+        },
+        {
+          "date_ms": 1758844800000,
+          "id": "83245458-chapter-225",
+          "number": 225.0,
+          "scanlator": null,
+          "title": "Chapter 225"
+        },
+        {
+          "date_ms": 1758240000000,
+          "id": "40274853-chapter-224",
+          "number": 224.0,
+          "scanlator": null,
+          "title": "Chapter 224"
+        },
+        {
+          "date_ms": null,
+          "id": "74090400-chapter-223",
+          "number": 223.0,
+          "scanlator": null,
+          "title": "Chapter 223"
+        },
+        {
+          "date_ms": 1757116800000,
+          "id": "31119795-chapter-222",
+          "number": 222.0,
+          "scanlator": null,
+          "title": "Chapter 222"
+        },
+        {
+          "date_ms": 1757116800000,
+          "id": "47142086-chapter-221",
+          "number": 221.0,
+          "scanlator": null,
+          "title": "Chapter 221"
+        },
+        {
+          "date_ms": 1755820800000,
+          "id": "94171481-chapter-220",
+          "number": 220.0,
+          "scanlator": null,
+          "title": "Chapter 220"
+        },
+        {
+          "date_ms": 1755216000000,
+          "id": "61325965-chapter-219",
+          "number": 219.0,
+          "scanlator": null,
+          "title": "Chapter 219"
+        },
+        {
+          "date_ms": 1754611200000,
+          "id": "14296570-chapter-218",
+          "number": 218.0,
+          "scanlator": null,
+          "title": "Chapter 218"
+        },
+        {
+          "date_ms": 1754006400000,
+          "id": "69964163-chapter-217",
+          "number": 217.0,
+          "scanlator": null,
+          "title": "Chapter 217"
+        },
+        {
+          "date_ms": 1753488000000,
+          "id": "22934768-chapter-216",
+          "number": 216.0,
+          "scanlator": null,
+          "title": "Chapter 216"
+        },
+        {
+          "date_ms": 1752796800000,
+          "id": "43015849-chapter-215",
+          "number": 215.0,
+          "scanlator": null,
+          "title": "Chapter 215"
+        },
+        {
+          "date_ms": null,
+          "id": "85986454-chapter-214",
+          "number": 214.0,
+          "scanlator": null,
+          "title": "Chapter 214"
+        },
+        {
+          "date_ms": 1751587200000,
+          "id": "16067535-chapter-213",
+          "number": 213.0,
+          "scanlator": null,
+          "title": "Chapter 213"
+        },
+        {
+          "date_ms": 1751587200000,
+          "id": "59038140-chapter-212",
+          "number": 212.0,
+          "scanlator": null,
+          "title": "Chapter 212"
+        },
+        {
+          "date_ms": 1750377600000,
+          "id": "79119221-chapter-211",
+          "number": 211.0,
+          "scanlator": null,
+          "title": "Chapter 211"
+        },
+        {
+          "date_ms": 1749772800000,
+          "id": "32089826-chapter-210",
+          "number": 210.0,
+          "scanlator": null,
+          "title": "Chapter 210"
+        },
+        {
+          "date_ms": 1749168000000,
+          "id": "86743616-chapter-209",
+          "number": 209.0,
+          "scanlator": null,
+          "title": "Chapter 209"
+        },
+        {
+          "date_ms": 1748563200000,
+          "id": "43773011-chapter-208",
+          "number": 208.0,
+          "scanlator": null,
+          "title": "Chapter 208"
+        },
+        {
+          "date_ms": 1747958400000,
+          "id": "84148042-chapter-207",
+          "number": 207.0,
+          "scanlator": null,
+          "title": "Chapter 207"
+        },
+        {
+          "date_ms": 1747267200000,
+          "id": "41177437-chapter-206",
+          "number": 206.0,
+          "scanlator": null,
+          "title": "Chapter 206"
+        },
+        {
+          "date_ms": null,
+          "id": "21096356-chapter-205",
+          "number": 205.0,
+          "scanlator": null,
+          "title": "Chapter 205"
+        },
+        {
+          "date_ms": 1746057600000,
+          "id": "68125751-chapter-204",
+          "number": 204.0,
+          "scanlator": null,
+          "title": "Chapter 204"
+        },
+        {
+          "date_ms": 1745539200000,
+          "id": "76030462-chapter-203",
+          "number": 203.0,
+          "scanlator": null,
+          "title": "Chapter 203"
+        },
+        {
+          "date_ms": 1744934400000,
+          "id": "33059857-chapter-202",
+          "number": 202.0,
+          "scanlator": null,
+          "title": "Chapter 202"
+        },
+        {
+          "date_ms": null,
+          "id": "12978776-chapter-201",
+          "number": 201.0,
+          "scanlator": null,
+          "title": "Chapter 201"
+        },
+        {
+          "date_ms": null,
+          "id": "60008171-chapter-200",
+          "number": 200.0,
+          "scanlator": null,
+          "title": "Chapter 200"
+        },
+        {
+          "date_ms": 1743120000000,
+          "id": "59068284-chapter-199",
+          "number": 199.0,
+          "scanlator": null,
+          "title": "Chapter 199"
+        },
+        {
+          "date_ms": 1742515200000,
+          "id": "16097679-chapter-198",
+          "number": 198.0,
+          "scanlator": null,
+          "title": "Chapter 198"
+        },
+        {
+          "date_ms": 1741824000000,
+          "id": "12251758-chapter-197",
+          "number": 197.0,
+          "scanlator": null,
+          "title": "Chapter 197"
+        },
+        {
+          "date_ms": null,
+          "id": "59281153-chapter-196",
+          "number": 196.0,
+          "scanlator": null,
+          "title": "Chapter 196"
+        },
+        {
+          "date_ms": 1740614400000,
+          "id": "39200072-chapter-195",
+          "number": 195.0,
+          "scanlator": null,
+          "title": "Chapter 195"
+        },
+        {
+          "date_ms": 1740096000000,
+          "id": "86229467-chapter-194",
+          "number": 194.0,
+          "scanlator": null,
+          "title": "Chapter 194"
+        },
+        {
+          "date_ms": 1739491200000,
+          "id": "48355130-chapter-193",
+          "number": 193.0,
+          "scanlator": null,
+          "title": "Chapter 193"
+        },
+        {
+          "date_ms": null,
+          "id": "95384525-chapter-192",
+          "number": 192.0,
+          "scanlator": null,
+          "title": "Chapter 192"
+        },
+        {
+          "date_ms": 1738195200000,
+          "id": "75303444-chapter-191",
+          "number": 191.0,
+          "scanlator": null,
+          "title": "Chapter 191"
+        },
+        {
+          "date_ms": 1737676800000,
+          "id": "32332839-chapter-190",
+          "number": 190.0,
+          "scanlator": null,
+          "title": "Chapter 190"
+        },
+        {
+          "date_ms": 1737072000000,
+          "id": "35208729-chapter-189",
+          "number": 189.0,
+          "scanlator": null,
+          "title": "Chapter 189"
+        },
+        {
+          "date_ms": null,
+          "id": "78179334-chapter-188",
+          "number": 188.0,
+          "scanlator": null,
+          "title": "Chapter 188"
+        },
+        {
+          "date_ms": null,
+          "id": "86509783-chapter-187",
+          "number": 187.0,
+          "scanlator": null,
+          "title": "Chapter 187"
+        },
+        {
+          "date_ms": 1735257600000,
+          "id": "39480388-chapter-186",
+          "number": 186.0,
+          "scanlator": null,
+          "title": "Chapter 186"
+        },
+        {
+          "date_ms": 1734652800000,
+          "id": "59561469-chapter-185",
+          "number": 185.0,
+          "scanlator": null,
+          "title": "Chapter 185"
+        },
+        {
+          "date_ms": 1733961600000,
+          "id": "12532074-chapter-184",
+          "number": 184.0,
+          "scanlator": null,
+          "title": "Chapter 184"
+        },
+        {
+          "date_ms": 1733356800000,
+          "id": "78392203-chapter-183",
+          "number": 183.0,
+          "scanlator": null,
+          "title": "Chapter 183"
+        },
+        {
+          "date_ms": 1732838400000,
+          "id": "31362808-chapter-182",
+          "number": 182.0,
+          "scanlator": null,
+          "title": "Chapter 182"
+        },
+        {
+          "date_ms": 1732147200000,
+          "id": "51443889-chapter-181",
+          "number": 181.0,
+          "scanlator": null,
+          "title": "Chapter 181"
+        },
+        {
+          "date_ms": 1731542400000,
+          "id": "94414494-chapter-180",
+          "number": 180.0,
+          "scanlator": null,
+          "title": "Chapter 180"
+        },
+        {
+          "date_ms": 1730937600000,
+          "id": "70419054-chapter-179",
+          "number": 179.0,
+          "scanlator": null,
+          "title": "Chapter 179"
+        },
+        {
+          "date_ms": 1730332800000,
+          "id": "27448449-chapter-178",
+          "number": 178.0,
+          "scanlator": null,
+          "title": "Chapter 178"
+        },
+        {
+          "date_ms": 1729728000000,
+          "id": "33278204-chapter-177",
+          "number": 177.0,
+          "scanlator": null,
+          "title": "Chapter 177"
+        },
+        {
+          "date_ms": 1729123200000,
+          "id": "80307599-chapter-176",
+          "number": 176.0,
+          "scanlator": null,
+          "title": "Chapter 176"
+        },
+        {
+          "date_ms": 1728518400000,
+          "id": "96329890-chapter-175",
+          "number": 175.0,
+          "scanlator": null,
+          "title": "Chapter 175"
+        },
+        {
+          "date_ms": 1727913600000,
+          "id": "53359285-chapter-174",
+          "number": 174.0,
+          "scanlator": null,
+          "title": "Chapter 174"
+        },
+        {
+          "date_ms": 1727308800000,
+          "id": "25160624-chapter-173",
+          "number": 173.0,
+          "scanlator": null,
+          "title": "Chapter 173"
+        },
+        {
+          "date_ms": 1726704000000,
+          "id": "72190019-chapter-172",
+          "number": 172.0,
+          "scanlator": null,
+          "title": "Chapter 172"
+        },
+        {
+          "date_ms": null,
+          "id": "88212310-chapter-171",
+          "number": 171.0,
+          "scanlator": null,
+          "title": "Chapter 171"
+        },
+        {
+          "date_ms": 1725494400000,
+          "id": "45241705-chapter-170",
+          "number": 170.0,
+          "scanlator": null,
+          "title": "Chapter 170"
+        },
+        {
+          "date_ms": 1724889600000,
+          "id": "80587915-chapter-169",
+          "number": 169.0,
+          "scanlator": null,
+          "title": "Chapter 169"
+        },
+        {
+          "date_ms": 1724284800000,
+          "id": "33558520-chapter-168",
+          "number": 168.0,
+          "scanlator": null,
+          "title": "Chapter 168"
+        },
+        {
+          "date_ms": 1723852800000,
+          "id": "73507813-chapter-167",
+          "number": 167.0,
+          "scanlator": null,
+          "title": "Chapter 167"
+        },
+        {
+          "date_ms": 1723075200000,
+          "id": "26478418-chapter-166",
+          "number": 166.0,
+          "scanlator": null,
+          "title": "Chapter 166"
+        },
+        {
+          "date_ms": 1722470400000,
+          "id": "10456127-chapter-165",
+          "number": 165.0,
+          "scanlator": null,
+          "title": "Chapter 165"
+        },
+        {
+          "date_ms": 1721865600000,
+          "id": "53426732-chapter-164",
+          "number": 164.0,
+          "scanlator": null,
+          "title": "Chapter 164"
+        },
+        {
+          "date_ms": 1721260800000,
+          "id": "37404441-chapter-163",
+          "number": 163.0,
+          "scanlator": null,
+          "title": "Chapter 163"
+        },
+        {
+          "date_ms": null,
+          "id": "80375046-chapter-162",
+          "number": 162.0,
+          "scanlator": null,
+          "title": "Chapter 162"
+        },
+        {
+          "date_ms": 1720051200000,
+          "id": "64352755-chapter-161",
+          "number": 161.0,
+          "scanlator": null,
+          "title": "Chapter 161"
+        },
+        {
+          "date_ms": 1719532800000,
+          "id": "17323360-chapter-160",
+          "number": 160.0,
+          "scanlator": null,
+          "title": "Chapter 160"
+        },
+        {
+          "date_ms": 1718841600000,
+          "id": "52609104-chapter-159",
+          "number": 159.0,
+          "scanlator": null,
+          "title": "Chapter 159"
+        },
+        {
+          "date_ms": 1718323200000,
+          "id": "99638499-chapter-158",
+          "number": 158.0,
+          "scanlator": null,
+          "title": "Chapter 158"
+        },
+        {
+          "date_ms": 1717632000000,
+          "id": "77999322-chapter-157",
+          "number": 157.0,
+          "scanlator": null,
+          "title": "Chapter 157"
+        },
+        {
+          "date_ms": 1717027200000,
+          "id": "35028717-chapter-156",
+          "number": 156.0,
+          "scanlator": null,
+          "title": "Chapter 156"
+        },
+        {
+          "date_ms": 1716422400000,
+          "id": "14947636-chapter-155",
+          "number": 155.0,
+          "scanlator": null,
+          "title": "Chapter 155"
+        },
+        {
+          "date_ms": 1715817600000,
+          "id": "61977031-chapter-154",
+          "number": 154.0,
+          "scanlator": null,
+          "title": "Chapter 154"
+        },
+        {
+          "date_ms": null,
+          "id": "41895950-chapter-153",
+          "number": 153.0,
+          "scanlator": null,
+          "title": "Chapter 153"
+        },
+        {
+          "date_ms": 1714694400000,
+          "id": "88925345-chapter-152",
+          "number": 152.0,
+          "scanlator": null,
+          "title": "Chapter 152"
+        },
+        {
+          "date_ms": 1714003200000,
+          "id": "68844264-chapter-151",
+          "number": 151.0,
+          "scanlator": null,
+          "title": "Chapter 151"
+        },
+        {
+          "date_ms": 1713398400000,
+          "id": "25873659-chapter-150",
+          "number": 150.0,
+          "scanlator": null,
+          "title": "Chapter 150"
+        },
+        {
+          "date_ms": null,
+          "id": "14623517-chapter-149",
+          "number": 149.0,
+          "scanlator": null,
+          "title": "Chapter 149"
+        },
+        {
+          "date_ms": 1712188800000,
+          "id": "57594122-chapter-148",
+          "number": 148.0,
+          "scanlator": null,
+          "title": "Chapter 148"
+        },
+        {
+          "date_ms": 1711670400000,
+          "id": "51247507-chapter-147",
+          "number": 147.0,
+          "scanlator": null,
+          "title": "Chapter 147"
+        },
+        {
+          "date_ms": 1711497600000,
+          "id": "94218112-chapter-146",
+          "number": 146.0,
+          "scanlator": null,
+          "title": "Chapter 146"
+        },
+        {
+          "date_ms": 1711497600000,
+          "id": "24299193-chapter-145",
+          "number": 145.0,
+          "scanlator": null,
+          "title": "Chapter 145"
+        },
+        {
+          "date_ms": null,
+          "id": "67269798-chapter-144",
+          "number": 144.0,
+          "scanlator": null,
+          "title": "Chapter 144"
+        },
+        {
+          "date_ms": null,
+          "id": "59365087-chapter-143",
+          "number": 143.0,
+          "scanlator": null,
+          "title": "Chapter 143"
+        },
+        {
+          "date_ms": 1711497600000,
+          "id": "12335692-chapter-142",
+          "number": 142.0,
+          "scanlator": null,
+          "title": "Chapter 142"
+        },
+        {
+          "date_ms": 1711497600000,
+          "id": "32416773-chapter-141",
+          "number": 141.0,
+          "scanlator": null,
+          "title": "Chapter 141"
+        },
+        {
+          "date_ms": 1711497600000,
+          "id": "75387378-chapter-140",
+          "number": 140.0,
+          "scanlator": null,
+          "title": "Chapter 140"
+        },
+        {
+          "date_ms": null,
+          "id": "15652066-chapter-139",
+          "number": 139.0,
+          "scanlator": null,
+          "title": "Chapter 139"
+        },
+        {
+          "date_ms": 1706918400000,
+          "id": "62681461-chapter-138",
+          "number": 138.0,
+          "scanlator": null,
+          "title": "Chapter 138"
+        },
+        {
+          "date_ms": 1706918400000,
+          "id": "50717960-chapter-137",
+          "number": 137.0,
+          "scanlator": null,
+          "title": "Chapter 137"
+        },
+        {
+          "date_ms": 1706140800000,
+          "id": "97747355-chapter-136",
+          "number": 136.0,
+          "scanlator": null,
+          "title": "Chapter 136"
+        },
+        {
+          "date_ms": null,
+          "id": "23769646-chapter-135",
+          "number": 135.0,
+          "scanlator": null,
+          "title": "Chapter 135"
+        },
+        {
+          "date_ms": null,
+          "id": "70799041-chapter-134",
+          "number": 134.0,
+          "scanlator": null,
+          "title": "Chapter 134"
+        },
+        {
+          "date_ms": 1703980800000,
+          "id": "58835540-chapter-133",
+          "number": 133.0,
+          "scanlator": null,
+          "title": "Chapter 133"
+        },
+        {
+          "date_ms": 1703289600000,
+          "id": "15864935-chapter-132",
+          "number": 132.0,
+          "scanlator": null,
+          "title": "Chapter 132"
+        },
+        {
+          "date_ms": 1702598400000,
+          "id": "31887226-chapter-131",
+          "number": 131.0,
+          "scanlator": null,
+          "title": "Chapter 131"
+        },
+        {
+          "date_ms": 1701993600000,
+          "id": "78916621-chapter-130",
+          "number": 130.0,
+          "scanlator": null,
+          "title": "Chapter 130"
+        },
+        {
+          "date_ms": 1701561600000,
+          "id": "81792511-chapter-129",
+          "number": 129.0,
+          "scanlator": null,
+          "title": "Chapter 129"
+        },
+        {
+          "date_ms": 1700784000000,
+          "id": "34763116-chapter-128",
+          "number": 128.0,
+          "scanlator": null,
+          "title": "Chapter 128"
+        },
+        {
+          "date_ms": 1700179200000,
+          "id": "34975985-chapter-127",
+          "number": 127.0,
+          "scanlator": null,
+          "title": "Chapter 127"
+        },
+        {
+          "date_ms": 1699488000000,
+          "id": "77946590-chapter-126",
+          "number": 126.0,
+          "scanlator": null,
+          "title": "Chapter 126"
+        },
+        {
+          "date_ms": 1698969600000,
+          "id": "61924299-chapter-125",
+          "number": 125.0,
+          "scanlator": null,
+          "title": "Chapter 125"
+        },
+        {
+          "date_ms": 1698364800000,
+          "id": "14894904-chapter-124",
+          "number": 124.0,
+          "scanlator": null,
+          "title": "Chapter 124"
+        },
+        {
+          "date_ms": 1697760000000,
+          "id": "71079357-chapter-123",
+          "number": 123.0,
+          "scanlator": null,
+          "title": "Chapter 123"
+        },
+        {
+          "date_ms": null,
+          "id": "24049962-chapter-122",
+          "number": 122.0,
+          "scanlator": null,
+          "title": "Chapter 122"
+        },
+        {
+          "date_ms": 1696464000000,
+          "id": "98027671-chapter-121",
+          "number": 121.0,
+          "scanlator": null,
+          "title": "Chapter 121"
+        },
+        {
+          "date_ms": 1695945600000,
+          "id": "50998276-chapter-120",
+          "number": 120.0,
+          "scanlator": null,
+          "title": "Chapter 120"
+        },
+        {
+          "date_ms": 1695340800000,
+          "id": "48332612-chapter-119",
+          "number": 119.0,
+          "scanlator": null,
+          "title": "Chapter 119"
+        },
+        {
+          "date_ms": 1694736000000,
+          "id": "95362007-chapter-118",
+          "number": 118.0,
+          "scanlator": null,
+          "title": "Chapter 118"
+        },
+        {
+          "date_ms": 1694131200000,
+          "id": "59045766-chapter-117",
+          "number": 117.0,
+          "scanlator": null,
+          "title": "Chapter 117"
+        },
+        {
+          "date_ms": 1693699200000,
+          "id": "16075161-chapter-116",
+          "number": 116.0,
+          "scanlator": null,
+          "title": "Chapter 116"
+        },
+        {
+          "date_ms": 1692835200000,
+          "id": "85994080-chapter-115",
+          "number": 115.0,
+          "scanlator": null,
+          "title": "Chapter 115"
+        },
+        {
+          "date_ms": 1692316800000,
+          "id": "43023475-chapter-114",
+          "number": 114.0,
+          "scanlator": null,
+          "title": "Chapter 114"
+        },
+        {
+          "date_ms": null,
+          "id": "95149138-chapter-113",
+          "number": 113.0,
+          "scanlator": null,
+          "title": "Chapter 113"
+        },
+        {
+          "date_ms": 1691107200000,
+          "id": "52178533-chapter-112",
+          "number": 112.0,
+          "scanlator": null,
+          "title": "Chapter 112"
+        },
+        {
+          "date_ms": 1690502400000,
+          "id": "32097452-chapter-111",
+          "number": 111.0,
+          "scanlator": null,
+          "title": "Chapter 111"
+        },
+        {
+          "date_ms": 1689811200000,
+          "id": "79126847-chapter-110",
+          "number": 110.0,
+          "scanlator": null,
+          "title": "Chapter 110"
+        },
+        {
+          "date_ms": 1689292800000,
+          "id": "24473057-chapter-109",
+          "number": 109.0,
+          "scanlator": null,
+          "title": "Chapter 109"
+        },
+        {
+          "date_ms": null,
+          "id": "67443662-chapter-108",
+          "number": 108.0,
+          "scanlator": null,
+          "title": "Chapter 108"
+        },
+        {
+          "date_ms": 1688083200000,
+          "id": "43303791-chapter-107",
+          "number": 107.0,
+          "scanlator": null,
+          "title": "Chapter 107"
+        },
+        {
+          "date_ms": 1687392000000,
+          "id": "86274396-chapter-106",
+          "number": 106.0,
+          "scanlator": null,
+          "title": "Chapter 106"
+        },
+        {
+          "date_ms": 1686787200000,
+          "id": "16355477-chapter-105",
+          "number": 105.0,
+          "scanlator": null,
+          "title": "Chapter 105"
+        },
+        {
+          "date_ms": null,
+          "id": "59326082-chapter-104",
+          "number": 104.0,
+          "scanlator": null,
+          "title": "Chapter 104"
+        },
+        {
+          "date_ms": 1685577600000,
+          "id": "35186211-chapter-103",
+          "number": 103.0,
+          "scanlator": null,
+          "title": "Chapter 103"
+        },
+        {
+          "date_ms": 1684972800000,
+          "id": "78156816-chapter-102",
+          "number": 102.0,
+          "scanlator": null,
+          "title": "Chapter 102"
+        },
+        {
+          "date_ms": 1684540800000,
+          "id": "98237897-chapter-101-mad-for-pleasure-and-fighting",
+          "number": 101.0,
+          "scanlator": null,
+          "title": "Chapter 101"
+        },
+        {
+          "date_ms": 1684368000000,
+          "id": "51208502-chapter-100-choosing-sides-2",
+          "number": 100.0,
+          "scanlator": null,
+          "title": "Chapter 100"
+        },
+        {
+          "date_ms": null,
+          "id": "40231909-chapter-99",
+          "number": 99.0,
+          "scanlator": null,
+          "title": "Chapter 99"
+        },
+        {
+          "date_ms": 1683244800000,
+          "id": "83202514-chapter-98",
+          "number": 98.0,
+          "scanlator": null,
+          "title": "Chapter 98"
+        },
+        {
+          "date_ms": 1682985600000,
+          "id": "72276491-chapter-97",
+          "number": 97.0,
+          "scanlator": null,
+          "title": "Chapter 97"
+        },
+        {
+          "date_ms": 1682035200000,
+          "id": "25247096-chapter-96",
+          "number": 96.0,
+          "scanlator": null,
+          "title": "Chapter 96"
+        },
+        {
+          "date_ms": 1681430400000,
+          "id": "76335281-chapter-95",
+          "number": 95.0,
+          "scanlator": null,
+          "title": "Chapter 95"
+        },
+        {
+          "date_ms": null,
+          "id": "29305886-chapter-94",
+          "number": 94.0,
+          "scanlator": null,
+          "title": "Chapter 94"
+        },
+        {
+          "date_ms": 1680220800000,
+          "id": "18379863-chapter-93",
+          "number": 93.0,
+          "scanlator": null,
+          "title": "Chapter 93"
+        },
+        {
+          "date_ms": 1679616000000,
+          "id": "61350468-chapter-92",
+          "number": 92.0,
+          "scanlator": null,
+          "title": "Chapter 92"
+        },
+        {
+          "date_ms": 1678924800000,
+          "id": "22438653-chapter-91",
+          "number": 91.0,
+          "scanlator": null,
+          "title": "Chapter 91"
+        },
+        {
+          "date_ms": null,
+          "id": "65409258-chapter-90",
+          "number": 90.0,
+          "scanlator": null,
+          "title": "Chapter 90"
+        },
+        {
+          "date_ms": 1677715200000,
+          "id": "65649560-chapter-89",
+          "number": 89.0,
+          "scanlator": null,
+          "title": "Chapter 89"
+        },
+        {
+          "date_ms": 1677196800000,
+          "id": "22678955-chapter-88",
+          "number": 88.0,
+          "scanlator": null,
+          "title": "Chapter 88"
+        },
+        {
+          "date_ms": 1676592000000,
+          "id": "89576562-chapter-87",
+          "number": 87.0,
+          "scanlator": null,
+          "title": "Chapter 87"
+        },
+        {
+          "date_ms": null,
+          "id": "46605957-chapter-86",
+          "number": 86.0,
+          "scanlator": null,
+          "title": "Chapter 86"
+        },
+        {
+          "date_ms": 1675296000000,
+          "id": "85517772-chapter-85",
+          "number": 85.0,
+          "scanlator": null,
+          "title": "Chapter 85"
+        },
+        {
+          "date_ms": 1674691200000,
+          "id": "42547167-chapter-84",
+          "number": 84.0,
+          "scanlator": null,
+          "title": "Chapter 84"
+        },
+        {
+          "date_ms": 1674172800000,
+          "id": "28440486-chapter-83",
+          "number": 83.0,
+          "scanlator": null,
+          "title": "Chapter 83"
+        },
+        {
+          "date_ms": null,
+          "id": "75469881-chapter-82",
+          "number": 82.0,
+          "scanlator": null,
+          "title": "Chapter 82"
+        },
+        {
+          "date_ms": null,
+          "id": "24381696-chapter-81",
+          "number": 81.0,
+          "scanlator": null,
+          "title": "Chapter 81"
+        },
+        {
+          "date_ms": 1672358400000,
+          "id": "71411091-chapter-80",
+          "number": 80.0,
+          "scanlator": null,
+          "title": "Chapter 80"
+        },
+        {
+          "date_ms": 1671753600000,
+          "id": "89483663-chapter-79",
+          "number": 79.0,
+          "scanlator": null,
+          "title": "Chapter 79"
+        },
+        {
+          "date_ms": 1671235200000,
+          "id": "42454268-chapter-78",
+          "number": 78.0,
+          "scanlator": null,
+          "title": "Chapter 78"
+        },
+        {
+          "date_ms": 1670544000000,
+          "id": "11660033-chapter-77",
+          "number": 77.0,
+          "scanlator": null,
+          "title": "Chapter 77"
+        },
+        {
+          "date_ms": 1669939200000,
+          "id": "54630638-chapter-76",
+          "number": 76.0,
+          "scanlator": null,
+          "title": "Chapter 76"
+        },
+        {
+          "date_ms": 1669334400000,
+          "id": "97601243-chapter-75",
+          "number": 75.0,
+          "scanlator": null,
+          "title": "Chapter 75"
+        },
+        {
+          "date_ms": 1668729600000,
+          "id": "50571848-chapter-74",
+          "number": 74.0,
+          "scanlator": null,
+          "title": "Chapter 74"
+        },
+        {
+          "date_ms": 1668124800000,
+          "id": "19777613-chapter-73",
+          "number": 73.0,
+          "scanlator": null,
+          "title": "Chapter 73"
+        },
+        {
+          "date_ms": 1667520000000,
+          "id": "62748218-chapter-72",
+          "number": 72.0,
+          "scanlator": null,
+          "title": "Chapter 72"
+        },
+        {
+          "date_ms": 1666915200000,
+          "id": "15718823-chapter-71",
+          "number": 71.0,
+          "scanlator": null,
+          "title": "Chapter 71"
+        },
+        {
+          "date_ms": 1666310400000,
+          "id": "58689428-chapter-70",
+          "number": 70.0,
+          "scanlator": null,
+          "title": "Chapter 70"
+        },
+        {
+          "date_ms": 1665705600000,
+          "id": "23343218-chapter-69",
+          "number": 69.0,
+          "scanlator": null,
+          "title": "Chapter 69"
+        },
+        {
+          "date_ms": 1665100800000,
+          "id": "70372613-chapter-68",
+          "number": 68.0,
+          "scanlator": null,
+          "title": "Chapter 68"
+        },
+        {
+          "date_ms": 1664496000000,
+          "id": "27402008-chapter-67",
+          "number": 67.0,
+          "scanlator": null,
+          "title": "Chapter 67"
+        },
+        {
+          "date_ms": 1663891200000,
+          "id": "74431403-chapter-66-our-own-daily-lives",
+          "number": 66.0,
+          "scanlator": null,
+          "title": "Chapter 66"
+        },
+        {
+          "date_ms": 1663286400000,
+          "id": "31460798-chapter-65",
+          "number": 65.0,
+          "scanlator": null,
+          "title": "Chapter 65"
+        },
+        {
+          "date_ms": 1662681600000,
+          "id": "78490193-chapter-64",
+          "number": 64.0,
+          "scanlator": null,
+          "title": "Chapter 64"
+        },
+        {
+          "date_ms": 1662076800000,
+          "id": "35519588-chapter-63",
+          "number": 63.0,
+          "scanlator": null,
+          "title": "Chapter 63"
+        },
+        {
+          "date_ms": 1661385600000,
+          "id": "82548983-chapter-62",
+          "number": 62.0,
+          "scanlator": null,
+          "title": "Chapter 62"
+        },
+        {
+          "date_ms": 1660780800000,
+          "id": "39578378-chapter-61",
+          "number": 61.0,
+          "scanlator": null,
+          "title": "Chapter 61"
+        },
+        {
+          "date_ms": null,
+          "id": "86607773-chapter-60",
+          "number": 60.0,
+          "scanlator": null,
+          "title": "Chapter 60"
+        },
+        {
+          "date_ms": 1659571200000,
+          "id": "78241009-chapter-59",
+          "number": 59.0,
+          "scanlator": null,
+          "title": "Chapter 59"
+        },
+        {
+          "date_ms": 1659052800000,
+          "id": "31211614-chapter-58",
+          "number": 58.0,
+          "scanlator": null,
+          "title": "Chapter 58"
+        },
+        {
+          "date_ms": 1658448000000,
+          "id": "94050431-chapter-57",
+          "number": 57.0,
+          "scanlator": null,
+          "title": "Chapter 57"
+        },
+        {
+          "date_ms": 1657756800000,
+          "id": "47021036-chapter-56",
+          "number": 56.0,
+          "scanlator": null,
+          "title": "Chapter 56"
+        },
+        {
+          "date_ms": 1657152000000,
+          "id": "98109221-chapter-55",
+          "number": 55.0,
+          "scanlator": null,
+          "title": "Chapter 55"
+        },
+        {
+          "date_ms": 1656720000000,
+          "id": "51079826-chapter-54",
+          "number": 54.0,
+          "scanlator": null,
+          "title": "Chapter 54"
+        },
+        {
+          "date_ms": 1656115200000,
+          "id": "57947059-chapter-53",
+          "number": 53.0,
+          "scanlator": null,
+          "title": "Chapter 53"
+        },
+        {
+          "date_ms": 1655337600000,
+          "id": "10917664-chapter-52",
+          "number": 52.0,
+          "scanlator": null,
+          "title": "Chapter 52"
+        },
+        {
+          "date_ms": null,
+          "id": "62005849-chapter-51",
+          "number": 51.0,
+          "scanlator": null,
+          "title": "Chapter 51"
+        },
+        {
+          "date_ms": 1654128000000,
+          "id": "14976454-chapter-50",
+          "number": 50.0,
+          "scanlator": null,
+          "title": "Chapter 50"
+        },
+        {
+          "date_ms": 1653523200000,
+          "id": "89851092-chapter-49",
+          "number": 49.0,
+          "scanlator": null,
+          "title": "Chapter 49"
+        },
+        {
+          "date_ms": 1652918400000,
+          "id": "46880487-chapter-48",
+          "number": 48.0,
+          "scanlator": null,
+          "title": "Chapter 48"
+        },
+        {
+          "date_ms": null,
+          "id": "75599766-chapter-47",
+          "number": 47.0,
+          "scanlator": null,
+          "title": "Chapter 47"
+        },
+        {
+          "date_ms": 1651708800000,
+          "id": "32629161-chapter-46",
+          "number": 46.0,
+          "scanlator": null,
+          "title": "Chapter 46"
+        },
+        {
+          "date_ms": 1651104000000,
+          "id": "71540976-chapter-45",
+          "number": 45.0,
+          "scanlator": null,
+          "title": "Chapter 45"
+        },
+        {
+          "date_ms": 1650499200000,
+          "id": "28570371-chapter-44",
+          "number": 44.0,
+          "scanlator": null,
+          "title": "Chapter 44"
+        },
+        {
+          "date_ms": 1649980800000,
+          "id": "21703138-chapter-43",
+          "number": 43.0,
+          "scanlator": null,
+          "title": "Chapter 43"
+        },
+        {
+          "date_ms": null,
+          "id": "68732533-chapter-42",
+          "number": 42.0,
+          "scanlator": null,
+          "title": "Chapter 42"
+        },
+        {
+          "date_ms": 1648684800000,
+          "id": "17644348-chapter-41",
+          "number": 41.0,
+          "scanlator": null,
+          "title": "Chapter 41"
+        },
+        {
+          "date_ms": 1648166400000,
+          "id": "64673743-chapter-40",
+          "number": 40.0,
+          "scanlator": null,
+          "title": "Chapter 40"
+        },
+        {
+          "date_ms": 1647561600000,
+          "id": "65933723-chapter-39",
+          "number": 39.0,
+          "scanlator": null,
+          "title": "Chapter 39"
+        },
+        {
+          "date_ms": null,
+          "id": "18904328-chapter-38",
+          "number": 38.0,
+          "scanlator": null,
+          "title": "Chapter 38"
+        },
+        {
+          "date_ms": null,
+          "id": "61874933-chapter-37",
+          "number": 37.0,
+          "scanlator": null,
+          "title": "Chapter 37"
+        },
+        {
+          "date_ms": 1645660800000,
+          "id": "14845538-chapter-36",
+          "number": 36.0,
+          "scanlator": null,
+          "title": "Chapter 36"
+        },
+        {
+          "date_ms": 1645056000000,
+          "id": "57816143-chapter-35",
+          "number": 35.0,
+          "scanlator": null,
+          "title": "Chapter 35"
+        },
+        {
+          "date_ms": null,
+          "id": "10786748-chapter-34",
+          "number": 34.0,
+          "scanlator": null,
+          "title": "Chapter 34"
+        },
+        {
+          "date_ms": null,
+          "id": "53757353-chapter-33",
+          "number": 33.0,
+          "scanlator": null,
+          "title": "Chapter 33"
+        },
+        {
+          "date_ms": 1643241600000,
+          "id": "96727958-chapter-32",
+          "number": 32.0,
+          "scanlator": null,
+          "title": "Chapter 32"
+        },
+        {
+          "date_ms": 1642723200000,
+          "id": "49698563-chapter-31",
+          "number": 31.0,
+          "scanlator": null,
+          "title": "Chapter 31"
+        },
+        {
+          "date_ms": 1642118400000,
+          "id": "92669168-chapter-30",
+          "number": 30.0,
+          "scanlator": null,
+          "title": "Chapter 30"
+        },
+        {
+          "date_ms": null,
+          "id": "89793278-chapter-29",
+          "number": 29.0,
+          "scanlator": null,
+          "title": "Chapter 29"
+        },
+        {
+          "date_ms": 1640822400000,
+          "id": "46822673-chapter-28",
+          "number": 28.0,
+          "scanlator": null,
+          "title": "Chapter 28"
+        },
+        {
+          "date_ms": 1640304000000,
+          "id": "77616908-chapter-27",
+          "number": 27.0,
+          "scanlator": null,
+          "title": "Chapter 27"
+        },
+        {
+          "date_ms": 1639612800000,
+          "id": "34646303-chapter-26",
+          "number": 26.0,
+          "scanlator": null,
+          "title": "Chapter 26"
+        },
+        {
+          "date_ms": 1639008000000,
+          "id": "81675698-chapter-25",
+          "number": 25.0,
+          "scanlator": null,
+          "title": "Chapter 25"
+        },
+        {
+          "date_ms": 1638403200000,
+          "id": "38705093-chapter-24",
+          "number": 24.0,
+          "scanlator": null,
+          "title": "Chapter 24"
+        },
+        {
+          "date_ms": 1637798400000,
+          "id": "69499328-chapter-23",
+          "number": 23.0,
+          "scanlator": null,
+          "title": "Chapter 23"
+        },
+        {
+          "date_ms": 1637193600000,
+          "id": "26528723-chapter-22",
+          "number": 22.0,
+          "scanlator": null,
+          "title": "Chapter 22"
+        },
+        {
+          "date_ms": 1636675200000,
+          "id": "73558118-chapter-21",
+          "number": 21.0,
+          "scanlator": null,
+          "title": "Chapter 21"
+        },
+        {
+          "date_ms": 1635984000000,
+          "id": "30587513-chapter-20",
+          "number": 20.0,
+          "scanlator": null,
+          "title": "Chapter 20"
+        },
+        {
+          "date_ms": 1635552000000,
+          "id": "97717293-chapter-19",
+          "number": 19.0,
+          "scanlator": null,
+          "title": "Chapter 19"
+        },
+        {
+          "date_ms": 1634947200000,
+          "id": "50687898-chapter-18",
+          "number": 18.0,
+          "scanlator": null,
+          "title": "Chapter 18"
+        },
+        {
+          "date_ms": 1634342400000,
+          "id": "75348387-chapter-17",
+          "number": 17.0,
+          "scanlator": null,
+          "title": "Chapter 17"
+        },
+        {
+          "date_ms": 1633564800000,
+          "id": "28318992-chapter-16",
+          "number": 16.0,
+          "scanlator": null,
+          "title": "Chapter 16"
+        },
+        {
+          "date_ms": 1633046400000,
+          "id": "79407177-chapter-15",
+          "number": 15.0,
+          "scanlator": null,
+          "title": "Chapter 15"
+        },
+        {
+          "date_ms": 1632441600000,
+          "id": "32377782-chapter-14",
+          "number": 14.0,
+          "scanlator": null,
+          "title": "Chapter 14"
+        },
+        {
+          "date_ms": 1631836800000,
+          "id": "21451759-chapter-13",
+          "number": 13.0,
+          "scanlator": null,
+          "title": "Chapter 13"
+        },
+        {
+          "date_ms": 1631232000000,
+          "id": "64422364-chapter-12",
+          "number": 12.0,
+          "scanlator": null,
+          "title": "Chapter 12"
+        },
+        {
+          "date_ms": 1630540800000,
+          "id": "25510549-chapter-11",
+          "number": 11.0,
+          "scanlator": null,
+          "title": "Chapter 11"
+        },
+        {
+          "date_ms": 1629936000000,
+          "id": "68481154-chapter-10",
+          "number": 10.0,
+          "scanlator": null,
+          "title": "Chapter 10"
+        },
+        {
+          "date_ms": 1629417600000,
+          "id": "77802398-chapter-9",
+          "number": 9.0,
+          "scanlator": null,
+          "title": "Chapter 9"
+        },
+        {
+          "date_ms": 1628899200000,
+          "id": "34831793-chapter-8",
+          "number": 8.0,
+          "scanlator": null,
+          "title": "Chapter 8"
+        },
+        {
+          "date_ms": 1628208000000,
+          "id": "40661548-chapter-7",
+          "number": 7.0,
+          "scanlator": null,
+          "title": "Chapter 7"
+        },
+        {
+          "date_ms": 1628208000000,
+          "id": "87690943-chapter-6",
+          "number": 6.0,
+          "scanlator": null,
+          "title": "Chapter 6"
+        },
+        {
+          "date_ms": 1628208000000,
+          "id": "13713234-chapter-5",
+          "number": 5.0,
+          "scanlator": null,
+          "title": "Chapter 5"
+        },
+        {
+          "date_ms": 1628208000000,
+          "id": "60742629-chapter-4",
+          "number": 4.0,
+          "scanlator": null,
+          "title": "Chapter 4"
+        },
+        {
+          "date_ms": 1628208000000,
+          "id": "32543968-chapter-3",
+          "number": 3.0,
+          "scanlator": null,
+          "title": "Chapter 3"
+        },
+        {
+          "date_ms": 1628208000000,
+          "id": "79573363-chapter-2",
+          "number": 2.0,
+          "scanlator": null,
+          "title": "Chapter 2"
+        },
+        {
+          "date_ms": 1628208000000,
+          "id": "95595654-chapter-1",
+          "number": 1.0,
+          "scanlator": null,
+          "title": "Chapter 1"
+        },
+        {
+          "date_ms": 1628208000000,
+          "id": "52625049-chapter-0",
+          "number": 0.0,
+          "scanlator": null,
+          "title": "Chapter 0"
+        }
+      ],
+      "id": "solo-max-level-newbie",
+      "op": "chapters"
+    }
+  ],
+  "now_ms": 1798456026182,
+  "responses": {
+    "GET https://manhwahq.com/api/local-manga?id=solo-max-level-newbie": "r6.json",
+    "GET https://manhwahq.com/api/local-manga?id=the-beginning-after-the-end": "r4.json",
+    "GET https://manhwahq.com/api/local-manga?page=1&per_page=24&search=solo": "r3.json",
+    "GET https://manhwahq.com/api/local-manga?page=1&per_page=24&sort=latest": "r2.json",
+    "GET https://manhwahq.com/api/local-manga?page=1&per_page=24&sort=popular": "r1.json",
+    "GET https://manhwahq.com/title/the-beginning-after-the-end/99178677-chapter-259": "r5.html"
+  }
+}

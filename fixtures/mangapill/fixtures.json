@@ -1,0 +1,1433 @@
+{
+  "calls": [
+    {
+      "expect": {
+        "has_next": false,
+        "items": [
+          {
+            "cover": "https://cdn.readdetectiveconan.com/file/mangapill/i/10647.jpeg?h=01a2b651-e795-7bd6-aae6-b0c9533789ff",
+            "id": "10647/raising-hell",
+            "title": "Raising Hell"
+          },
+          {
+            "cover": "https://cdn.readdetectiveconan.com/file/mangapill/i/10646.jpeg?h=01a2b3ee-abbb-7cba-8611-996a8c3db8eb",
+            "id": "10646/academy-saikyou-no-mob-healer-shinige-sekai-no-mob-ni-tensei-shita-ore-wa-hazure-job-healer-to-gensaku-chishiki-de-musou-suru",
+            "title": "Academy Saikyou no Mob Healer: Shinige Sekai no Mob ni Tensei shita Ore wa, Hazure Job \"Healer\" to Gensaku Chishiki de Musou suru"
+          },
+          {
+            "cover": "https://cdn.readdetectiveconan.com/file/mangapill/i/10645.jpeg?h=01a2b3ed-d2e1-7bce-83de-a9142f9eff88",
+            "id": "10645/imouto-no-haishin-ni-hairikondara-vtuber-atsukai-sareta-ken",
+            "title": "Imouto no Haishin ni Hairikondara VTuber Atsukai sareta Ken"
+          },
+          {
+            "cover": "https://cdn.readdetectiveconan.com/file/mangapill/i/10644.jpeg?h=01a2b3ec-bdae-70bc-bec8-60093c8a7afa",
+            "id": "10644/paranormasight-file-25-reikan-shoujo-kurosuzu-mio-no-kaikou",
+            "title": "Paranormasight: File 25 - Reikan Shoujo Kurosuzu Mio no Kaikou"
+          },
+          {
+            "cover": "https://cdn.readdetectiveconan.com/file/mangapill/i/10643.jpeg?h=01a2b3ea-3320-71e7-a22f-dfa8d9e21fad",
+            "id": "10643/ogre-craft",
+            "title": "Ogre Craft"
+          },
+          {
+            "cover": "https://cdn.readdetectiveconan.com/file/mangapill/i/10642.jpeg?h=01a2b3e9-6037-720e-8dad-b5f51d179ea6",
+            "id": "10642/2-dome-no-jinsei-to-omottara-jitsu-wa-3-dome-datta-rekishi-chishiki-to-naisei-doryoku-de-fukou-na-rekishi-no-kaihen-ni-idomimasu-comic",
+            "title": "2-dome no Jinsei, to Omottara, Jitsu wa 3-dome Datta. Rekishi Chishiki to Naisei Doryoku de Fukou na Rekishi no Kaihen ni Idomimasu @comic"
+          },
+          {
+            "cover": "https://cdn.readdetectiveconan.com/file/mangapill/i/10641.jpeg?h=01a2b3e7-973c-7326-8291-99ba5980d63b",
+            "id": "10641/furerareru-to-shinu-to-iwareta-watashi-ouji-ni-furetara-saikyou-no-daiseijo-ni-narimashita-tokoro-de-denka-no-ai-ga-omoi",
+            "title": "\"Furerareru to Shinu\" to Iwareta Watashi, Ouji ni Furetara Saikyou no Daiseijo ni Narimashita. Tokoro de, Denka no Ai ga Omoi"
+          },
+          {
+            "cover": "https://cdn.readdetectiveconan.com/file/mangapill/i/10640.jpeg?h=01a2b3e6-ea72-7dfd-9ab9-d683e37b8d0a",
+            "id": "10640/ikemen-sugimasu-natsume-san",
+            "title": "Ikemen Sugimasu Natsume-san"
+          },
+          {
+            "cover": "https://cdn.readdetectiveconan.com/file/mangapill/i/10639.jpeg?h=01a2b306-14cd-7f24-95a6-8be065fe2184",
+            "id": "10639/hero-killer",
+            "title": "Hero Killer"
+          },
+          {
+            "cover": "https://cdn.readdetectiveconan.com/file/mangapill/i/10637.webp?h=01a2b301-0319-7897-a21a-2221d439bfdc",
+            "id": "10637/spy-family-the-official-guide-eyes-only",
+            "title": "SPY×FAMILY: The Official Guide—Eyes Only"
+          },
+          {
+            "cover": "https://cdn.readdetectiveconan.com/file/mangapill/i/10636.jpeg?h=01a2b2f6-f5d9-77ef-be75-c7cad0ed33c8",
+            "id": "10636/toutoi-5-saijitachi-ga-watashi-ni-kekkon-aite-wo-assen-shitekimasu-suterare-reijou-no-watashi-ni-shoukai-sareta-no-wa-nanto-saishou-hosa",
+            "title": "Toutoi 5-saijitachi ga Watashi ni Kekkon Aite wo Assen shitekimasu: Suterare Reijou no Watashi ni Shoukai sareta no wa Nanto Saishou Hosa"
+          },
+          {
+            "cover": "https://cdn.readdetectiveconan.com/file/mangapill/i/10635.jpeg?h=01a2b2e6-77c9-78cb-a992-e08b7ab08dea",
+            "id": "10635/mugen-no-majutsushi-maryoku-nashi-de-heimin-no-ko-to-hakugai-sareta-ore-jitsu-wa-mugen-no-maryokumochi",
+            "title": "Mugen no Majutsushi: Maryoku Nashi de Heimin no Ko to Hakugai sareta Ore. Jitsu wa Mugen no Maryokumochi."
+          },
+          {
+            "cover": "https://cdn.readdetectiveconan.com/file/mangapill/i/10634.jpeg?h=01a2b2e2-76e5-7746-a90f-994f02cfcd47",
+            "id": "10634/wagamama-na-futago-no-imouto-ni-subete-wo-ubawareta-ane-desu-ga-mushiro-honmou-desu-daini-no-jinsei-wa-aisuru-gourmet-to-mofumofu-ni-kakomarete-tanoshiku-kurashimasu",
+            "title": "Wagamama na Futago no Imouto ni Subete wo Ubawareta Ane desu ga, Mushiro Honmou desu! Daini no Jinsei wa Aisuru Gourmet to Mofumofu ni Kakomarete Tanoshiku Kurashimasu"
+          },
+          {
+            "cover": "https://cdn.readdetectiveconan.com/file/mangapill/i/10633.jpeg?h=01a2b2df-5238-752d-b776-8d67a634aecb",
+            "id": "10633/saijaku-boukensha-ga-kanzen-drop-de-gendai-saikyou-jibun-dake-no-rare-skill-to-custom-ability-wo-kushi-shite-hoka-no-dare-yori-tsuyoku-naru",
+            "title": "Saijaku Boukensha ga \"Kanzen Drop\" de Gendai Saikyou: Jibun dake no Rare Skill to Custom Ability wo Kushi shite Hoka no Dare yori Tsuyoku Naru"
+          },
+          {
+            "cover": "https://cdn.readdetectiveconan.com/file/mangapill/i/10632.jpeg?h=01a2b2dc-2658-759c-a499-36eedd55dd44",
+            "id": "10632/hai-kouen-no-homeless-seijo",
+            "title": "Hai Kouen no Homeless Seijo"
+          },
+          {
+            "cover": "https://cdn.readdetectiveconan.com/file/mangapill/i/10631.jpeg?h=01a2ac06-6777-7dd6-852c-9003823c5ffd",
+            "id": "10631/hatsukoi-algorithm",
+            "title": "Hatsukoi Algorithm"
+          },
+          {
+            "cover": "https://cdn.readdetectiveconan.com/file/mangapill/i/10630.jpeg?h=01a2ac05-1864-7131-839b-20496d3bc70a",
+            "id": "10630/okazari-no-kouhi-nani-sore-tenshoku-desu",
+            "title": "Okazari no Kouhi? Nani Sore Tenshoku desu!"
+          },
+          {
+            "cover": "https://cdn.readdetectiveconan.com/file/mangapill/i/10629.jpeg?h=01a2ac03-b759-76dd-884b-5aa260003f0d",
+            "id": "10629/kekkon-shoya-no-death-loop-noukin-reijou-wa-nando-shindemo-megemasen",
+            "title": "Kekkon Shoya no Death Loop: Noukin Reijou wa Nando Shindemo Megemasen"
+          },
+          {
+            "cover": "https://cdn.readdetectiveconan.com/file/mangapill/i/10628.jpeg?h=01a2ac02-3313-7428-a3e1-342950882ecf",
+            "id": "10628/metsubou-kokka-no-yarinaoshi-kyou-kara-hajimeru-gunshi-seikatsu",
+            "title": "Metsubou Kokka no Yarinaoshi: Kyou kara Hajimeru Gunshi Seikatsu"
+          },
+          {
+            "cover": "https://cdn.readdetectiveconan.com/file/mangapill/i/10627.jpeg?h=01a2ac01-7713-7e20-a78f-cbf0931fbed6",
+            "id": "10627/uruwashi-babaa-wa-mago-ga-hoshii",
+            "title": "Uruwashi Babaa wa Mago ga Hoshii!"
+          },
+          {
+            "cover": "https://cdn.readdetectiveconan.com/file/mangapill/i/10626.jpeg?h=01a2abfd-d864-71a0-89b8-e7def93f7381",
+            "id": "10626/mandarin-gypsy-cat-no-roujou",
+            "title": "Mandarin Gypsy Cat no Roujou"
+          },
+          {
+            "cover": "https://cdn.readdetectiveconan.com/file/mangapill/i/10625.webp?h=01a2abfd-446a-7063-bacd-7badc82dc0b2",
+            "id": "10625/schluss-no-majo",
+            "title": "Schluss no Majo"
+          },
+          {
+            "cover": "https://cdn.readdetectiveconan.com/file/mangapill/i/10624.jpeg?h=01a2a73d-7111-7a7d-9859-f396da2c243c",
+            "id": "10624/shugo-chara-chan",
+            "title": "Shugo Chara-chan!"
+          },
+          {
+            "cover": "https://cdn.readdetectiveconan.com/file/mangapill/i/10623.jpeg?h=01a2a73b-9eab-793c-ae00-b412e9fde74f",
+            "id": "10623/printernia-nippon",
+            "title": "Printernia Nippon"
+          },
+          {
+            "cover": "https://cdn.readdetectiveconan.com/file/mangapill/i/10622.jpeg?h=01a2a73a-ec56-71c2-9325-3a4a39e59649",
+            "id": "10622/merit-aikyuu-god",
+            "title": "Merit Aikyuu God"
+          },
+          {
+            "cover": "https://cdn.readdetectiveconan.com/file/mangapill/i/10621.jpeg?h=01a2a737-67f1-7b28-bfce-dadf935b0139",
+            "id": "10621/danzai-sareta-dame-ouji-hiroimashita",
+            "title": "Danzai sareta Dame Ouji, Hiroimashita."
+          },
+          {
+            "cover": "https://cdn.readdetectiveconan.com/file/mangapill/i/10620.webp?h=01a2a736-c013-79e8-8d6f-522f6165f630",
+            "id": "10620/kawaii-nante-shindemo-iwanai",
+            "title": "Kawaii Nante Shindemo Iwanai"
+          },
+          {
+            "cover": "https://cdn.readdetectiveconan.com/file/mangapill/i/10619.webp?h=01a2a389-6ade-72eb-ae63-31a20b84ece5",
+            "id": "10619/houkago-yorimichi-iinkai",
+            "title": "Houkago Yorimichi Iinkai"
+          },
+          {
+            "cover": "https://cdn.readdetectiveconan.com/file/mangapill/i/10618.jpeg?h=01a2a16a-c847-79ae-ab90-2d1b8a24b868",
+            "id": "10618/fermat-no-ryouri",
+            "title": "Fermat no Ryouri"
+          },
+          {
+            "cover": "https://cdn.readdetectiveconan.com/file/mangapill/i/10617.png?h=01a29d42-a10d-727b-9b5e-7e1d9f85c84f",
+            "id": "10617/senpai-s-flesh",
+            "title": "Senpai's Flesh"
+          },
+          {
+            "cover": "https://cdn.readdetectiveconan.com/file/mangapill/i/10616.jpeg?h=01a29d3f-c9bb-7ed7-b001-987c3fd616f0",
+            "id": "10616/boat-girl",
+            "title": "Boat Girl!"
+          },
+          {
+            "cover": "https://cdn.readdetectiveconan.com/file/mangapill/i/10615.png?h=01a29d3e-ac05-7ded-a16a-2d92bc819ce4",
+            "id": "10615/the-ghost-in-the-shell-global-neural-network",
+            "title": "The Ghost in the Shell: Global Neural Network"
+          },
+          {
+            "cover": "https://cdn.readdetectiveconan.com/file/mangapill/i/10614.jpeg?h=01a29d38-f1bf-75c5-92cf-1bd9dc17d83f",
+            "id": "10614/glass-no-shiro-no-kiroku",
+            "title": "Glass no Shiro no Kiroku"
+          },
+          {
+            "cover": "https://cdn.readdetectiveconan.com/file/mangapill/i/10613.jpeg?h=01a29a75-ee66-7a53-83b3-26a487e7a3c3",
+            "id": "10613/crimsons-akai-koukaisha-tachi",
+            "title": "Crimsons: Akai Koukaisha-tachi"
+          },
+          {
+            "cover": "https://cdn.readdetectiveconan.com/file/mangapill/i/10612.jpeg?h=01a29a6c-e349-7776-b100-f40f473f9d3e",
+            "id": "10612/furari",
+            "title": "Furari."
+          },
+          {
+            "cover": "https://cdn.readdetectiveconan.com/file/mangapill/i/10611.jpeg?h=01a29a64-703f-72d3-b1db-81d6092fa386",
+            "id": "10611/baby-zoccha",
+            "title": "Baby Zoccha"
+          },
+          {
+            "cover": "https://cdn.readdetectiveconan.com/file/mangapill/i/10610.jpeg?h=01a29a43-78f5-7cfe-bfee-fa26574cb145",
+            "id": "10610/akuma-de-fukei",
+            "title": "Akuma de Fukei!"
+          },
+          {
+            "cover": "https://cdn.readdetectiveconan.com/file/mangapill/i/10609.jpeg?h=01a29a42-0d45-7d4a-850e-9cd0493db57f",
+            "id": "10609/bachibachi-burst",
+            "title": "Bachibachi Burst"
+          },
+          {
+            "cover": "https://cdn.readdetectiveconan.com/file/mangapill/i/10608.jpeg?h=01a29a40-7be2-7164-99ca-8a4243dd3379",
+            "id": "10608/oka-love-okano-hasuna-no-lovely-life",
+            "title": "Oka-Love: Okano Hasuna no Lovely Life"
+          },
+          {
+            "cover": "https://cdn.readdetectiveconan.com/file/mangapill/i/10607.jpeg?h=01a29a3f-750b-7092-8e86-f7299d3ebca1",
+            "id": "10607/kyokutou-madou-senku",
+            "title": "Kyokutou Madou Senku"
+          },
+          {
+            "cover": "https://cdn.readdetectiveconan.com/file/mangapill/i/10606.jpeg?h=01a29a2c-b14b-7234-9a1c-9bd6a85552ad",
+            "id": "10606/kono-koi-wa-fanfare",
+            "title": "Kono Koi wa Fanfare"
+          },
+          {
+            "cover": "https://cdn.readdetectiveconan.com/file/mangapill/i/10605.jpeg?h=01a28a08-4dcb-7603-9cbf-a249c6ffd292",
+            "id": "10605/uma-musume-pisupisu-supisupi-golshi-chan",
+            "title": "Uma Musume: Pisupisu☆Supisupi Golshi-chan"
+          },
+          {
+            "cover": "https://cdn.readdetectiveconan.com/file/mangapill/i/10604.jpeg?h=01a27922-6a28-7419-bd9a-689a772ce1a1",
+            "id": "10604/neko-to-ryuu",
+            "title": "Neko to Ryuu"
+          },
+          {
+            "cover": "https://cdn.readdetectiveconan.com/file/mangapill/i/10603.jpeg?h=01a27431-04eb-709d-a4aa-e257bda5b6d3",
+            "id": "10603/katte-ni-kaizou",
+            "title": "Katte ni Kaizou"
+          },
+          {
+            "cover": "https://cdn.readdetectiveconan.com/file/mangapill/i/10602.jpeg?h=01a2742d-4f6f-7518-9294-735c214ee71f",
+            "id": "10602/sekkachi-hakushaku-to-jikan-dorobou",
+            "title": "Sekkachi Hakushaku to Jikan Dorobou"
+          },
+          {
+            "cover": "https://cdn.readdetectiveconan.com/file/mangapill/i/10601.jpeg?h=01a27470-b032-744c-959c-920aa117e7da",
+            "id": "10601/kurosaki-kun-wa-dokusen-shitagaru-hajimete-no-koi-wa-amasugite",
+            "title": "Kurosaki-kun wa Dokusen Shitagaru: Hajimete no Koi wa Amasugite"
+          },
+          {
+            "cover": "https://cdn.readdetectiveconan.com/file/mangapill/i/10600.jpeg?h=01a27408-807d-73d5-9653-1c3d6acafdff",
+            "id": "10600/manga-de-wakaru-toukeigaku",
+            "title": "Manga de Wakaru Toukeigaku"
+          },
+          {
+            "cover": "https://cdn.readdetectiveconan.com/file/mangapill/i/10599.jpeg?h=01a27407-6652-72e6-a044-5f943b69a7f9",
+            "id": "10599/manga-de-wakaru-butsuri-rikigaku-hen",
+            "title": "Manga de Wakaru Butsuri: Rikigaku-hen"
+          },
+          {
+            "cover": "https://cdn.readdetectiveconan.com/file/mangapill/i/10598.jpeg?h=01a27405-aafc-7c1a-877b-a603b1c4c8b0",
+            "id": "10598/manga-de-wakaru-cpu",
+            "title": "Manga de Wakaru CPU"
+          },
+          {
+            "cover": "https://cdn.readdetectiveconan.com/file/mangapill/i/10597.jpeg?h=01a26f84-8761-7f1c-9be7-22bcc7029d99",
+            "id": "10597/offside",
+            "title": "Offside"
+          }
+        ]
+      },
+      "op": "latest",
+      "page": 1
+    },
+    {
+      "expect": {
+        "has_next": false,
+        "items": [
+          {
+            "cover": "https://cdn.readdetectiveconan.com/file/mangapill/i/7529.jpeg",
+            "id": "7529/kagurabachi",
+            "title": "Kagurabachi"
+          },
+          {
+            "cover": "https://cdn.readdetectiveconan.com/file/mangapill/i/9541.jpeg?h=019c3176-83f4-7d96-a30f-c9bdeac7ae2f",
+            "id": "9541/kagurai-kagura-to-raito",
+            "title": "KaguRai: Kagura to Raito"
+          },
+          {
+            "cover": "https://cdn.readdetectiveconan.com/file/mangapill/i/3835.jpg",
+            "id": "3835/senran-kagura-guren-no-hebi",
+            "title": "Senran Kagura - Guren no Hebi"
+          },
+          {
+            "cover": "https://cdn.readdetectiveconan.com/file/mangapill/i/3836.jpg",
+            "id": "3836/senran-kagura-shoujotachi-no-shinei",
+            "title": "Senran Kagura - Shoujotachi no Shinei"
+          },
+          {
+            "cover": "https://cdn.readdetectiveconan.com/file/mangapill/i/3837.jpg",
+            "id": "3837/senran-kagura-spark",
+            "title": "Senran Kagura - Spark!"
+          },
+          {
+            "cover": "https://cdn.readdetectiveconan.com/file/mangapill/i/2120.jpg",
+            "id": "2120/kaguya-sama-love-is-war",
+            "title": "Kaguya-sama - Love Is War"
+          },
+          {
+            "cover": "https://cdn.readdetectiveconan.com/file/mangapill/i/5088.jpeg",
+            "id": "5088/kaguya-sama-wo-kataritai",
+            "title": "Kaguya-sama wo Kataritai"
+          },
+          {
+            "cover": "https://cdn.readdetectiveconan.com/file/mangapill/i/5089.webp",
+            "id": "5089/kaguya-sama-wa-kokurasetai-doujin-ban",
+            "title": "Kaguya-sama wa Kokurasetai: Doujin-ban"
+          },
+          {
+            "cover": "https://cdn.readdetectiveconan.com/file/mangapill/i/5628.jpeg",
+            "id": "5628/kaguya-sama-love-is-war-digital-colored-comics",
+            "title": "Kaguya-sama: Love is War - Digital Colored Comics"
+          },
+          {
+            "cover": "https://cdn.readdetectiveconan.com/file/mangapill/i/8979.jpeg?h=0197bc83-da31-7946-b372-91d5d24af3fc",
+            "id": "8979/kaguya-hime",
+            "title": "Kaguya-hime"
+          },
+          {
+            "cover": "https://cdn.readdetectiveconan.com/file/mangapill/i/9441.jpeg?h=019b7a70-e99e-786c-9dcb-4803507e7940",
+            "id": "9441/kaguhara-san-no-feti-note",
+            "title": "Kaguhara-san no Feti Note"
+          },
+          {
+            "cover": "https://cdn.readdetectiveconan.com/file/mangapill/i/9503.jpeg?h=019c17fe-543a-7d79-9c7d-2e764dcd6703",
+            "id": "9503/chou-kaguya-hime",
+            "title": "Chou Kaguya-hime!"
+          },
+          {
+            "cover": "https://cdn.readdetectiveconan.com/file/mangapill/i/5362.jpeg",
+            "id": "5362/hirano-to-kagiura",
+            "title": "Hirano to Kagiura"
+          }
+        ]
+      },
+      "op": "search",
+      "term": "kagura"
+    },
+    {
+      "expect": {
+        "authors": [],
+        "cover": "https://cdn.readdetectiveconan.com/file/mangapill/i/7529.jpeg",
+        "description": "Young Chihiro spends his days training under his famous swordsmith father. One day he hopes to become a great sword-maker himself. The goofy father and the serious son—they thought these days would last forever. But suddenly, tragedy strikes. A dark day soaked in blood. Chihiro and his blade now live only for revenge. Epic sword battle action!\n(Source: MANGA Plus)",
+        "status": "ongoing",
+        "tags": [
+          "Action",
+          "Drama",
+          "Fantasy",
+          "Shounen",
+          "Supernatural"
+        ],
+        "title": "Kagurabachi"
+      },
+      "id": "7529/kagurabachi",
+      "op": "details"
+    },
+    {
+      "expect": [
+        {
+          "date_ms": null,
+          "id": "7529-10144000/kagurabachi-chapter-144",
+          "number": 144.0,
+          "scanlator": null,
+          "title": "Chapter 144"
+        },
+        {
+          "date_ms": null,
+          "id": "7529-10143000/kagurabachi-chapter-143",
+          "number": 143.0,
+          "scanlator": null,
+          "title": "Chapter 143"
+        },
+        {
+          "date_ms": null,
+          "id": "7529-10142000/kagurabachi-chapter-142",
+          "number": 142.0,
+          "scanlator": null,
+          "title": "Chapter 142"
+        },
+        {
+          "date_ms": null,
+          "id": "7529-10141000/kagurabachi-chapter-141",
+          "number": 141.0,
+          "scanlator": null,
+          "title": "Chapter 141"
+        },
+        {
+          "date_ms": null,
+          "id": "7529-10140000/kagurabachi-chapter-140",
+          "number": 140.0,
+          "scanlator": null,
+          "title": "Chapter 140"
+        },
+        {
+          "date_ms": null,
+          "id": "7529-10139000/kagurabachi-chapter-139",
+          "number": 139.0,
+          "scanlator": null,
+          "title": "Chapter 139"
+        },
+        {
+          "date_ms": null,
+          "id": "7529-10138000/kagurabachi-chapter-138",
+          "number": 138.0,
+          "scanlator": null,
+          "title": "Chapter 138"
+        },
+        {
+          "date_ms": null,
+          "id": "7529-10137000/kagurabachi-chapter-137",
+          "number": 137.0,
+          "scanlator": null,
+          "title": "Chapter 137"
+        },
+        {
+          "date_ms": null,
+          "id": "7529-10136000/kagurabachi-chapter-136",
+          "number": 136.0,
+          "scanlator": null,
+          "title": "Chapter 136"
+        },
+        {
+          "date_ms": null,
+          "id": "7529-10135000/kagurabachi-chapter-135",
+          "number": 135.0,
+          "scanlator": null,
+          "title": "Chapter 135"
+        },
+        {
+          "date_ms": null,
+          "id": "7529-10134000/kagurabachi-chapter-134",
+          "number": 134.0,
+          "scanlator": null,
+          "title": "Chapter 134"
+        },
+        {
+          "date_ms": null,
+          "id": "7529-10133000/kagurabachi-chapter-133",
+          "number": 133.0,
+          "scanlator": null,
+          "title": "Chapter 133"
+        },
+        {
+          "date_ms": null,
+          "id": "7529-10132000/kagurabachi-chapter-132",
+          "number": 132.0,
+          "scanlator": null,
+          "title": "Chapter 132"
+        },
+        {
+          "date_ms": null,
+          "id": "7529-10131000/kagurabachi-chapter-131",
+          "number": 131.0,
+          "scanlator": null,
+          "title": "Chapter 131"
+        },
+        {
+          "date_ms": null,
+          "id": "7529-10130000/kagurabachi-chapter-130",
+          "number": 130.0,
+          "scanlator": null,
+          "title": "Chapter 130"
+        },
+        {
+          "date_ms": null,
+          "id": "7529-10129000/kagurabachi-chapter-129",
+          "number": 129.0,
+          "scanlator": null,
+          "title": "Chapter 129"
+        },
+        {
+          "date_ms": null,
+          "id": "7529-10128000/kagurabachi-chapter-128",
+          "number": 128.0,
+          "scanlator": null,
+          "title": "Chapter 128"
+        },
+        {
+          "date_ms": null,
+          "id": "7529-10127000/kagurabachi-chapter-127",
+          "number": 127.0,
+          "scanlator": null,
+          "title": "Chapter 127"
+        },
+        {
+          "date_ms": null,
+          "id": "7529-10126000/kagurabachi-chapter-126",
+          "number": 126.0,
+          "scanlator": null,
+          "title": "Chapter 126"
+        },
+        {
+          "date_ms": null,
+          "id": "7529-10125000/kagurabachi-chapter-125",
+          "number": 125.0,
+          "scanlator": null,
+          "title": "Chapter 125"
+        },
+        {
+          "date_ms": null,
+          "id": "7529-10124000/kagurabachi-chapter-124",
+          "number": 124.0,
+          "scanlator": null,
+          "title": "Chapter 124"
+        },
+        {
+          "date_ms": null,
+          "id": "7529-10123000/kagurabachi-chapter-123",
+          "number": 123.0,
+          "scanlator": null,
+          "title": "Chapter 123"
+        },
+        {
+          "date_ms": null,
+          "id": "7529-10122000/kagurabachi-chapter-122",
+          "number": 122.0,
+          "scanlator": null,
+          "title": "Chapter 122"
+        },
+        {
+          "date_ms": null,
+          "id": "7529-10121000/kagurabachi-chapter-121",
+          "number": 121.0,
+          "scanlator": null,
+          "title": "Chapter 121"
+        },
+        {
+          "date_ms": null,
+          "id": "7529-10120000/kagurabachi-chapter-120",
+          "number": 120.0,
+          "scanlator": null,
+          "title": "Chapter 120"
+        },
+        {
+          "date_ms": null,
+          "id": "7529-10119000/kagurabachi-chapter-119",
+          "number": 119.0,
+          "scanlator": null,
+          "title": "Chapter 119"
+        },
+        {
+          "date_ms": null,
+          "id": "7529-10118000/kagurabachi-chapter-118",
+          "number": 118.0,
+          "scanlator": null,
+          "title": "Chapter 118"
+        },
+        {
+          "date_ms": null,
+          "id": "7529-10117000/kagurabachi-chapter-117",
+          "number": 117.0,
+          "scanlator": null,
+          "title": "Chapter 117"
+        },
+        {
+          "date_ms": null,
+          "id": "7529-10116000/kagurabachi-chapter-116",
+          "number": 116.0,
+          "scanlator": null,
+          "title": "Chapter 116"
+        },
+        {
+          "date_ms": null,
+          "id": "7529-10115000/kagurabachi-chapter-115",
+          "number": 115.0,
+          "scanlator": null,
+          "title": "Chapter 115"
+        },
+        {
+          "date_ms": null,
+          "id": "7529-10114000/kagurabachi-chapter-114",
+          "number": 114.0,
+          "scanlator": null,
+          "title": "Chapter 114"
+        },
+        {
+          "date_ms": null,
+          "id": "7529-10113000/kagurabachi-chapter-113",
+          "number": 113.0,
+          "scanlator": null,
+          "title": "Chapter 113"
+        },
+        {
+          "date_ms": null,
+          "id": "7529-10112500/kagurabachi-chapter-112.5",
+          "number": 112.5,
+          "scanlator": null,
+          "title": "Chapter 112.5"
+        },
+        {
+          "date_ms": null,
+          "id": "7529-10112000/kagurabachi-chapter-112",
+          "number": 112.0,
+          "scanlator": null,
+          "title": "Chapter 112"
+        },
+        {
+          "date_ms": null,
+          "id": "7529-10111000/kagurabachi-chapter-111",
+          "number": 111.0,
+          "scanlator": null,
+          "title": "Chapter 111"
+        },
+        {
+          "date_ms": null,
+          "id": "7529-10110000/kagurabachi-chapter-110",
+          "number": 110.0,
+          "scanlator": null,
+          "title": "Chapter 110"
+        },
+        {
+          "date_ms": null,
+          "id": "7529-10109000/kagurabachi-chapter-109",
+          "number": 109.0,
+          "scanlator": null,
+          "title": "Chapter 109"
+        },
+        {
+          "date_ms": null,
+          "id": "7529-10108000/kagurabachi-chapter-108",
+          "number": 108.0,
+          "scanlator": null,
+          "title": "Chapter 108"
+        },
+        {
+          "date_ms": null,
+          "id": "7529-10107000/kagurabachi-chapter-107",
+          "number": 107.0,
+          "scanlator": null,
+          "title": "Chapter 107"
+        },
+        {
+          "date_ms": null,
+          "id": "7529-10106000/kagurabachi-chapter-106",
+          "number": 106.0,
+          "scanlator": null,
+          "title": "Chapter 106"
+        },
+        {
+          "date_ms": null,
+          "id": "7529-10105000/kagurabachi-chapter-105",
+          "number": 105.0,
+          "scanlator": null,
+          "title": "Chapter 105"
+        },
+        {
+          "date_ms": null,
+          "id": "7529-10104000/kagurabachi-chapter-104",
+          "number": 104.0,
+          "scanlator": null,
+          "title": "Chapter 104"
+        },
+        {
+          "date_ms": null,
+          "id": "7529-10103000/kagurabachi-chapter-103",
+          "number": 103.0,
+          "scanlator": null,
+          "title": "Chapter 103"
+        },
+        {
+          "date_ms": null,
+          "id": "7529-10102000/kagurabachi-chapter-102",
+          "number": 102.0,
+          "scanlator": null,
+          "title": "Chapter 102"
+        },
+        {
+          "date_ms": null,
+          "id": "7529-10101000/kagurabachi-chapter-101",
+          "number": 101.0,
+          "scanlator": null,
+          "title": "Chapter 101"
+        },
+        {
+          "date_ms": null,
+          "id": "7529-10100000/kagurabachi-chapter-100",
+          "number": 100.0,
+          "scanlator": null,
+          "title": "Chapter 100"
+        },
+        {
+          "date_ms": null,
+          "id": "7529-10099000/kagurabachi-chapter-99",
+          "number": 99.0,
+          "scanlator": null,
+          "title": "Chapter 99"
+        },
+        {
+          "date_ms": null,
+          "id": "7529-10098000/kagurabachi-chapter-98",
+          "number": 98.0,
+          "scanlator": null,
+          "title": "Chapter 98"
+        },
+        {
+          "date_ms": null,
+          "id": "7529-10097000/kagurabachi-chapter-97",
+          "number": 97.0,
+          "scanlator": null,
+          "title": "Chapter 97"
+        },
+        {
+          "date_ms": null,
+          "id": "7529-10096000/kagurabachi-chapter-96",
+          "number": 96.0,
+          "scanlator": null,
+          "title": "Chapter 96"
+        },
+        {
+          "date_ms": null,
+          "id": "7529-10095000/kagurabachi-chapter-95",
+          "number": 95.0,
+          "scanlator": null,
+          "title": "Chapter 95"
+        },
+        {
+          "date_ms": null,
+          "id": "7529-10094000/kagurabachi-chapter-94",
+          "number": 94.0,
+          "scanlator": null,
+          "title": "Chapter 94"
+        },
+        {
+          "date_ms": null,
+          "id": "7529-10093000/kagurabachi-chapter-93",
+          "number": 93.0,
+          "scanlator": null,
+          "title": "Chapter 93"
+        },
+        {
+          "date_ms": null,
+          "id": "7529-10092500/kagurabachi-chapter-92.5",
+          "number": 92.5,
+          "scanlator": null,
+          "title": "Chapter 92.5"
+        },
+        {
+          "date_ms": null,
+          "id": "7529-10092000/kagurabachi-chapter-92",
+          "number": 92.0,
+          "scanlator": null,
+          "title": "Chapter 92"
+        },
+        {
+          "date_ms": null,
+          "id": "7529-10091000/kagurabachi-chapter-91",
+          "number": 91.0,
+          "scanlator": null,
+          "title": "Chapter 91"
+        },
+        {
+          "date_ms": null,
+          "id": "7529-10090000/kagurabachi-chapter-90",
+          "number": 90.0,
+          "scanlator": null,
+          "title": "Chapter 90"
+        },
+        {
+          "date_ms": null,
+          "id": "7529-10089000/kagurabachi-chapter-89",
+          "number": 89.0,
+          "scanlator": null,
+          "title": "Chapter 89"
+        },
+        {
+          "date_ms": null,
+          "id": "7529-10088000/kagurabachi-chapter-88",
+          "number": 88.0,
+          "scanlator": null,
+          "title": "Chapter 88"
+        },
+        {
+          "date_ms": null,
+          "id": "7529-10087000/kagurabachi-chapter-87",
+          "number": 87.0,
+          "scanlator": null,
+          "title": "Chapter 87"
+        },
+        {
+          "date_ms": null,
+          "id": "7529-10086000/kagurabachi-chapter-86",
+          "number": 86.0,
+          "scanlator": null,
+          "title": "Chapter 86"
+        },
+        {
+          "date_ms": null,
+          "id": "7529-10085000/kagurabachi-chapter-85",
+          "number": 85.0,
+          "scanlator": null,
+          "title": "Chapter 85"
+        },
+        {
+          "date_ms": null,
+          "id": "7529-10084000/kagurabachi-chapter-84",
+          "number": 84.0,
+          "scanlator": null,
+          "title": "Chapter 84"
+        },
+        {
+          "date_ms": null,
+          "id": "7529-10083000/kagurabachi-chapter-83",
+          "number": 83.0,
+          "scanlator": null,
+          "title": "Chapter 83"
+        },
+        {
+          "date_ms": null,
+          "id": "7529-10082000/kagurabachi-chapter-82",
+          "number": 82.0,
+          "scanlator": null,
+          "title": "Chapter 82"
+        },
+        {
+          "date_ms": null,
+          "id": "7529-10081000/kagurabachi-chapter-81",
+          "number": 81.0,
+          "scanlator": null,
+          "title": "Chapter 81"
+        },
+        {
+          "date_ms": null,
+          "id": "7529-10080000/kagurabachi-chapter-80",
+          "number": 80.0,
+          "scanlator": null,
+          "title": "Chapter 80"
+        },
+        {
+          "date_ms": null,
+          "id": "7529-10079000/kagurabachi-chapter-79",
+          "number": 79.0,
+          "scanlator": null,
+          "title": "Chapter 79"
+        },
+        {
+          "date_ms": null,
+          "id": "7529-10078000/kagurabachi-chapter-78",
+          "number": 78.0,
+          "scanlator": null,
+          "title": "Chapter 78"
+        },
+        {
+          "date_ms": null,
+          "id": "7529-10077000/kagurabachi-chapter-77",
+          "number": 77.0,
+          "scanlator": null,
+          "title": "Chapter 77"
+        },
+        {
+          "date_ms": null,
+          "id": "7529-10076000/kagurabachi-chapter-76",
+          "number": 76.0,
+          "scanlator": null,
+          "title": "Chapter 76"
+        },
+        {
+          "date_ms": null,
+          "id": "7529-10075000/kagurabachi-chapter-75",
+          "number": 75.0,
+          "scanlator": null,
+          "title": "Chapter 75"
+        },
+        {
+          "date_ms": null,
+          "id": "7529-10074000/kagurabachi-chapter-74",
+          "number": 74.0,
+          "scanlator": null,
+          "title": "Chapter 74"
+        },
+        {
+          "date_ms": null,
+          "id": "7529-10073000/kagurabachi-chapter-73",
+          "number": 73.0,
+          "scanlator": null,
+          "title": "Chapter 73"
+        },
+        {
+          "date_ms": null,
+          "id": "7529-10072000/kagurabachi-chapter-72",
+          "number": 72.0,
+          "scanlator": null,
+          "title": "Chapter 72"
+        },
+        {
+          "date_ms": null,
+          "id": "7529-10071000/kagurabachi-chapter-71",
+          "number": 71.0,
+          "scanlator": null,
+          "title": "Chapter 71"
+        },
+        {
+          "date_ms": null,
+          "id": "7529-10070000/kagurabachi-chapter-70",
+          "number": 70.0,
+          "scanlator": null,
+          "title": "Chapter 70"
+        },
+        {
+          "date_ms": null,
+          "id": "7529-10069000/kagurabachi-chapter-69",
+          "number": 69.0,
+          "scanlator": null,
+          "title": "Chapter 69"
+        },
+        {
+          "date_ms": null,
+          "id": "7529-10068000/kagurabachi-chapter-68",
+          "number": 68.0,
+          "scanlator": null,
+          "title": "Chapter 68"
+        },
+        {
+          "date_ms": null,
+          "id": "7529-10067000/kagurabachi-chapter-67",
+          "number": 67.0,
+          "scanlator": null,
+          "title": "Chapter 67"
+        },
+        {
+          "date_ms": null,
+          "id": "7529-10066000/kagurabachi-chapter-66",
+          "number": 66.0,
+          "scanlator": null,
+          "title": "Chapter 66"
+        },
+        {
+          "date_ms": null,
+          "id": "7529-10065000/kagurabachi-chapter-65",
+          "number": 65.0,
+          "scanlator": null,
+          "title": "Chapter 65"
+        },
+        {
+          "date_ms": null,
+          "id": "7529-10064000/kagurabachi-chapter-64",
+          "number": 64.0,
+          "scanlator": null,
+          "title": "Chapter 64"
+        },
+        {
+          "date_ms": null,
+          "id": "7529-10063000/kagurabachi-chapter-63",
+          "number": 63.0,
+          "scanlator": null,
+          "title": "Chapter 63"
+        },
+        {
+          "date_ms": null,
+          "id": "7529-10062000/kagurabachi-chapter-62",
+          "number": 62.0,
+          "scanlator": null,
+          "title": "Chapter 62"
+        },
+        {
+          "date_ms": null,
+          "id": "7529-10061000/kagurabachi-chapter-61",
+          "number": 61.0,
+          "scanlator": null,
+          "title": "Chapter 61"
+        },
+        {
+          "date_ms": null,
+          "id": "7529-10060000/kagurabachi-chapter-60",
+          "number": 60.0,
+          "scanlator": null,
+          "title": "Chapter 60"
+        },
+        {
+          "date_ms": null,
+          "id": "7529-10059000/kagurabachi-chapter-59",
+          "number": 59.0,
+          "scanlator": null,
+          "title": "Chapter 59"
+        },
+        {
+          "date_ms": null,
+          "id": "7529-10058500/kagurabachi-chapter-58.5",
+          "number": 58.5,
+          "scanlator": null,
+          "title": "Chapter 58.5"
+        },
+        {
+          "date_ms": null,
+          "id": "7529-10058100/kagurabachi-chapter-58.1",
+          "number": 58.1,
+          "scanlator": null,
+          "title": "Chapter 58.1"
+        },
+        {
+          "date_ms": null,
+          "id": "7529-10058000/kagurabachi-chapter-58",
+          "number": 58.0,
+          "scanlator": null,
+          "title": "Chapter 58"
+        },
+        {
+          "date_ms": null,
+          "id": "7529-10057000/kagurabachi-chapter-57",
+          "number": 57.0,
+          "scanlator": null,
+          "title": "Chapter 57"
+        },
+        {
+          "date_ms": null,
+          "id": "7529-10056000/kagurabachi-chapter-56",
+          "number": 56.0,
+          "scanlator": null,
+          "title": "Chapter 56"
+        },
+        {
+          "date_ms": null,
+          "id": "7529-10055000/kagurabachi-chapter-55",
+          "number": 55.0,
+          "scanlator": null,
+          "title": "Chapter 55"
+        },
+        {
+          "date_ms": null,
+          "id": "7529-10054000/kagurabachi-chapter-54",
+          "number": 54.0,
+          "scanlator": null,
+          "title": "Chapter 54"
+        },
+        {
+          "date_ms": null,
+          "id": "7529-10053000/kagurabachi-chapter-53",
+          "number": 53.0,
+          "scanlator": null,
+          "title": "Chapter 53"
+        },
+        {
+          "date_ms": null,
+          "id": "7529-10052000/kagurabachi-chapter-52",
+          "number": 52.0,
+          "scanlator": null,
+          "title": "Chapter 52"
+        },
+        {
+          "date_ms": null,
+          "id": "7529-10051000/kagurabachi-chapter-51",
+          "number": 51.0,
+          "scanlator": null,
+          "title": "Chapter 51"
+        },
+        {
+          "date_ms": null,
+          "id": "7529-10050000/kagurabachi-chapter-50",
+          "number": 50.0,
+          "scanlator": null,
+          "title": "Chapter 50"
+        },
+        {
+          "date_ms": null,
+          "id": "7529-10049000/kagurabachi-chapter-49",
+          "number": 49.0,
+          "scanlator": null,
+          "title": "Chapter 49"
+        },
+        {
+          "date_ms": null,
+          "id": "7529-10048000/kagurabachi-chapter-48",
+          "number": 48.0,
+          "scanlator": null,
+          "title": "Chapter 48"
+        },
+        {
+          "date_ms": null,
+          "id": "7529-10047000/kagurabachi-chapter-47",
+          "number": 47.0,
+          "scanlator": null,
+          "title": "Chapter 47"
+        },
+        {
+          "date_ms": null,
+          "id": "7529-10046000/kagurabachi-chapter-46",
+          "number": 46.0,
+          "scanlator": null,
+          "title": "Chapter 46"
+        },
+        {
+          "date_ms": null,
+          "id": "7529-10045000/kagurabachi-chapter-45",
+          "number": 45.0,
+          "scanlator": null,
+          "title": "Chapter 45"
+        },
+        {
+          "date_ms": null,
+          "id": "7529-10044000/kagurabachi-chapter-44",
+          "number": 44.0,
+          "scanlator": null,
+          "title": "Chapter 44"
+        },
+        {
+          "date_ms": null,
+          "id": "7529-10043000/kagurabachi-chapter-43",
+          "number": 43.0,
+          "scanlator": null,
+          "title": "Chapter 43"
+        },
+        {
+          "date_ms": null,
+          "id": "7529-10042000/kagurabachi-chapter-42",
+          "number": 42.0,
+          "scanlator": null,
+          "title": "Chapter 42"
+        },
+        {
+          "date_ms": null,
+          "id": "7529-10041000/kagurabachi-chapter-41",
+          "number": 41.0,
+          "scanlator": null,
+          "title": "Chapter 41"
+        },
+        {
+          "date_ms": null,
+          "id": "7529-10040000/kagurabachi-chapter-40",
+          "number": 40.0,
+          "scanlator": null,
+          "title": "Chapter 40"
+        },
+        {
+          "date_ms": null,
+          "id": "7529-10039000/kagurabachi-chapter-39",
+          "number": 39.0,
+          "scanlator": null,
+          "title": "Chapter 39"
+        },
+        {
+          "date_ms": null,
+          "id": "7529-10038000/kagurabachi-chapter-38",
+          "number": 38.0,
+          "scanlator": null,
+          "title": "Chapter 38"
+        },
+        {
+          "date_ms": null,
+          "id": "7529-10037000/kagurabachi-chapter-37",
+          "number": 37.0,
+          "scanlator": null,
+          "title": "Chapter 37"
+        },
+        {
+          "date_ms": null,
+          "id": "7529-10036000/kagurabachi-chapter-36",
+          "number": 36.0,
+          "scanlator": null,
+          "title": "Chapter 36"
+        },
+        {
+          "date_ms": null,
+          "id": "7529-10035000/kagurabachi-chapter-35",
+          "number": 35.0,
+          "scanlator": null,
+          "title": "Chapter 35"
+        },
+        {
+          "date_ms": null,
+          "id": "7529-10034000/kagurabachi-chapter-34",
+          "number": 34.0,
+          "scanlator": null,
+          "title": "Chapter 34"
+        },
+        {
+          "date_ms": null,
+          "id": "7529-10033000/kagurabachi-chapter-33",
+          "number": 33.0,
+          "scanlator": null,
+          "title": "Chapter 33"
+        },
+        {
+          "date_ms": null,
+          "id": "7529-10032000/kagurabachi-chapter-32",
+          "number": 32.0,
+          "scanlator": null,
+          "title": "Chapter 32"
+        },
+        {
+          "date_ms": null,
+          "id": "7529-10031000/kagurabachi-chapter-31",
+          "number": 31.0,
+          "scanlator": null,
+          "title": "Chapter 31"
+        },
+        {
+          "date_ms": null,
+          "id": "7529-10030000/kagurabachi-chapter-30",
+          "number": 30.0,
+          "scanlator": null,
+          "title": "Chapter 30"
+        },
+        {
+          "date_ms": null,
+          "id": "7529-10029000/kagurabachi-chapter-29",
+          "number": 29.0,
+          "scanlator": null,
+          "title": "Chapter 29"
+        },
+        {
+          "date_ms": null,
+          "id": "7529-10028000/kagurabachi-chapter-28",
+          "number": 28.0,
+          "scanlator": null,
+          "title": "Chapter 28"
+        },
+        {
+          "date_ms": null,
+          "id": "7529-10027000/kagurabachi-chapter-27",
+          "number": 27.0,
+          "scanlator": null,
+          "title": "Chapter 27"
+        },
+        {
+          "date_ms": null,
+          "id": "7529-10026000/kagurabachi-chapter-26",
+          "number": 26.0,
+          "scanlator": null,
+          "title": "Chapter 26"
+        },
+        {
+          "date_ms": null,
+          "id": "7529-10025000/kagurabachi-chapter-25",
+          "number": 25.0,
+          "scanlator": null,
+          "title": "Chapter 25"
+        },
+        {
+          "date_ms": null,
+          "id": "7529-10024000/kagurabachi-chapter-24",
+          "number": 24.0,
+          "scanlator": null,
+          "title": "Chapter 24"
+        },
+        {
+          "date_ms": null,
+          "id": "7529-10023000/kagurabachi-chapter-23",
+          "number": 23.0,
+          "scanlator": null,
+          "title": "Chapter 23"
+        },
+        {
+          "date_ms": null,
+          "id": "7529-10022000/kagurabachi-chapter-22",
+          "number": 22.0,
+          "scanlator": null,
+          "title": "Chapter 22"
+        },
+        {
+          "date_ms": null,
+          "id": "7529-10021000/kagurabachi-chapter-21",
+          "number": 21.0,
+          "scanlator": null,
+          "title": "Chapter 21"
+        },
+        {
+          "date_ms": null,
+          "id": "7529-10020000/kagurabachi-chapter-20",
+          "number": 20.0,
+          "scanlator": null,
+          "title": "Chapter 20"
+        },
+        {
+          "date_ms": null,
+          "id": "7529-10019000/kagurabachi-chapter-19",
+          "number": 19.0,
+          "scanlator": null,
+          "title": "Chapter 19"
+        },
+        {
+          "date_ms": null,
+          "id": "7529-10018000/kagurabachi-chapter-18",
+          "number": 18.0,
+          "scanlator": null,
+          "title": "Chapter 18"
+        },
+        {
+          "date_ms": null,
+          "id": "7529-10017000/kagurabachi-chapter-17",
+          "number": 17.0,
+          "scanlator": null,
+          "title": "Chapter 17"
+        },
+        {
+          "date_ms": null,
+          "id": "7529-10016000/kagurabachi-chapter-16",
+          "number": 16.0,
+          "scanlator": null,
+          "title": "Chapter 16"
+        },
+        {
+          "date_ms": null,
+          "id": "7529-10015000/kagurabachi-chapter-15",
+          "number": 15.0,
+          "scanlator": null,
+          "title": "Chapter 15"
+        },
+        {
+          "date_ms": null,
+          "id": "7529-10014000/kagurabachi-chapter-14",
+          "number": 14.0,
+          "scanlator": null,
+          "title": "Chapter 14"
+        },
+        {
+          "date_ms": null,
+          "id": "7529-10013000/kagurabachi-chapter-13",
+          "number": 13.0,
+          "scanlator": null,
+          "title": "Chapter 13"
+        },
+        {
+          "date_ms": null,
+          "id": "7529-10012000/kagurabachi-chapter-12",
+          "number": 12.0,
+          "scanlator": null,
+          "title": "Chapter 12"
+        },
+        {
+          "date_ms": null,
+          "id": "7529-10011000/kagurabachi-chapter-11",
+          "number": 11.0,
+          "scanlator": null,
+          "title": "Chapter 11"
+        },
+        {
+          "date_ms": null,
+          "id": "7529-10010000/kagurabachi-chapter-10",
+          "number": 10.0,
+          "scanlator": null,
+          "title": "Chapter 10"
+        },
+        {
+          "date_ms": null,
+          "id": "7529-10009000/kagurabachi-chapter-9",
+          "number": 9.0,
+          "scanlator": null,
+          "title": "Chapter 9"
+        },
+        {
+          "date_ms": null,
+          "id": "7529-10008000/kagurabachi-chapter-8",
+          "number": 8.0,
+          "scanlator": null,
+          "title": "Chapter 8"
+        },
+        {
+          "date_ms": null,
+          "id": "7529-10007000/kagurabachi-chapter-7",
+          "number": 7.0,
+          "scanlator": null,
+          "title": "Chapter 7"
+        },
+        {
+          "date_ms": null,
+          "id": "7529-10006000/kagurabachi-chapter-6",
+          "number": 6.0,
+          "scanlator": null,
+          "title": "Chapter 6"
+        },
+        {
+          "date_ms": null,
+          "id": "7529-10005000/kagurabachi-chapter-5",
+          "number": 5.0,
+          "scanlator": null,
+          "title": "Chapter 5"
+        },
+        {
+          "date_ms": null,
+          "id": "7529-10004000/kagurabachi-chapter-4",
+          "number": 4.0,
+          "scanlator": null,
+          "title": "Chapter 4"
+        },
+        {
+          "date_ms": null,
+          "id": "7529-10003000/kagurabachi-chapter-3",
+          "number": 3.0,
+          "scanlator": null,
+          "title": "Chapter 3"
+        },
+        {
+          "date_ms": null,
+          "id": "7529-10002000/kagurabachi-chapter-2",
+          "number": 2.0,
+          "scanlator": null,
+          "title": "Chapter 2"
+        },
+        {
+          "date_ms": null,
+          "id": "7529-10001000/kagurabachi-chapter-1",
+          "number": 1.0,
+          "scanlator": null,
+          "title": "Chapter 1"
+        }
+      ],
+      "id": "7529/kagurabachi",
+      "op": "chapters"
+    },
+    {
+      "expect": {
+        "headers": {
+          "referer": "https://mangapill.com/"
+        },
+        "images": [
+          "https://cdn.readdetectiveconan.com/file/mangap/2026/52/7529/10144000/01a2b2ba-a1a6-7cbb-b0d0-31636659ac41/1.png",
+          "https://cdn.readdetectiveconan.com/file/mangap/2026/52/7529/10144000/01a2b2ba-a1a6-7cbb-b0d0-31636659ac41/2.png",
+          "https://cdn.readdetectiveconan.com/file/mangap/2026/52/7529/10144000/01a2b2ba-a1a6-7cbb-b0d0-31636659ac41/3.png",
+          "https://cdn.readdetectiveconan.com/file/mangap/2026/52/7529/10144000/01a2b2ba-a1a6-7cbb-b0d0-31636659ac41/4.png",
+          "https://cdn.readdetectiveconan.com/file/mangap/2026/52/7529/10144000/01a2b2ba-a1a6-7cbb-b0d0-31636659ac41/5.png",
+          "https://cdn.readdetectiveconan.com/file/mangap/2026/52/7529/10144000/01a2b2ba-a1a6-7cbb-b0d0-31636659ac41/6.png",
+          "https://cdn.readdetectiveconan.com/file/mangap/2026/52/7529/10144000/01a2b2ba-a1a6-7cbb-b0d0-31636659ac41/7.png",
+          "https://cdn.readdetectiveconan.com/file/mangap/2026/52/7529/10144000/01a2b2ba-a1a6-7cbb-b0d0-31636659ac41/8.png",
+          "https://cdn.readdetectiveconan.com/file/mangap/2026/52/7529/10144000/01a2b2ba-a1a6-7cbb-b0d0-31636659ac41/9.png",
+          "https://cdn.readdetectiveconan.com/file/mangap/2026/52/7529/10144000/01a2b2ba-a1a6-7cbb-b0d0-31636659ac41/10.png",
+          "https://cdn.readdetectiveconan.com/file/mangap/2026/52/7529/10144000/01a2b2ba-a1a6-7cbb-b0d0-31636659ac41/11.png",
+          "https://cdn.readdetectiveconan.com/file/mangap/2026/52/7529/10144000/01a2b2ba-a1a6-7cbb-b0d0-31636659ac41/12.png",
+          "https://cdn.readdetectiveconan.com/file/mangap/2026/52/7529/10144000/01a2b2ba-a1a6-7cbb-b0d0-31636659ac41/13.png",
+          "https://cdn.readdetectiveconan.com/file/mangap/2026/52/7529/10144000/01a2b2ba-a1a6-7cbb-b0d0-31636659ac41/14.png",
+          "https://cdn.readdetectiveconan.com/file/mangap/2026/52/7529/10144000/01a2b2ba-a1a6-7cbb-b0d0-31636659ac41/15.png",
+          "https://cdn.readdetectiveconan.com/file/mangap/2026/52/7529/10144000/01a2b2ba-a1a6-7cbb-b0d0-31636659ac41/16.png"
+        ],
+        "reading": "paged_rtl"
+      },
+      "id": "7529-10144000/kagurabachi-chapter-144",
+      "op": "pages",
+      "series": "7529/kagurabachi"
+    }
+  ],
+  "now_ms": 1798456036483,
+  "responses": {
+    "GET https://mangapill.com/chapters/7529-10144000/kagurabachi-chapter-144": "r4.html",
+    "GET https://mangapill.com/manga/7529/kagurabachi": "r3.html",
+    "GET https://mangapill.com/mangas/new": "r1.html",
+    "GET https://mangapill.com/search?q=kagura": "r2.html"
+  }
+}

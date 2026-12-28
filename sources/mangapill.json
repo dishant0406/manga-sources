@@ -1,0 +1,86 @@
+{
+  "schema": 1,
+  "id": "mangapill",
+  "name": "Mangapill",
+  "version": 1,
+  "lang": ["en"],
+  "nsfw": false,
+  "base_url": "https://mangapill.com",
+  "rate_per_second": 2,
+  "page_size": 50,
+  "latest": {
+    "request": {
+      "url": "{base}/mangas/new"
+    },
+    "rows": "div.grid.gap-3 > div",
+    "next": "a[rel=\"next\"]",
+    "card": {
+      "id": [
+        { "css": "a[href^='/manga/']" },
+        { "attr": "href" },
+        { "regex": "/manga/(.+)$" }
+      ],
+      "title": ".font-black",
+      "cover": [
+        { "css": "img" },
+        { "attr": "data-src|src" }
+      ]
+    }
+  },
+  "search": {
+    "request": {
+      "url": "{base}/search?q={term}"
+    },
+    "rows": "div.grid.gap-3 > div",
+    "next": "a[rel=\"next\"]",
+    "card": {
+      "id": [
+        { "css": "a[href^='/manga/']" },
+        { "attr": "href" },
+        { "regex": "/manga/(.+)$" }
+      ],
+      "title": ".font-black",
+      "cover": [
+        { "css": "img" },
+        { "attr": "data-src|src" }
+      ]
+    }
+  },
+  "detail": {
+    "request": {
+      "url": "{base}/manga/{id:raw}"
+    },
+    "title": "h1",
+    "cover": [
+      { "css": "img.object-cover" },
+      { "attr": "data-src|src" }
+    ],
+    "description": "p.text--secondary",
+    "tags": "a[href^='/search?genre=']",
+    "status": "div[class*='grid-cols-3'] > div:nth-of-type(2) > div"
+  },
+  "chapters": {
+    "request": {
+      "url": "{base}/manga/{id:raw}"
+    },
+    "rows": "#chapters a",
+    "chapter": {
+      "id": [
+        { "attr": "href" },
+        { "regex": "/chapters/(.+)$" }
+      ],
+      "title": "@title"
+    },
+    "order": "newest-first"
+  },
+  "pages": {
+    "request": {
+      "url": "{base}/chapters/{id:raw}"
+    },
+    "images": [
+      { "css": "img.js-page" },
+      { "attr": "data-src|src" }
+    ],
+    "reading": "paged_rtl"
+  }
+}

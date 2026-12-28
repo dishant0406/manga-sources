@@ -1,0 +1,17 @@
+{
+  "schema": 1,
+  "extends": "madara",
+  "id": "manhuaplus",
+  "name": "ManhuaPlus",
+  "version": 1,
+  "lang": ["en"],
+  "nsfw": false,
+  "base_url": "https://manhuaplus.com",
+  "rate_per_second": 2,
+  "pages": {
+    "images": [
+      { "css": "div.reading-content img" },
+      { "attr": "data-src|data-lazy-src|src" }
+    ]
+  }
+}

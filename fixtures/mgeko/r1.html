@@ -1,0 +1,804 @@
+
+	 
+
+
+<!DOCTYPE html>
+<html lang="en" xml:lang="en" xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1.0, minimum-scale=1.0, maximum-scale=5.0" />
+
+
+
+<meta name="googlebot" content="noindex">
+<meta name="robots" content="noindex">
+
+
+
+
+
+<meta name="referrer" content="origin">
+<title>Mgeko Browser</title>
+<style>
+  :root{--primary:#00AEF0;--primary-dark:#0F5065;--secondary:#8B5CF6;--danger:#EF4444;--success:#10B981;--warning:#F59E0B;--gray-50:#F9FAFB;--gray-100:#F3F4F6;--gray-200:#E5E7EB;--gray-500:#6B7280;--gray-700:#374151;--gray-900:#111827;--browse-surface:#fff;--browse-surface-elevated:#fff;--browse-surface-soft:#f9fafb;--browse-border-subtle:#e5e7eb;--browse-border-strong:#d1d5db;--browse-border-accent:#00AEF0;--browse-text-main:#111827;--browse-text-muted:#6b7280;--browse-chip-bg:#f3f4f6;--browse-chip-border:#e5e7eb;--browse-accent:#00AEF0;--browse-accent-soft:#0F5065;--browse-accent-alt:#00AEF0;--browse-hot:#ef4444}*{margin:0;padding:0;box-sizing:border-box}body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Oxygen,Ubuntu,Cantarell,sans-serif;line-height:1.3;color:var(--gray-900);background-color:var(--gray-50);padding:12px}.container{max-width:1200px;margin:0 auto}.section-title{font-size:1.4rem;font-weight:700;margin-bottom:0.4rem;background:linear-gradient(135deg,var(--primary),var(--primary-dark));-webkit-background-clip:text;-webkit-text-fill-color:transparent}.section-subtitle{font-size:0.85rem;color:var(--gray-500);margin-bottom:1rem}.browse-filters{background:var(--browse-surface-elevated);border-radius:0.9rem;padding:1rem 1.25rem 0.9rem;border:1px solid var(--browse-border-strong);box-shadow:0 18px 40px rgba(15,23,42,0.12);backdrop-filter:blur(14px);margin-bottom:1.2rem}.browse-filters__top-row{display:grid;grid-template-columns:1fr;gap:1rem;align-items:flex-end}.bf-group{display:flex;flex-direction:column;gap:0.3rem}.bf-group--search{min-width:0}.bf-group--view-toggle{align-items:flex-start}.bf-label{font-size:0.75rem;text-transform:uppercase;letter-spacing:0.06em;color:var(--browse-text-muted);font-weight:600}.bf-input,.bf-select{width:100%;border-radius:0.5rem;border:1px solid var(--browse-border-strong);background:var(--browse-surface-soft);padding:0.55rem 0.65rem;font-size:0.875rem;color:var(--browse-text-main);outline:none;transition:border-color 0.15s ease,box-shadow 0.15s ease,background 0.15s ease}.bf-input::placeholder{color:var(--browse-text-muted)}.bf-input:focus,.bf-select:focus{border-color:var(--browse-accent-alt);box-shadow:0 0 0 1px rgba(0,174,240,0.35);background:#fff}.bf-search-input-wrap{position:relative;display:flex;align-items:center}.bf-search-input-wrap .bf-input{padding-right:2.4rem}.bf-icon-btn{position:absolute;right:0.15rem;top:50%;transform:translateY(-50%);border:none;border-radius:0.4rem;padding:0.2rem 0.55rem;background:linear-gradient(135deg,var(--browse-accent),var(--browse-accent-soft));color:#f9fafb;font-size:0.85rem;cursor:pointer}.bf-view-toggle{display:inline-flex;background:var(--browse-surface-soft);border-radius:999px;padding:0.15rem;border:1px solid var(--browse-border-strong)}.bf-view-btn{border:none;border-radius:999px;padding:0.25rem 0.7rem;font-size:0.85rem;background:transparent;color:var(--browse-text-muted);cursor:pointer}.bf-view-btn--active{background:linear-gradient(135deg,var(--browse-accent),var(--browse-accent-soft));color:#f9fafb}.browse-filters__actions{display:flex;justify-content:space-between;align-items:center;margin-top:0.75rem;gap:0.75rem;border-top:1px solid var(--browse-border-subtle);padding-top:0.6rem}.bf-advanced-toggle{border:none;background:transparent;color:var(--browse-text-muted);font-size:0.8rem;display:inline-flex;align-items:center;gap:0.35rem;cursor:pointer;padding:0}.bf-advanced-toggle span{font-size:0.9rem}.bf-advanced-toggle-icon{display:inline-block;transition:transform 0.15s ease}.bf-advanced-toggle--collapsed .bf-advanced-toggle-icon{transform:rotate(180deg)}.bf-actions-right{display:flex;align-items:center;gap:0.6rem}.bf-reset-btn{font-size:0.8rem;border-radius:999px;border:1px solid var(--browse-border-strong);background:var(--browse-surface-soft);color:var(--browse-text-main);padding:0.25rem 0.75rem;cursor:pointer}.bf-reset-btn:hover{border-color:var(--browse-border-accent)}.bf-switch{display:inline-flex;align-items:center;gap:0.4rem;cursor:pointer;font-size:0.8rem;color:var(--browse-text-muted)}.bf-switch input{display:none}.bf-switch-slider{width:36px;height:20px;border-radius:999px;background:var(--browse-border-strong);position:relative;transition:background 0.15s ease}.bf-switch-slider::before{content:"";position:absolute;top:2px;left:2px;width:16px;height:16px;border-radius:999px;background:#f9fafb;transition:transform 0.15s ease}.bf-switch input:checked+.bf-switch-slider{background:#22c55e}.bf-switch input:checked+.bf-switch-slider::before{transform:translateX(16px)}.browse-advanced{margin-top:0.75rem;border-top:1px dashed var(--browse-border-subtle);padding-top:0.9rem}.browse-advanced--collapsed{display:none}.browse-advanced__grid{display:grid;grid-template-columns:1fr;gap:0.9rem}.af-group{border-radius:0.7rem;border:1px solid var(--browse-border-subtle);background:var(--browse-surface);padding:0.55rem 0.6rem 0.65rem}.af-title{font-size:0.78rem;font-weight:600;text-transform:uppercase;letter-spacing:0.06em;color:var(--browse-text-muted);margin-bottom:0.35rem}.af-note{font-size:0.75rem;color:var(--browse-text-muted);margin-bottom:0.4rem}.chip-row{display:flex;flex-wrap:wrap;gap:0.35rem;max-height:120px;overflow-y:auto;padding:4px}.chip{border-radius:999px;border:1px solid var(--browse-chip-border);padding:0.23rem 0.65rem;font-size:0.8rem;background:var(--browse-chip-bg);color:var(--browse-text-main);cursor:pointer;transition:background 0.15s ease,border-color 0.15s ease,color 0.15s ease,transform 0.12s ease;white-space:nowrap}.chip:hover{transform:translateY(-1px)}.chip--include.chip--active{background:linear-gradient(135deg,#22c55e,#4ade80);color:#022c22;border-color:transparent}.chip--exclude.chip--active{background:linear-gradient(135deg,var(--browse-hot),#fb7185);color:#450a0a;border-color:transparent}.chip--tag.chip--active{background:linear-gradient(135deg,var(--browse-accent-alt),var(--browse-accent-soft));color:#f9fafb;border-color:transparent}.tag-search-container{position:relative;margin-bottom:0.5rem}.tag-search-input{width:100%;padding:0.5rem 0.75rem;border:1px solid var(--browse-border-strong);border-radius:0.5rem;background:var(--browse-surface-soft);font-size:0.8rem}.tag-dropdown{position:absolute;top:100%;left:0;right:0;background:#fff;border:1px solid var(--browse-border-strong);border-radius:0.5rem;max-height:150px;overflow-y:auto;z-index:10;box-shadow:0 4px 12px rgba(0,0,0,0.1);display:none}.tag-dropdown.active{display:block}.tag-option{padding:0.5rem 0.75rem;cursor:pointer;font-size:0.8rem;border-bottom:1px solid var(--browse-border-subtle)}.tag-option:hover{background:var(--browse-surface-soft)}.tag-option:last-child{border-bottom:none}.af-range-row{display:flex;flex-direction:column;gap:0.4rem}.af-range-line{display:flex;justify-content:space-between;align-items:center;gap:0.75rem}.af-range-label{font-size:0.78rem;color:var(--browse-text-muted)}.af-range-value{font-size:0.8rem;color:var(--browse-text-main);font-weight:500;min-width:3ch;text-align:right}.af-range-input{width:100%}.af-range-input input[type=range]{width:100%}.view-toggle{display:flex;gap:6px;margin-bottom:14px;flex-wrap:wrap}.view-toggle__button{padding:7px 12px;border:1px solid var(--gray-200);background:#fff;border-radius:6px;cursor:pointer;font-size:0.8rem;font-weight:500;transition:all 0.2s ease}.view-toggle__button--active{background:var(--primary);color:#fff;border-color:var(--primary)}.period-toggle{display:flex;background:#fff;border-radius:6px;padding:3px;border:1px solid var(--gray-200);margin-bottom:14px;width:fit-content;overflow-x:auto}.period-toggle__button{padding:5px 10px;border:none;background:transparent;border-radius:4px;cursor:pointer;font-size:0.75rem;font-weight:500;transition:all 0.2s ease;white-space:nowrap}.period-toggle__button--active{background:var(--primary);color:#fff}.comics-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}.comic-card{background:#fff;border-radius:8px;overflow:hidden;box-shadow:0 1px 4px rgba(0,0,0,0.05);display:flex;flex-direction:column;height:100%;position:relative}.comic-card__cover{position:relative;width:100%;aspect-ratio:3/4;overflow:hidden}.comic-card__cover img{width:100%;height:100%;object-fit:cover;display:block}.comic-card__badge{position:absolute;top:5px;left:5px;font-size:0.6rem;font-weight:700;padding:2px 5px;border-radius:8px;text-transform:uppercase;letter-spacing:0.3px;z-index:2}.comic-card__badge--trending{background:var(--danger);color:#fff}.comic-card__badge--completed{background:var(--success);color:#fff}.comic-card__badge--hiatus{background:var(--warning);color:#fff}.comic-card__content{padding:8px;flex-grow:1;display:flex;flex-direction:column;min-height:0}.comic-card__title{font-size:0.8rem;font-weight:700;margin-bottom:4px;line-height:1.2;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;min-height:1.9em}.comic-card__title a{color:inherit;text-decoration:none}.comic-card__meta{font-size:0.65rem;color:var(--gray-500);margin-bottom:6px;display:-webkit-box;-webkit-line-clamp:1;-webkit-box-orient:vertical;overflow:hidden}.comic-card__description{font-size:0.7rem;color:var(--gray-700);margin-bottom:8px;line-height:1.2;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;flex-shrink:0}.comic-card__stats{display:flex;flex-wrap:wrap;gap:3px;margin-bottom:8px;flex-shrink:0}.comic-card__stat{font-size:0.65rem;padding:2px 5px;border-radius:3px;background:var(--gray-100);color:var(--gray-700);display:flex;align-items:center;gap:2px;flex-shrink:0}.comic-card__stat--hot{background:rgba(239,68,68,0.1);color:var(--danger)}.comic-card__stat--rating{background:rgba(255,193,7,0.1);color:#EAB308}.comic-card__stat--comments{background:rgba(59,130,246,0.1);color:#3B82F6}.comic-card__action{margin-top:auto;flex-shrink:0}.comic-card__button{display:inline-flex;align-items:center;justify-content:center;width:100%;padding:6px 8px;background:linear-gradient(135deg,var(--primary),var(--primary-dark));color:#fff;text-decoration:none;border-radius:4px;font-size:0.75rem;font-weight:600;transition:all 0.2s ease;gap:3px}.comics-list{display:flex;flex-direction:column;gap:10px}.comics-list .comic-card{flex-direction:row;height:auto;max-height:120px}.comics-list .comic-card__cover{width:80px;flex-shrink:0;aspect-ratio:3/4}.comics-list .comic-card__content{flex-grow:1;padding:8px;overflow:hidden}.comics-list .comic-card__title { font-size: 0.85rem;-webkit-line-clamp: 1;white-space: nowrap;overflow: hidden;text-overflow: ellipsis;}.comics-list .comic-card__meta{-webkit-line-clamp:1;margin-bottom:4px}.comics-list .comic-card__description{-webkit-line-clamp:2;margin-bottom:6px}.stats-summary{display:flex;gap:6px;margin-bottom:10px;flex-wrap:wrap;overflow-x:auto;padding-bottom:2px}.stat-item{display:flex;align-items:center;gap:4px;font-size:0.75rem;color:var(--gray-700);background:#fff;padding:5px 8px;border-radius:4px;box-shadow:0 1px 2px rgba(0,0,0,0.05);white-space:nowrap}.stat-item i{color:var(--primary);font-size:0.7rem}.stat-weekly,.stat-monthly,.stat-alltime{display:none}.period-weekly .stat-weekly,.period-monthly .stat-monthly,.period-alltime .stat-alltime{display:inline}.browse-pagination{margin-top:1.6rem;display:flex;justify-content:center;gap:0.4rem;flex-wrap:wrap}.bp-btn,.bp-ellipsis{font-size:0.85rem}.bp-btn{padding:0.32rem 0.7rem;border-radius:999px;border:1px solid var(--browse-border-strong);background:var(--browse-surface-soft);color:var(--browse-text-main);text-decoration:none;transition:all 0.2s ease}.bp-btn:hover{border-color:var(--browse-border-accent)}.bp-btn--active{background:linear-gradient(135deg,var(--browse-accent),var(--browse-accent-soft));color:#f9fafb;border-color:transparent}.bp-btn--disabled{opacity:0.4;pointer-events:none}@media (min-width:480px){.comics-grid{grid-template-columns:repeat(3,1fr);gap:12px}.comic-card__content{padding:10px}.comic-card__title{font-size:0.85rem}.comics-list .comic-card__cover{width:90px}.browse-filters__top-row{grid-template-columns:minmax(0,1.8fr) repeat(2,minmax(0,1.1fr));grid-template-rows:auto auto}.browse-advanced__grid{grid-template-columns:repeat(2,minmax(0,1fr))}}@media (min-width:768px){body{padding:16px}.comics-grid{grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:14px}.comic-card__content{padding:10px}.comic-card__title{font-size:0.9rem}.comics-list .comic-card{max-height:140px}.comics-list .comic-card__cover{width:100px}.stats-summary{gap:8px}.stat-item{font-size:0.8rem;padding:6px 10px}.browse-filters__top-row{grid-template-columns:minmax(0,2.3fr) repeat(3,minmax(0,1.1fr)) auto;grid-template-rows:auto}.browse-advanced__grid{grid-template-columns:repeat(3,minmax(0,1fr))}}@media (min-width:1024px){.comics-grid{grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:16px}}
+</style>
+<style>
+body.nightmode {
+  --gray-50: #0f1117;
+  --gray-100: #1a1d28;
+  --gray-200: #252a38;
+  --gray-500: #6b7280;
+  --gray-700: #d1d5db;
+  --gray-900: #f9fafb;
+  --browse-surface: #1a1d28;
+  --browse-surface-elevated: #252a38;
+  --browse-surface-soft: #1f2330;
+  --browse-border-subtle: #2d3444;
+  --browse-border-strong: #374151;
+  --browse-border-accent: #00AEF0;
+  --browse-text-main: #f9fafb;
+  --browse-text-muted: #9ca3af;
+  --browse-chip-bg: #2d3444;
+  --browse-chip-border: #374151;
+  --browse-accent: #00AEF0;
+  --browse-accent-soft: #0F5065;
+  --browse-accent-alt: #00AEF0;
+  --browse-hot: #ef4444;
+  background-color: var(--gray-50);
+  color: var(--gray-900);
+}
+
+body.nightmode .browse-filters {
+  background: var(--browse-surface-elevated);
+  border-color: var(--browse-border-strong);
+  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.25);
+}
+
+body.nightmode .bf-input,
+body.nightmode .bf-select,
+body.nightmode .tag-search-input {
+  background: var(--browse-surface-soft);
+  border-color: var(--browse-border-strong);
+  color: var(--browse-text-main);
+}
+
+body.nightmode .bf-input:focus,
+body.nightmode .bf-select:focus {
+  background: var(--browse-surface);
+  box-shadow: 0 0 0 1px rgba(0, 174, 240, 0.35);
+}
+
+body.nightmode .bf-view-toggle {
+  background: var(--browse-surface-soft);
+  border-color: var(--browse-border-strong);
+}
+
+body.nightmode .bf-reset-btn {
+  background: var(--browse-surface-soft);
+  border-color: var(--browse-border-strong);
+  color: var(--browse-text-main);
+}
+
+body.nightmode .af-group {
+  background: var(--browse-surface-soft);
+  border-color: var(--browse-border-subtle);
+}
+
+body.nightmode .chip {
+  background: var(--browse-chip-bg);
+  border-color: var(--browse-chip-border);
+  color: var(--browse-text-main);
+}
+
+body.nightmode .tag-dropdown {
+  background: var(--browse-surface-elevated);
+  border-color: var(--browse-border-strong);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+}
+
+body.nightmode .tag-option {
+  border-color: var(--browse-border-subtle);
+}
+
+body.nightmode .tag-option:hover {
+  background: var(--browse-surface-soft);
+}
+
+body.nightmode .view-toggle__button {
+  background: var(--browse-surface-elevated);
+  border-color: var(--browse-border-strong);
+  color: var(--browse-text-main);
+}
+
+body.nightmode .period-toggle {
+  background: var(--browse-surface-elevated);
+  border-color: var(--browse-border-strong);
+}
+
+body.nightmode .period-toggle__button {
+  color: var(--browse-text-main);
+}
+
+body.nightmode .comic-card {
+  background: var(--browse-surface-elevated);
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.15);
+}
+
+body.nightmode .comic-card__meta {
+  color: var(--browse-text-muted);
+}
+
+body.nightmode .comic-card__description {
+  color: var(--gray-700);
+}
+
+body.nightmode .comic-card__stat {
+  background: var(--browse-surface-soft);
+  color: var(--browse-text-main);
+}
+
+body.nightmode .stat-item {
+  background: var(--browse-surface-elevated);
+  color: var(--browse-text-main);
+}
+
+body.nightmode .bp-btn {
+  background: var(--browse-surface-soft);
+  border-color: var(--browse-border-strong);
+  color: var(--browse-text-main);
+}
+
+body.nightmode .section-subtitle {
+  color: var(--browse-text-muted);
+}
+
+body.nightmode .bf-switch-slider {
+  background: var(--browse-border-strong);
+}
+
+body.nightmode .bf-switch-slider::before {
+  background: var(--browse-surface-elevated);
+}
+
+body.nightmode .comic-card__stat--hot {
+  background: rgba(239, 68, 68, 0.15);
+}
+
+body.nightmode .comic-card__stat--rating {
+  background: rgba(255, 193, 7, 0.15);
+}
+
+body.nightmode .comic-card__stat--comments {
+  background: rgba(59, 130, 246, 0.15);
+}
+
+body.nightmode .chip--include.chip--active {
+  background: linear-gradient(135deg, #059669, #10b981);
+  color: #ecfdf5;
+  border-color: transparent;
+}
+
+body.nightmode .chip--exclude.chip--active {
+  background: linear-gradient(135deg, #dc2626, #ef4444);
+  color: #fef2f2;
+  border-color: transparent;
+}
+
+body.nightmode .chip--tag.chip--active {
+  background: linear-gradient(135deg, var(--browse-accent-alt), var(--browse-accent-soft));
+  color: #f9fafb;
+  border-color: transparent;
+}
+</style>
+
+
+
+<link rel="apple-touch-icon" href="/static/img/logo_200x200.png">
+
+
+
+
+
+
+
+
+
+
+
+<link rel="preconnect" href="https://imgsrv5.com" crossorigin>
+
+
+<link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
+<link rel="preconnect" href="https://www.googletagmanager.com">
+
+
+<link rel="preconnect" href="https://www.google-analytics.com">
+<script>
+(function () {
+  var addEL = EventTarget.prototype.addEventListener;
+  var remEL = EventTarget.prototype.removeEventListener;
+  window.__restoreEventAPIs = function () {
+    try {
+      if (typeof EventTarget.prototype.addEventListener !== 'function')
+        EventTarget.prototype.addEventListener = addEL;
+      if (typeof EventTarget.prototype.removeEventListener !== 'function')
+        EventTarget.prototype.removeEventListener = remEL;
+      [window, document].forEach(function (t) {
+        ['addEventListener', 'removeEventListener'].forEach(function (k) {
+          if (typeof t[k] !== 'function') {
+            try { delete t[k]; } catch (e) {}
+            if (typeof t[k] !== 'function') t[k] = (k === 'addEventListener' ? addEL : remEL);
+          }
+        });
+      });
+    } catch (e) {}
+  };
+})();
+</script>
+
+<link rel="preload stylesheet" as="style" href="https://fonts.googleapis.com/css?family=Material+Icons|Material+Icons+Outlined|Roboto:400,500,700|Nunito+Sans:400,600,700|Raleway:400,500|Lora|Noto+Sans&display=swap" crossorigin onload="this.rel='stylesheet'" />
+
+
+<link rel="preload stylesheet" as="style" href="https://cdnjs.cloudflare.com/ajax/libs/Swiper/4.2.6/css/swiper.min.css" crossorigin onload="this.rel='stylesheet'" />
+
+<noscript>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Material+Icons|Material+Icons+Outlined|Roboto:400,500,700|Nunito+Sans:400,600,700|Raleway:400,500|Lora|Noto+Sans&display=swap" />
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/Swiper/4.2.6/css/swiper.min.css" integrity="sha256-/MUsbxMVqlXbxtYsVUN7Scrbq8Hd5Up+BntZl2TuMLQ=" crossorigin="anonymous" />
+    </noscript>
+
+<link rel="stylesheet" type="text/css" media="all"  href="/static/ln/media_mobile.css?version=4assdjuw8jda888888872" />
+<link rel="stylesheet" type="text/css" media="screen and (min-width: 768px)" href="/static/ln/786.css" />
+<link rel="stylesheet" type="text/css" media="screen and (min-width: 1024px)" href="/static/ln/1024.css" />
+<link rel="stylesheet" type="text/css" media="screen and (min-width: 1270px)" href="/static/ln/1270.css" />
+
+<link rel="stylesheet" type="text/css" href="/static/ln/paged.css" />
+
+<link rel="icon" type="image/png" href="/static/img/logo_200x200.png" />
+
+<link rel="preload stylesheet" as="style" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.11.2/css/all.min.css" />
+
+<link rel="stylesheet" type="text/css" href="/static/mgeko.css?v=5" />
+
+<link rel="stylesheet" type="text/css" href="/static/comment.css?v=34" />
+
+
+
+<script type="text/javascript">
+function myFunction() {
+var x = document.getElementById("search-section");
+if (x.style.display === "none") {
+  x.style.display = "block";
+} else {
+  x.style.display = "none";
+}
+}
+
+</script>
+
+
+
+<link rel="stylesheet" type="text/css" href="/static/ln/v4.css?v=35s" />
+
+
+<link rel="stylesheet" type="text/css" href="/static/ln/yfi.css?v=8s" />
+
+
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-PT6C0TKHJ5"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'G-PT6C0TKHJ5');
+</script>
+
+<script async data-cfasync="false" src="https://platform.pubadx.one/v2/tag.js"></script>
+<ins class="pubadx-slot" data-zoneid="9650"></ins>
+
+
+
+
+<style>
+  .nsad{width:100%}
+  .nsad__slot{display:block}
+  .nsad__slot picture,.nsad__slot img{display:block;width:100%;height:auto}
+
+  /* AUTO: desktop on desktop, mobile on mobile */
+  .nsad--auto .nsad__slot--desktop{display:block}
+  .nsad--auto .nsad__slot--mobile{display:block}
+  @media (max-width:640px){.nsad--auto .nsad__slot--desktop{display:none}}
+  @media (min-width:641px){.nsad--auto .nsad__slot--mobile{display:none}}
+
+  /* FORCE MODES (ignore viewport) */
+  .nsad--desktop-only .nsad__slot--mobile{display:none!important}
+  .nsad--mobile-only  .nsad__slot--desktop{display:none!important}
+</style>
+
+
+
+
+<link rel="stylesheet" href="/static/mgeko-seo-classes-v2/browse.css">
+<script defer src="/static/mgeko-seo-classes-v2/browse.js"></script>
+
+
+<link rel="stylesheet" href="/static/mgeko-quick-v1/find.css">
+<script defer src="/static/mgeko-quick-v1/find.js"></script>
+</head>
+<body class="fade-out">
+<script async data-cfasync="false" src="https://platform.pubadx.one/v2/tag.js"></script>
+<ins class="pubadx-slot" data-zoneid="8464"></ins>
+
+<header class="main-header skiptranslate">
+<div class="wrapper">
+
+
+<div class="nav-logo">
+<a title="mangageko" href="/">
+<img src="/static/img/logo_200x200.png" alt="mgeko.com" />
+</a>
+
+</div>
+
+<div class="navigation-bar" style="position: fixed; 	top: 0; right: 0; bottom: 0;">
+<nav>
+<span class="lnw-slog">Fan comics</span>
+<ul class="navbar-menu">
+
+
+<li class="nav-	item">
+<a class="nav-link" title="Search Manga" href="#" onclick="myFunction()"><i class="fab fa-searchengin"></i>&nbsp; Quick</a>
+</li>
+
+<li class="nav-item">
+<a class="nav-link" title="Latest Updated Manga" href="/jumbo/manga/"><i class="fas fa-book"></i> Manga Updates</a>
+</li>
+
+<li class="nav-item">
+<a class="nav-link" title="Browse Manga" href="/browse-comics/"><i class="fab fa-safari"></i> Browse</a>
+</li>
+
+
+
+<li class="nav-item">
+<a id="nightmode" data-tool="night" title="Night mode" data-night="0" data-content="Switch to Night Mode">
+<i class="material-icons">nights_stay</i>
+</a>
+</li>
+</ul>
+</nav>
+
+
+
+<div class="login-wrap-nav">
+<a class="nav-link login" href="/portal/api/login/"><i class="material-icons">login</i> Sign In</a>
+</div>
+
+
+
+
+ </div>
+<div class="nav-back">
+</div>
+<i class="mobile-nav-btn material-icons">menu</i>
+<span class="nav notify-bell mobile-block material-icons">notifications_active</span>
+</div>
+</header>
+<div class="sidebar-wrapper"></div>
+
+
+
+<article x-data="search_results" class="container" id="search-section" style="display: none;">
+
+<div class="search-container">
+
+<form id="novelSearchForm" method="get" action="/search/">
+<input type="hidden" name="csrfmiddlewaretoken" value="oQrJ5s7WdlIRuux7y31VMaOxYoXBxRHnECURcjgkwKWcqtLz8jXgIm4D5GZoHORg">
+<div class="form-group single" style="display: flex;align-items: center;gap: 10px;">
+<label class="search_label" for="search"><svg width="16" height="16" viewBox="0 0 16 16" class="styles_icon__3eEqS dib vam pa_auto _no_color"><path d="M7.153 12.307A5.153 5.153 0 107.153 2a5.153 5.153 0 000 10.307zm5.716-.852l2.838 2.838a1 1 0 01-1.414 1.414l-2.838-2.838a7.153 7.153 0 111.414-1.414z" fill="#C0C2CC" fill-rule="nonzero"></path></svg></label>
+<input x-model.debounce.1000ms="key" id="inputContent" name="inputContent" type="search" class="form-control" placeholder="Search By Manga Name" aria-label="Manga Search" aria-describedby="basic-addon1">
+<span class="searchClose" onclick="myFunction()">X</span>
+</div>
+</form>
+
+<section x-ref="searchres" id="novelListBase">
+
+  <div style="display: flex;justify-content: center;" x-show="loading" x-cloak>
+    <img height="50" width="50" src="https://www.mgeko.cc/static/ln/loading_api_transparent.svg" alt="">
+  </div>
+
+</section>
+</div>
+<div id="moresearch">
+</div>
+</article>
+
+<!-- right_bottom_nav -->
+<a x-data="right_pan" x-show="showtop" href="#" @click="scrollTop" class="top_button" aria-label="Back to top" x-cloak><i class="fas fa-long-arrow-alt-up"></i></a>
+<!-- end -->
+
+
+<dialog id="finder" aria-labelledby="qtitle">
+<div class="qbanner"><h2 id="qtitle">Quick <em>Search</em></h2><button id="qclose" aria-label="Close search"><i class="fas fa-times"></i></button></div>
+<form id="qform"><input type="hidden" name="csrfmiddlewaretoken" value="oQrJ5s7WdlIRuux7y31VMaOxYoXBxRHnECURcjgkwKWcqtLz8jXgIm4D5GZoHORg"><i class="fas fa-search"></i><input id="qtext" type="text" autofocus placeholder="Search titles or tags" autocomplete="off" maxlength="120" aria-label="Search titles or tags" enterkeyhint="search"><button type="button" id="qclear" aria-label="Clear search"><i class="fas fa-times-circle"></i></button></form>
+<div id="qcontent"></div>
+<div id="qfoot"><a id="qall"></a></div>
+</dialog>
+<template id="quickGenres"><div class="genres"><a href="/browse-comics/?include_genres=Action" style="--tone:#ff7456;--x:0%;--y:0.0000%"><span>Action</span></a>
+<a href="/browse-comics/?include_genres=Fantasy" style="--tone:#54ece3;--x:100%;--y:0.0000%"><span>Fantasy</span></a>
+<a href="/browse-comics/?include_genres=Romance" style="--tone:#ffa4cc;--x:0%;--y:33.3333%"><span>Romance</span></a>
+<a href="/browse-comics/?include_genres=Isekai" style="--tone:#c895ff;--x:100%;--y:33.3333%"><span>Isekai</span></a>
+<a href="/browse-comics/?include_genres=Adventure" style="--tone:#6cedb5;--x:0%;--y:66.6667%"><span>Adventure</span></a>
+<a href="/browse-comics/?include_genres=Comedy" style="--tone:#ffcd51;--x:100%;--y:66.6667%"><span>Comedy</span></a>
+<a href="/browse-comics/?include_genres=Drama" style="--tone:#9fc9ff;--x:0%;--y:100.0000%"><span>Drama</span></a>
+<a href="/browse-comics/?include_genres=Historical" style="--tone:#ffa577;--x:100%;--y:100.0000%"><span>Historical</span></a>
+</div></template>
+
+<script id="inkGenres" type="application/json">["Action", "Adventure", "Comedy", "Cooking", "Drama", "Fantasy", "Gender Bender", "Harem", "Historical", "Horror", "Isekai", "Josei", "Ladies", "Manga", "Manhua", "Manhwa", "Martial Arts", "Mature", "Mecha", "Medical", "Mystery", "One Shot", "Psychological", "Romance", "School Life", "Sci Fi", "Seinen", "Shoujo", "Shounen", "Slice Of Life", "Sports", "Supernatural", "Tragedy", "Webtoons"]</script><script id="seoBrowse" type="application/json">{"results": [{"id": 4916, "url": "/manga/apex-future-martial-arts2/", "title": "Logging 10,000 Years into the Future (Apex Future Martial Arts)", "cover": "https://imgsrv5.com/avatar/288x412/media/manga_covers/apex-future-martial-arts.jpg", "status": "Ongoing", "chapters": "378", "genres": ["Monsters", "Action", "Martial Arts", "Wuxia", "Fantasy"], "description": "At the beginning of the martial dao, abnormal beasts invaded the world. Humanity\u2019s martials had to retreat in defeat time and time again. Lu Sheng transmigrates to that time, but in his dreams he enters a world 10 000 years later. The foundational body refining method from 10k years in the future is several thousand times more effective than the current one. Then there\u2019s the breathing method, body refining pill formula, and sacred martial law from 10k years later\u2026 Despite developing martial arts for 10k years, humanity was annihilated! Their martial arts civilization reached the apex, and yet there was no one left to inherit it. Except Lu She", "rating": 3.7803617571059434, "updated": "4\u00a0days", "count": 7, "recommendation": 14, "saved": false, "reviews": [], "age": "4\u00a0days"}, {"id": 5388, "url": "/manga/catastrophic-necromancer/", "title": "Catastrophic Necromancer", "cover": "https://imgsrv5.com/avatar/288x412/media/manga_covers/catarophic-necromancer.png", "status": "Ongoing", "chapters": "333", "genres": ["Shounen", "Action", "Adventure", "Demons", "Dungeons", "Fantasy", "Monsters", "Super Power", "Survival", "Manhua"], "description": "The game has emerged into reality, the rules of the world have been turned upside down and humanity has entered the era of becoming players with the world set as a game stage. The only way to become a player is by leveling up to become stronger! The only way to rise to the top of the world! On the day of world fusion Lin Moyue chose to take on the sole hidden class, Necromancer. From then on, Lin Moyue would not die until his summoned creatures died out. \"I sit on the throne of bones as the God of the dead and walk between life and death.\" \"I am a walking catastrophe!\"", "rating": 4.193158953722334, "updated": "19\u00a0hours, 56\u00a0minutes", "count": 8, "recommendation": 75, "saved": false, "reviews": [], "age": "19\u00a0hours"}, {"id": 6464, "url": "/manga/the-regressed-mercenarys-machinations/", "title": "The Regressed Mercenary's Machinations", "cover": "https://imgsrv5.com/avatar/288x412/media/manga_covers/01J8FFNN5BR0T6NF6PVTRKJ29M-optimized.webp", "status": "Ongoing", "chapters": "119", "genres": ["Action", "Adventure", "Fantasy", "Regression", "Revenge", "Manhwa"], "description": "Ghislain Perdium, the Mercenary King and one of the continent's top seven, started a great war in an attempt to avenge his fallen family.\r\n\r\nHis plans of revenge were going smoothly until he was slain by Idun, who he had never expected to make an appearance. Ghislain thought he died, but he woke up as a younger version of himself from before the fall of his household.\r\n\r\nWith this second chance, he decided to fix all the wrong pieces of the puzzle and avoid making the same mistakes he did in his past life!", "rating": 4.609929078014185, "updated": "6\u00a0days, 8\u00a0hours", "count": 5, "recommendation": 100, "saved": false, "reviews": [], "age": "6\u00a0days"}, {"id": 2185, "url": "/manga/my-gift-lvl-9999-unlimited-gacha/", "title": "My Gift LVL 9999 Unlimited Gacha", "cover": "https://imgsrv5.com/avatar/288x412/media/manga_covers/5c88c8fabd27390d2e73411840f71a65633e7279_681_1000_355548.jpeg", "status": "Ongoing", "chapters": "223", "genres": ["Fantasy", "Harem", "Isekai", "Action"], "description": "Not Provided.", "rating": 3.608695652173913, "updated": "2\u00a0days, 15\u00a0hours", "count": 0, "recommendation": null, "saved": false, "reviews": [], "age": "2\u00a0days"}, {"id": 7659, "url": "/manga/infinite-evolution-starting-from-zero/", "title": "Infinite Evolution Starting from Zero", "cover": "https://imgsrv5.com/avatar/288x412/media/manga_covers/4kOQKx.webp", "status": "Ongoing", "chapters": "154", "genres": ["Action", "Fantasy", "Manhua"], "description": "Exhausting all waste and decline, breaking the limits. Innate talent of a celestial being, a top scholar at the peak. Multiple forms, transcending evolution. Reborn, starting from zero, infinite evolution.", "rating": 3.8630573248407645, "updated": "3\u00a0days, 3\u00a0hours", "count": 1, "recommendation": 0, "saved": false, "reviews": [], "age": "3\u00a0days"}, {"id": 3748, "url": "/manga/top-tier-providence-secretly-cultivate-for-a-thousand-years/", "title": "Top Tier Providence: Secretly Cultivate for a Thousand Years", "cover": "https://imgsrv5.com/avatar/288x412/media/manga_covers/top-tier-123-preo.jpg", "status": "Ongoing", "chapters": "292", "genres": ["Action", "Adventure", "Comedy", "Fantasy", "Harem", "Manhua", "Martial Arts"], "description": "Being reincarnated in a cultivation world, Han Jue realizes that he can live his life like a video game. He con reroll his cultivation potential and connate providence. In pursuit of longevity, Han Jue decides to cultivate in a low-profile manner. A thousand years later, generations of cultivators have become history. That is when the immortals start cleansing the mortal world. Han Jue can no longer hide and must do something about it. Then he realizes, immortals aren\u2019t that powerful after all\u2026", "rating": 4.509433962264151, "updated": "2\u00a0days, 17\u00a0hours", "count": 9, "recommendation": 100, "saved": false, "reviews": [], "age": "2\u00a0days"}, {"id": 6070, "url": "/manga/eternally-regressing-knight/", "title": "Eternally Regressing Knight", "cover": "https://imgsrv5.com/avatar/288x412/media/manga_covers/sa.jpg", "status": "Ongoing", "chapters": "112", "genres": ["Action", "Adventure", "Fantasy", "Regression"], "description": "\u201cYou\u2019re a genius.\u201d Those words he heard as a child were poison. Encrid dreamed of becoming a knight, but he soon realized it was futile. \u201cYou want to live by the sword with that level of skill?\u201d Some laughed at him. \u201cJust give up.\u201d Some advised him against it. Despite that, his dream remained steadfast. He slept less, ran more, and trained harder. One day, he died, having been stabbed in the neck. Encrid opened his eyes again to \u201ctoday\u2019s\u201d morning.", "rating": 4.740705433746425, "updated": "2\u00a0weeks, 2\u00a0days", "count": 7, "recommendation": 100, "saved": false, "reviews": [], "age": "2\u00a0weeks"}, {"id": 7696, "url": "/manga/return-of-the-first-patriarch/", "title": "Return of the First Patriarch: The Strongest Reincarnates into His Descendant 1000 Years Later", "cover": "https://imgsrv5.com/avatar/288x412/media/manga_covers/cover_x2-1-193x278.jpeg", "status": "Ongoing", "chapters": "71", "genres": ["Action", "Adventure", "Comedy", "Comic", "Fight", "Historical", "Hunters", "Isekai", "Magic", "Manga", "Mangatoon", "Martial Arts", "Mystery", "Reincarnation", "Supernatural"], "description": "Gilphas Eldragon, the founding patriarch of the Eldragon family, dedicated his entire life to the pursuit of absolute strength. In search of eternal combat, he consumed a legendary fruit rumored to grant immortality under the protection of the divine dragon. Yet the rumor was false\u2014Gilphas aged, and in the end, passed away in his son\u2019s arms. Or so it seemed. When he next opened his eyes, Gilphas found himself reborn a thousand years later as Zeke Eldragon, heir to his own bloodline. But the world had changed: the Eldragon clan now thrived under a ruthless creed of survival of the fittest, and a new threat known as the \u201cChaos\u201d loomed over huma", "rating": 4.069182389937107, "updated": "5\u00a0days, 12\u00a0hours", "count": 2, "recommendation": 50, "saved": false, "reviews": [], "age": "5\u00a0days"}, {"id": 3966, "url": "/manga/god-of-martial-arts-orignal/", "title": "God of Martial Arts (Original Translation)", "cover": "https://imgsrv5.com/avatar/288x412/media/manga_covers/7NgB-m.jpg", "status": "Ongoing", "chapters": "1275", "genres": ["Action", "Adventure", "Comic", "Fantasy", "Harem", "Martial Arts", "Supernatural", "Manhua"], "description": "Original Translation of the manhua, This is released weekly and currently ahead of the fan made translations\r\n\r\n\r\nChapter 456 =  154.3 \r\n\r\nChapter 441 =  147.3\r\n\r\n\r\nIn this world, respect is earned with martial arts.\r\n\r\nWeak martial artists have strengths of tens of thousands of pounds, capable of cracking boulders. And the strong ones can cut off rivers and split mountains.\r\n\r\nThere are even martial kings who know everything and can travel across the universe.\r\n\r\nMartial art decides your fate as well as your life and death. The weak is humiliated while the strong looks down on the world. This is a a world where the strong bullies the weak.\r\n", "rating": 3.5714285714285716, "updated": "1\u00a0day, 3\u00a0hours", "count": 0, "recommendation": null, "saved": false, "reviews": [], "age": "1\u00a0day"}, {"id": 4906, "url": "/manga/my-disciples-are-all-big-villains/", "title": "My Disciples Are All Big Villains", "cover": "https://imgsrv5.com/avatar/288x412/media/manga_covers/my-disciples-are-all-big-villains.png", "status": "Ongoing", "chapters": "600", "genres": ["Action", "Cheat Systems", "Cultivation", "Drama", "Fantasy", "Op-Mc", "Rebirth", "Manhua"], "description": "Lu Zhou woke up and became the world\u2019s most powerful demonic patriarch, along with nine evil disciples who shocked the world. The first disciple has tens of thousands of demons under his command, and the second apprentice. Sword Demon will kill if he disagrees.. Without any cultivation, how to rescue these villains?", "rating": 4.392523364485982, "updated": "2\u00a0days, 13\u00a0hours", "count": 1, "recommendation": 100, "saved": false, "reviews": [], "age": "2\u00a0days"}, {"id": 6493, "url": "/manga/regressed-life-of-the-sword-clans-ignoble-reincarnator/", "title": "Regressing As The Reincarnated Bastard Of The Sword Clan", "cover": "https://imgsrv5.com/avatar/288x412/media/manga_covers/YgEJNM-m.jpg", "status": "Ongoing", "chapters": "124", "genres": ["Manhwa", "Action", "Adventure", "Drama", "Fantasy", "Martial Arts"], "description": "\ud68c\uadc0\uac80\uac00\uc758 \uc11c\uc790\uac00 \uc0ac\ub294 \ubc95,\r\nRegressing as the Reincarnated Bastard of the Sword Clan,\r\nHow to Survive as the Bastard of the Regression Sword Clan\r\n\r\nTheo, the young master of the powerful Ragnar family, worked tirelessly but lacked the talent to break the chains of his bloodline,\r\nultimately being pushed out of the competition for the throne.\r\nHowever, even as a powerless young master, his brothers sought to eliminate him, and he was betrayed by his own mentor. In the end, Theo lost everything and faced his death.\r\nIn his final moments, filled with regret over all his life choices, the unbelievable happened: he experienced a \u2018rebirth.\r\n\u201cThis life will b", "rating": 4.098199672667758, "updated": "2\u00a0weeks, 5\u00a0days", "count": 1, "recommendation": 100, "saved": false, "reviews": [], "age": "2\u00a0weeks"}, {"id": 4336, "url": "/manga/evolution-begins-with-a-big-tree/", "title": "Evolution Begins With A Big Tree", "cover": "https://imgsrv5.com/avatar/288x412/media/manga_covers/cong-da-shu-kaishi-de-jinhua.png", "status": "Ongoing", "chapters": "548", "genres": ["Manhua"], "description": "Reborned as a willow tree! ? Resurrection of spiritual energy, rise of all things. The reborn willow has also embarked on the path of evolution. It can evolve infinitely, is it \u201cdivine power\u201d or \u201ccurse\u201d?", "rating": 4.028708133971292, "updated": "1\u00a0week, 2\u00a0days", "count": 2, "recommendation": 50, "saved": false, "reviews": [], "age": "1\u00a0week"}, {"id": 5664, "url": "/manga/star-embracing-swordmaster-frjzo/", "title": "Star-Embracing Swordmaster", "cover": "https://imgsrv5.com/avatar/288x412/media/manga_covers/replicate-prediction-a3ai4qjb7x7g4xoeyaxxzpau3u.webp", "status": "Ongoing", "chapters": "151", "genres": ["Action", "Adventure", "Drama", "Fantasy", "Martial Arts"], "description": "Vlad was a vagrant child of the slums who always admired knights. After an incident where he was struck by black lightning, he began hearing a voice. A knight of blue moonlight appeared one day, and Vlad\u2019s back-alley life was turned upside down\u2026 Even an obscure star that does not shine in the highest peaks of the night sky is still a star if it wishes to shine.", "rating": 4.725043782837128, "updated": "5\u00a0days, 16\u00a0hours", "count": 0, "recommendation": null, "saved": false, "reviews": [], "age": "5\u00a0days"}, {"id": 158, "url": "/manga/murim-login/", "title": "Murim Login", "cover": "https://imgsrv5.com/avatar/288x412/media/manga_covers/854669655_29393509203671855_6886954002404884693_n.png", "status": "Ongoing", "chapters": "258", "genres": ["Action", "Adventure", "Fantasy", "Manhwa"], "description": "An era where hunters thrive on hunting monsters that come from Gates. Jin Tae-Kyung is a low-rank hunter who picks up a VR machine, and accidentally logs into the game, which is set in the world of Martial Arts. After many ups and downs, Tae-Kyung is able to escape this world. The strength and skills, which he received in the Murim were able to be carried over back to the real world. This allows him to continue making a living a hunter\u2026 but he decides to return back to the world of Murim, out of care for his NPC friends.\r\n", "rating": 4.573033707865169, "updated": "2\u00a0days, 20\u00a0hours", "count": 4, "recommendation": 100, "saved": false, "reviews": [], "age": "2\u00a0days"}, {"id": 7489, "url": "/manga/full-time-awakening/", "title": "Full-Time Awakening", "cover": "https://imgsrv5.com/avatar/288x412/media/manga_covers/full-time-awakening.webp", "status": "Ongoing", "chapters": "178", "genres": ["Action", "Fantasy", "Mangatoon"], "description": "As the captain of the Divine Legion and the strongest Awakener, Bai Yi is betrayed by a comrade, witnessing all his teammates die before his eyes. Only then does he realize he has always been a pawn of those in power. Having lost everything, he is reborn 20 years ago, back to his middle school days before awakening.\r\n\r\nAt that time, his family and teammates are still alive. To save them, to avenge the betrayer, and to overthrow the entire corrupt ruling system, he embarks on a lonely path of strength.", "rating": 3.654054054054054, "updated": "22\u00a0hours, 58\u00a0minutes", "count": 0, "recommendation": null, "saved": false, "reviews": [], "age": "22\u00a0hours"}, {"id": 2183, "url": "/manga/the-eternal-supreme/", "title": "The Eternal Supreme", "cover": "https://imgsrv5.com/avatar/288x412/media/manga_covers/ET.jpg", "status": "Ongoing", "chapters": "596", "genres": ["Action", "Adventure", "Fantasy", "Comedy", "Harem", "Martial Arts", "Manhua"], "description": "One of the Conferred Martial Emperors, Gu Feiyang, passed away in the Tiandang Mountains and was reincarnated 15 years later as Li Yunxiao of the State of Tianshui, embarking on a heaven-defying journey against the innumerable geniuses of the time. The nine levels of the Martial Art; the Divine Realms of the ten quarters. From then on, the whole world fell into chaos!", "rating": 4.2154696132596685, "updated": "11\u00a0hours, 55\u00a0minutes", "count": 2, "recommendation": 100, "saved": false, "reviews": [], "age": "11\u00a0hours"}, {"id": 5817, "url": "/manga/after-improperly-licking-a-dog-i-became-a-billionaire/", "title": "After Improperly Licking a Dog, I Became a Billionaire", "cover": "https://imgsrv5.com/avatar/288x412/media/manga_covers/after-improperly-licking-a-dog-i-became-a-billionaire.webp", "status": "Ongoing", "chapters": "360", "genres": ["Action", "Drama", "Shounen", "Manhua"], "description": "Read Manhua After Improperly Licking a Dog, I Became a Billionaire English complete and new in NewManhua. We provide Comic, Manhua, Manhwa that you can read online for free.\r\n\r\nAfter Improperly Licking a Dog, I Became a Billionaire Summary\r\nLin Xinben was an ordinary licking dog. After being dumped, he got the Shenhao system, and he got trillions at the beginning! The bad thing is that this money can only be spent on girls! No way, in order to spend the money, Lin Xin embarked on an unusual path of Shenhao\u2019s counterattack!", "rating": 3.893939393939394, "updated": "3\u00a0days, 3\u00a0hours", "count": 1, "recommendation": 0, "saved": false, "reviews": [], "age": "3\u00a0days"}, {"id": 7445, "url": "/manga/after-the-school-belle-dumped-me-i-became-a-martial-arts-god/", "title": "After the School Belle Dumped Me, I Became a Martial Arts God", "cover": "https://imgsrv5.com/avatar/288x412/media/manga_covers/after-the-school-belle-dumped-me-i-became-a-martial-arts-god.jpg", "status": "Ongoing", "chapters": "140", "genres": ["Action", "Adventure", "Fantasy", "Manhua"], "description": "Fang Yi transmigrated into a new world, only to be dumped by his school belle girlfriend right after arriving. He thought it was just the beginning of a clich\u00e9 urban romance story\u2026 Until the system warned him: \u201cSpiritual energy will awaken in one year. The world will face great upheaval. The apocalypse is coming.\u201d\r\n\r\n\u201cWith a system by my side, why should I be afraid of anything?\u201d", "rating": 4.150197628458498, "updated": "4\u00a0days", "count": 0, "recommendation": null, "saved": false, "reviews": [], "age": "4\u00a0days"}, {"id": 3524, "url": "/manga/the-exiled-reincarnated-heavy-knight-is-unrivaled-in-game-knowledge/", "title": "The Exiled Reincarnated Heavy Knight Is Unrivaled In Game Knowledge", "cover": "https://imgsrv5.com/avatar/288x412/media/manga_covers/the-exiled-reincarnated-heavy-knight-is-unrivaled-in-game-knowledge.jpg", "status": "Ongoing", "chapters": "189", "genres": ["Suggestive", "Action", "Adventure", "Isekai", "Fantasy"], "description": "\u201cYou good-for-nothing bastard. You are the son of a Sword Saint, yet you dare pull such a defective Class!?\u201d\r\n\r\nDuring the\u3008Divine Blessing Ceremony\u3009of the 15-year-old Elma who came from a lineage of Sword Saints, he had manifested a commonly deemed defective class known as the Heavy Knight. He had been deprived of his position as the next head of the Edvan Household and was then exiled. The Heavy Knight class had an unbalanced status and useless skills, to top it off, it was even said to be a class cowardly and indolent people have.\r\nBut, Elma knew better\u2014that this world was the world of the game he had used to play before\u2014and that the Heavy ", "rating": 4.03125, "updated": "20\u00a0hours, 55\u00a0minutes", "count": 0, "recommendation": null, "saved": false, "reviews": [], "age": "20\u00a0hours"}, {"id": 7154, "url": "/manga/martial-evolution-start-by-awakening-the-king-of-monsters/", "title": "Martial Evolution: Start by Awakening the King of Monsters", "cover": "https://imgsrv5.com/avatar/288x412/media/manga_covers/Q8z7KW.webp", "status": "Ongoing", "chapters": "169", "genres": ["Action", "Fantasy", "Manhua"], "description": "A youth named Yi He is reborn into the world of powerful Martial arts and awakens the King of Monsters with the strongest bloodline!", "rating": 4.1838235294117645, "updated": "2\u00a0months", "count": 0, "recommendation": null, "saved": false, "reviews": [], "age": "2\u00a0months"}, {"id": 7486, "url": "/manga/awakening-the-purple-thunder-at-the-beginning/", "title": "Awakening the Purple Thunder at the Beginning", "cover": "https://imgsrv5.com/avatar/288x412/media/manga_covers/awakening-the-purple-thunder-at-the-beginning.webp", "status": "Ongoing", "chapters": "110", "genres": ["Action", "Adventure", "Fantasy", "Manhua"], "description": "In the world of Blue Star, fierce beasts are rampant. Everyone can awaken superpowers and have the opportunity to become a strong man and dominate the world! However, Xu Jingming, who traveled through time, only had E-level superpowers. Fortunately, the Deep Blue System appeared, and the E-level weak electric superpower was upgraded to S-level Purple Thunder! Killing fierce beasts will earn you superpower points! Superpower points -1500000, Purple Thunder will evolve! SSS-level Chaos Thunder! Thus, the legend of Xu Jingming was left on Blue Star.", "rating": 4.1216730038022815, "updated": "1\u00a0day, 11\u00a0hours", "count": 0, "recommendation": null, "saved": false, "reviews": [], "age": "1\u00a0day"}, {"id": 6803, "url": "/manga/god-level-assassin-im-the-shadow/", "title": "God-level Assassin, I\u2019m the Shadow", "cover": "https://imgsrv5.com/avatar/288x412/media/manga_covers/god-level-assassin-im-the-shadow.webp", "status": "Ongoing", "chapters": "165", "genres": ["Action", "Fantasy", "Martial Arts", "Manhua"], "description": "Not Provided", "rating": 4.1092715231788075, "updated": "5\u00a0days, 6\u00a0hours", "count": 1, "recommendation": 100, "saved": false, "reviews": [], "age": "5\u00a0days"}, {"id": 4984, "url": "/manga/pick-me-up/", "title": "Pick Me Up", "cover": "https://imgsrv5.com/avatar/288x412/media/manga_covers/pick-me-up.png", "status": "Ongoing", "chapters": "233", "genres": ["Manhwa", "Action"], "description": "In the mobile gacha game infamous for its atrocious difficulty, ,\r\nthe Master ranked 5th in the world, 'Loki', loses consciousness while raiding the Dungeon.\r\n\r\n'What? I'm a game character now?'\r\n\r\nAfter waking up, 'Loki' realizes he has turned into a Level 1, 1-Star Hero\u2014'Han Yslat'.\r\nTo return to Earth, he must lead the newbie Master and heroes and clear the 100th floor of the Dungeon!\r\n\r\n'You messed with the wrong guy.'\r\n\r\nThis is the story of hard carrying by Master Loki who never accepts even a single defeat.", "rating": 4.444767441860465, "updated": "4\u00a0days, 21\u00a0hours", "count": 2, "recommendation": 100, "saved": false, "reviews": [], "age": "4\u00a0days"}, {"id": 7803, "url": "/manga/raising-villains-the-right-way/", "title": "Raising Villains the Right Way", "cover": "https://imgsrv5.com/avatar/288x412/media/manga_covers/01K88JRW127VSQXJ8QH1CH3TW7-optimized.webp", "status": "Ongoing", "chapters": "67", "genres": ["Action", "Adventure", "Comedy", "Fantasy", "Shounen", "Villain", "Manhwa"], "description": "I, a corporate slave, ended up possessing the body of a noble inside a game, but I\u2019m supposed to be an extra fated to be killed by the future villains?\r\n\r\nNo way. I\u2019ll reform those brats and live out my noble life in peace!\r\n\r\nTo stop the young villains from turning evil, I sponsored them and helped them overcome their harsh circumstances, and they all grew up to be admirable, upstanding, perfectly normal individuals as a result.\r\n\r\nAnd that\u2019s how I ended up becoming the final boss of the kingdom...\r\n\r\n\u2026Wait, what?", "rating": 4.6438631790744465, "updated": "3\u00a0days, 17\u00a0hours", "count": 6, "recommendation": 100, "saved": false, "reviews": [], "age": "3\u00a0days"}], "page": 1, "pages": 298, "total": 7132, "feed": [{"b": {"id": 7923, "url": "/manga/w8kd-drawing-romance/", "title": "Drawing Romance", "cover": "https://imgsrv5.com/avatar/288x412/media/manga_covers/afc6fca7-344d-4bb9-9bc9-fc2399ceb4a5.jpg", "status": "Ongoing", "chapters": "255", "genres": ["Comedy", "Romance", "Shoujo", "Manhwa"], "description": "Chan-woo finds it difficult talking to Sul-hee, who seems to be always angry about something. However, what he says to her actually makes her heartbeat like crazy! A sweet, romantic story of a young couple\u2019s first love! Sagak Romance / \uc0ac\uac01\uc0ac\uac01 \ub85c\ub9e8\uc2a4 / Drawing Romance (Official)", "rating": 4.9411764705882355, "updated": "1\u00a0year", "count": 1, "recommendation": 100, "saved": false, "reviews": []}, "r": {"id": 364, "name": "ireadallofmartialpeak", "body": "I\u2019ve read the whole thing and if you like slow burn then this is it, little to no fan service and just a cute yet enduring storyline where the ML has a little bit of a dark past and a FL with so much love she wants to give and the ML is just the person, though I wish they started dating sooner so we could see more lovey dovey moments. All in all I highly recommend this full colored romance story.", "v": 0, "ch": 255, "spoiler": false}}, {"b": {"id": 8592, "url": "/manga/sibk-this-life-is-a-10th-circle-archmage/", "title": "This Life Is a 10th Circle Archmage", "cover": "https://imgsrv5.com/avatar/288x412/media/manga_covers/MLgv0a.png", "status": "Ongoing", "chapters": "21", "genres": ["Shounen", "Action", "Fantasy", "Long Strip", "Full Color", "Manhwa"], "description": "Leonard Felix, the continent\u2019s top close-combat mage who relies on heavy fists over casting spells, falls in battle while failing to prevent the destruction of the world. Reborn as the youngest genius mage, he enrolls in the academy with a vow to save the world this time around. As he encounters forgotten prodigies and unravels hidden conspiracies, he uncovers a shocking truth: the world\u2019s apocalypse was no natural disaster, but a meticulously engineered scheme. Armed with this knowledge and his powerful strikes, Leonard sets out to expose the mastermind behind the cataclysm and crush their plans once and for all.\n\n**Original Webtoon:**   \n[N", "rating": 4.407407407407407, "updated": "1\u00a0day, 2\u00a0hours", "count": 2, "recommendation": 0, "saved": false, "reviews": []}, "r": {"id": 363, "name": "\ua9c1\ud80c\ude88\ud808\udd9c\u0f3a\ud81a\udd0d\u0f12 \ud835\udd7e\ud835\udd99\ud835\udd86\ud835\udd92\ud835\udd8e\ud835\udd93\ud835\udd86 \u003E \ud835\udfd4\ud835\udd74\ud835\udd93\ud835\udd88\ud835\udd8d \u0f12\ud81a\udd0d\u0f3b\ud808\udd9c\ud80c\ude89\ua9c2 \ud83d\udd0b\ud83d\udd25\ud83d\uddff", "body": "\u2726 MANHWA REVIEW \u2726\n\n\ud83d\udcd6 Description:So It is reincarnation type story of an archmage.After getting reincarnated he somehow gains 3 circles at once in his 9 yr old strategies to the academy fight other academy bastards aura farms etc.But the story is really too much basic and predictable yk the usual story in hundreds of rebirth manhwas.I know the author is just doing this for time pass and conclude it soon.\n\n\u2b50 Rating:6/10\n\n\ud83d\udcda Plot:Too much basic, common all over the place.Weakly explained power system.5/10\n\n\ud83d\udcdd Story:5/10\n\n\ud83c\udfa8 Art:6/10(decent but not every panel)\n\n\ud83d\udd2e Potential:7/10\n\n\ud83d\udcad Verdict:Waste of time not recommendable will not get u hooked up.Just time pass shi", "v": 1, "ch": 21, "spoiler": false}}, {"b": {"id": 3284, "url": "/manga/sovereign-of-judgement/", "title": "Sovereign of Judgement", "cover": "https://imgsrv5.com/avatar/288x412/media/manga_covers/sovereign-of-judgement.jpeg", "status": "Ongoing", "chapters": "76", "genres": ["Manhwa", "Action", "Crime", "Mystery", "School Life", "Thriller"], "description": "On an ordinary afternoon, Ring suddenly appeared in the middle of the classroom. If you want to live, you have to climb up the ring and kill your classmates. A brutal slaughtering game that simultaneously tests human fighting power across the globe begins.", "rating": 4.2, "updated": "3\u00a0years, 9\u00a0months", "count": 1, "recommendation": 100, "saved": false, "reviews": []}, "r": {"id": 362, "name": "Hmm Monarch", "body": "Whole series from the first page is filled with blood a very good one if you are tired of kind heart weak trash mc do try this one 9/10", "v": 0, "ch": 76, "spoiler": false}}, {"b": {"id": 7803, "url": "/manga/raising-villains-the-right-way/", "title": "Raising Villains the Right Way", "cover": "https://imgsrv5.com/avatar/288x412/media/manga_covers/01K88JRW127VSQXJ8QH1CH3TW7-optimized.webp", "status": "Ongoing", "chapters": "67", "genres": ["Action", "Adventure", "Comedy", "Fantasy", "Shounen", "Villain", "Manhwa"], "description": "I, a corporate slave, ended up possessing the body of a noble inside a game, but I\u2019m supposed to be an extra fated to be killed by the future villains?\r\n\r\nNo way. I\u2019ll reform those brats and live out my noble life in peace!\r\n\r\nTo stop the young villains from turning evil, I sponsored them and helped them overcome their harsh circumstances, and they all grew up to be admirable, upstanding, perfectly normal individuals as a result.\r\n\r\nAnd that\u2019s how I ended up becoming the final boss of the kingdom...\r\n\r\n\u2026Wait, what?", "rating": 4.6438631790744465, "updated": "3\u00a0days, 17\u00a0hours", "count": 6, "recommendation": 100, "saved": false, "reviews": []}, "r": {"id": 360, "name": "chaosxpeace", "body": "One of the funniest manhwa I from my all bookmarks, after greatest estate devloper \ud83d\ude02 . It also have great art style.", "v": 0, "ch": 67, "spoiler": false}}, {"b": {"id": 4560, "url": "/manga/helmut-the-forsaken-child/", "title": "Helmut: The Forsaken Child", "cover": "https://imgsrv5.com/avatar/288x412/media/manga_covers/helmut-the-forsaken-child.png", "status": "Ongoing", "chapters": "146", "genres": ["Action", "Adventure", "Fantasy", "Shounen", "Manhwa"], "description": "[By the studio that brought you ]\r\n\r\nHelmut was a child who had been abandoned in the Magic Beast Forest at birth.\r\nRaised by Magic Beasts, the first human that he met was the Sword Saint Darien.\r\nLittle did Helmut know that the chance encounter would soon shake the foundation of his fate\u2026\r\n\r\n\u201cGrow stronger If you want to get out of here.\u201d\r\n\r\nThe boy who\u2019d lived like a beast was thrown into the human world!\r\nHe possessed overwhelming swordsmanship, outstanding looks and sharp intelligence, but there was one thing he lacked: humanity.\r\n\r\nI am no longer prey. I am now a predator!", "rating": 4.007692307692308, "updated": "2\u00a0days, 20\u00a0hours", "count": 2, "recommendation": 50, "saved": false, "reviews": []}, "r": {"id": 359, "name": "slinghott_yt official", "body": "Milking too much, story isn't bad, MC is likeable but every other side character is trash, they will milk you by annoying you with something, and milking it for 20 chapters, then solve it, very bad indeed.\n\nAlso, tooooo much yappp", "v": 2, "ch": 146, "spoiler": false}}, {"b": {"id": 8104, "url": "/manga/wtc0-doomsday-smuggler-i-trade-spicy-strips-for-gold-bars/", "title": "Doomsday Smuggler: I Trade Spicy Strips for Gold Bars", "cover": "https://imgsrv5.com/avatar/288x412/media/manga_covers/1vZyGJ.png", "status": "Ongoing", "chapters": "92", "genres": ["Action", "Long Strip", "Manhua"], "description": "In the apocalypse, the smuggler reigns, and spicy strips are king! While other people\u2019s online snack orders go wrong, Chen Yang receives a \u201cbonus\u201d ring that lets him travel to a wasteland world. In the real world he\u2019s a boss; in the ruined world he becomes an overlord. As others are still struggling just to survive, he\u2019s already using spicy strips to trade for technology and climbing straight to the peak of life.", "rating": 4.108433734939759, "updated": "1\u00a0day, 18\u00a0hours", "count": 2, "recommendation": 0, "saved": false, "reviews": []}, "r": {"id": 358, "name": "xnux", "body": "AI slop\nIt's honestly really bad.\nThe consistency of the building is off and it keeps changing, even though it's still on the same page.\n\nThere are a lot of color differences, even on his face and hands.", "v": 2, "ch": 1, "spoiler": false}}, {"b": {"id": 8837, "url": "/manga/4tda-the-academy-veteran-breaks-the-game/", "title": "The Academy Veteran Breaks the Game", "cover": "https://imgsrv5.com/avatar/288x412/media/manga_covers/155d66f0344f1d695731c0a4884f62dc0ab97dad.jpg", "status": "Ongoing", "chapters": "13", "genres": ["Manhwa"], "description": "N/A", "rating": 0, "updated": "21\u00a0hours, 13\u00a0minutes", "count": 1, "recommendation": 100, "saved": false, "reviews": []}, "r": {"id": 357, "name": "Hmm Monarch", "body": "\"The Academy Veteran Breaks the Game\" is a nice academy based manhwa 8/10 for having good story and character development except for mc being weak no back log", "v": 0, "ch": 13, "spoiler": false}}, {"b": {"id": 8836, "url": "/manga/cmpe-building-a-harem-with-the-strange-tales-illustrated-compendium/", "title": "Building a Harem with the Strange Tales Illustrated Compendium", "cover": "https://imgsrv5.com/avatar/288x412/media/manga_covers/012108bd9284fc00cda5e5147ef6e585843d5b31.jpg", "status": "Ongoing", "chapters": "0", "genres": ["Action", "Fantasy", "Manhua"], "description": "The reincarnated King of Hell, Yan Jun, descends into the mortal world to undergo tribulations, taking on the identity of Lin Ye, a fortune teller. He must accumulate 1,750 merits before he can reclaim control of the Underworld. However, before his tribulation is even halfway complete, ghosts and monsters begin appearing across the human world, while errors in the Book of Life and Death throw the balance of life and death into chaos, threatening to plunge the Underworld into disorder.", "rating": 0, "updated": "21\u00a0hours, 22\u00a0minutes", "count": 1, "recommendation": 0, "saved": false, "reviews": []}, "r": {"id": 356, "name": "lowL", "body": "idk idk idk idk idk idk idk idk idk idk idk idk idk idk idk idkidk idk idk idk idk idk idk idkidk idk idk idk idk idk idk idkidk idk idk idk idk idk idk idk idk idk idk idk idk idk idk idkidk idk idk idk idk idk idk idk idk idk idk idk idk idk idk idk idk idk idk idk idk idk idkidk idk idk idk idk idk idk idkidk idk idk idk idk idk idk idkidk idk idk idk idk idk idk idkidk idk idk idk idk idk idk idkidk idk idk idk idk idk idk idkidk idk idk idk idk idk idk idk idk idk idk idk idk idk idk idkidk idk idk idk idk idk idk idkidk idk idk idk idk idk idk idkidk idk idk idk idk idk idk idk idk idk idk idk idk idk idk idkidk idk idk idk idk idk idk idk idk idk idk idk idk idk idk idk idk idk idk idk idk idk idkidk idk idk idk idk idk idk idkidk idk idk idk idk idk idk idkidk idk idk idk idk idk idk idkidk idk idk idk idk idk idk idkidk idk idk idk idk idk idk idkidk idk idk idk idk idk idk idk idk idk idk idk idk idk idk idkidk idk idk idk idk idk idk idkidk idk idk idk idk idk idk idkidk idk idk idk idk idk idk idk idk idk idk idk idk idk idk idkidk idk idk idk idk idk idk idk idk idk idk idk idk idk idk idk idk idk idk idk idk idk idkidk idk idk idk idk idk idk idkidk idk idk idk idk idk idk idkidk idk idk idk idk idk idk idkidk idk idk idk idk idk idk idkidk idk idk idk idk idk idk idkidk idk idk idk idk idk idk idk idk idk idk idk idk idk idk idkidk idk idk idk idk idk idk idkidk idk idk idk idk idk idk idkidk idk idk idk idk idk idk idk idk idk idk idk idk idk idk idkidk idk idk idk idk idk idk idk idk idk idk idk idk idk idk idk idk idk idk idk idk idk idkidk idk idk idk idk idk idk idkidk idk idk idk idk idk idk idkidk idk idk idk idk idk idk idkidk idk idk idk idk idk idk idkidk idk idk idk idk idk idk idkidk idk idk idk idk idk idk idk idk idk idk idk idk idk idk idkidk idk idk idk idk idk idk idkidk idk idk idk idk idk idk idkidk idk idk idk idk idk idk idk idk idk idk idk idk idk idk idkidk idk idk idk idk idk idk idk idk idk idk idk idk idk idk idk idk idk idk idk idk idk idkidk idk idk idk idk idk idk idkidk idk idk idk idk idk idk idkidk idk idk idk idk idk idk idkidk idk idk idk idk idk idk idkidk idk idk idk idk idk idk idkidk idk idk idk idk idk idk idk idk idk idk idk idk idk idk idkidk idk idk idk idk idk idk idkidk idk idk idk idk idk idk idkidk idk idk idk idk idk idk idk idk idk idk idk idk idk idk idkidk idk idk idk idk idk idk idk idk idk idk idk idk idk idk idk idk idk idk idk idk idk idkidk idk idk idk idk idk idk idkidk idk idk idk idk idk idk idkidk idk idk idk idk idk idk idkidk idk idk idk idk idk idk idkidk idk idk idk idk idk idk idkidk idk idk idk idk idk idk idk idk idk idk idk idk idk idk idkidk idk idk idk idk idk idk idkidk idk idk idk idk idk idk idkidk idk idk idk idk idk idk idk idk idk idk idk idk idk idk idkidk idk idk idk idk idk idk idk idk idk idk idk idk idk idk idk idk idk idk idk idk idk idkidk idk idk idk idk idk idk idkidk idk idk idk idk idk idk idkidk idk idk idk idk idk idk idkidk idk idk idk idk idk", "v": 1, "ch": 0, "spoiler": false}}, {"b": {"id": 8670, "url": "/manga/logging-out-is-too-hard/", "title": "Logging Out Is Too Hard", "cover": "https://imgsrv5.com/avatar/288x412/media/manga_covers/8ac7d1d8-2885-4659-9f8b-45080ef5e53c.webp", "status": "Ongoing", "chapters": "26", "genres": ["Manhwa"], "description": "Woojin Kim is trapped inside the virtual reality game Evil Tale, and his very existence in the real world has been completely erased. After enduring endless despair, a \"Logout\" window finally appears! But pressing it does not send him home\u2014it thrusts him 50 years into the future, landing him in a ruined, apocalyptic version of the game world!\r\n\r\nDuring a deadly monster raid, the heroic swordsman Raul sacrifices himself, allowing Woojin to absorb the soul of the ancient divine beast Sarvandin. Instantly, Woojin is forcibly logged back into the past game world with a new, absolute quest: \"If you want a true logout, prevent the destruction of th", "rating": 4.420289855072464, "updated": "6\u00a0days, 20\u00a0hours", "count": 1, "recommendation": 100, "saved": false, "reviews": []}, "r": {"id": 355, "name": "Astyr Necromancer King (\u00b0\u30ee\u00b0)", "body": "THE REVIEWER IS HERE ITS PRETTY GOOD LIKE FROM 0 TO 10 I THOUGHT HE'S SOME COWARD BUT AFTER MEETING ANG GAINING RAUL ESSENCE HE GAIN SOME CONFIDENCE AND BECOME COOL ALSO HE CANT LOG OUT THATS ALL TRY IT AND SEE FOR URSELF", "v": 0, "ch": 26, "spoiler": false}}, {"b": {"id": 5682, "url": "/manga/warrior-grandpa-and-supreme-granddaughter/", "title": "WARRIOR GRANDPA AND SUPREME GRANDDAUGHTER", "cover": "https://imgsrv5.com/avatar/288x412/media/manga_covers/warrior-grandpa-and-supreme-granddaughter.webp", "status": "Ongoing", "chapters": "132", "genres": ["Action", "Adaptation", "Comedy", "Martial Arts", "Murim", "Manhwa"], "description": "Just when Liu Jinshan thought he could die without regrets, his family was annihilated! As a result, he became determined to live just so that he could see his only surviving granddaughter, Liu Seol, reach adulthood. As he struggled to raise her and train her with his aging body, Liu Seol, who was born with the talent of a supreme martial artist, grew up much faster than he thought she would. \"Don't worry, Grandpa, I'll protect you from now on!\"", "rating": 3.98989898989899, "updated": "1\u00a0day, 2\u00a0hours", "count": 1, "recommendation": 100, "saved": false, "reviews": []}, "r": {"id": 354, "name": "Astyr Necromancer King (\u00b0\u30ee\u00b0)", "body": "its good but the only thing i hate is that grandpa is so weak he need to train more more", "v": 0, "ch": 132, "spoiler": false}}, {"b": {"id": 3748, "url": "/manga/top-tier-providence-secretly-cultivate-for-a-thousand-years/", "title": "Top Tier Providence: Secretly Cultivate for a Thousand Years", "cover": "https://imgsrv5.com/avatar/288x412/media/manga_covers/top-tier-123-preo.jpg", "status": "Ongoing", "chapters": "292", "genres": ["Action", "Adventure", "Comedy", "Fantasy", "Harem", "Manhua", "Martial Arts"], "description": "Being reincarnated in a cultivation world, Han Jue realizes that he can live his life like a video game. He con reroll his cultivation potential and connate providence. In pursuit of longevity, Han Jue decides to cultivate in a low-profile manner. A thousand years later, generations of cultivators have become history. That is when the immortals start cleansing the mortal world. Han Jue can no longer hide and must do something about it. Then he realizes, immortals aren\u2019t that powerful after all\u2026", "rating": 4.509433962264151, "updated": "2\u00a0days, 17\u00a0hours", "count": 9, "recommendation": 100, "saved": false, "reviews": []}, "r": {"id": 353, "name": "quack0001", "body": "This such a no-brainer recommendation, it's funnny, it's not boring or confusing, even when the things don't go the way you wanted, this things at least have a good amount of charm, as it were. And this a big enough manhua that you can search the names in case you have also trouble to recall Chinese names. Please devs/adms  change in some way the (Inconsistent art), because (Playful art shifts) it's the same thing but in a good way", "v": 0, "ch": 292, "spoiler": false}}, {"b": {"id": 8596, "url": "/manga/d083-i-became-a-martial-arts-god-s-youngest-son/", "title": "I Became a Martial Arts God's Youngest Son", "cover": "https://imgsrv5.com/avatar/288x412/media/manga_covers/qY05OR.png", "status": "Ongoing", "chapters": "20", "genres": ["Shounen", "Action", "Fantasy", "Long Strip", "Full Color", "Manhwa"], "description": "**Original Webtoon**\n[Naver Webtoon](https://comic.naver.com/webtoon/list?titleId=855342), [Naver Series](https://series.naver.com/comic/detail.series?productNo=14736582)", "rating": 4.444444444444445, "updated": "1\u00a0day, 8\u00a0hours", "count": 2, "recommendation": 100, "saved": false, "reviews": []}, "r": {"id": 350, "name": "dayana", "body": "It was one of my favorite mangas, and if you read mangas in the Mori genre, you definitely shouldn't miss this one. I highly recommend it.", "v": 0, "ch": 10, "spoiler": false}}], "signed_in": false, "links": [[1, "?page=1\u0026sort=popular_weekly\u0026safe_mode=1"], [2, "?page=2\u0026sort=popular_weekly\u0026safe_mode=1"], [3, "?page=3\u0026sort=popular_weekly\u0026safe_mode=1"], [4, "?page=4\u0026sort=popular_weekly\u0026safe_mode=1"], [5, "?page=5\u0026sort=popular_weekly\u0026safe_mode=1"]], "prev": "", "next": "?page=2\u0026sort=popular_weekly\u0026safe_mode=1"}</script>
+<main role="main"><article id="explore" class="container">
+<section class="browse-comics"><div class="container">
+<div class="browse-title"><h1 class="section-title">Browse <em>Comics</em></h1>
+<button id="random" disabled><i class="fas fa-dice"></i> Surprise me</button></div>
+<section id="picks" aria-label="Reader reviews">
+<div class="shelf-title"><h2><i class="fas fa-comment-dots"></i> Reader reviews</h2>
+<button id="reviewed" type="button">Reviewed titles</button>
+<div class="review-nav" role="group" aria-label="Review navigation"><button type="button" id="prevReview" aria-controls="quotes" aria-label="Previous review"><svg aria-hidden="true" viewBox="0 0 42 25"><path d="M0 13 26 9 21 1 42 11 20 24 26 15 0 13ZM5 8 21 5 23 8ZM9 18 24 16 22 19Z"/></svg></button>
+<button type="button" id="nextReview" aria-controls="quotes" aria-label="Next review"><svg aria-hidden="true" viewBox="0 0 42 25"><path d="M0 13 26 9 21 1 42 11 20 24 26 15 0 13ZM5 8 21 5 23 8ZM9 18 24 16 22 19Z"/></svg></button></div></div>
+<div id="quotes" aria-live="polite"><button class="quote" type="button">
+<img src="https://imgsrv5.com/avatar/288x412/media/manga_covers/afc6fca7-344d-4bb9-9bc9-fc2399ceb4a5.jpg" alt="">
+<span class="quote-copy"><strong>Drawing Romance</strong>
+<span class="snippet">I’ve read the whole thing and if you like slow burn then this is it, little to no fan service and just a cute yet enduring storyline where the ML has a little bit of a dark past and a FL with so much love she wants to give and the ML is just the person, though I wish they started dating sooner so we could see more lovey dovey moments. All in all I highly recommend this full colored romance story.</span>
+<span class="byline"><span class="verdict v0"><i class="material-icons" aria-hidden="true">thumb_up</i>Recommended</span><span>Ch. 255</span></span></span>
+</button><button class="quote" type="button">
+<img src="https://imgsrv5.com/avatar/288x412/media/manga_covers/MLgv0a.png" alt="">
+<span class="quote-copy"><strong>This Life Is a 10th Circle Archmage</strong>
+<span class="snippet">✦ MANHWA REVIEW ✦
+
+📖 Description:So It is reincarnation type story of an archmage.After getting reincarnated he somehow gains 3 circles at once in his 9 yr old strategies to the academy fight other academy bastards aura farms etc.But the story is really too much basic and predictable yk the usual story in hundreds of rebirth manhwas.I know the author is just doing this for time pass and conclude it soon.
+
+⭐ Rating:6/10
+
+📚 Plot:Too much basic, common all over the place.Weakly explained power system.5/10
+
+📝 Story:5/10
+
+🎨 Art:6/10(decent but not every panel)
+
+🔮 Potential:7/10
+
+💭 Verdict:Waste of time not recommendable will not get u hooked up.Just time pass shi</span>
+<span class="byline"><span class="verdict v1"><i class="material-icons" aria-hidden="true">remove_circle_outline</i>Mixed</span><span>Ch. 21</span></span></span>
+</button><button class="quote" type="button">
+<img src="https://imgsrv5.com/avatar/288x412/media/manga_covers/sovereign-of-judgement.jpeg" alt="">
+<span class="quote-copy"><strong>Sovereign of Judgement</strong>
+<span class="snippet">Whole series from the first page is filled with blood a very good one if you are tired of kind heart weak trash mc do try this one 9/10</span>
+<span class="byline"><span class="verdict v0"><i class="material-icons" aria-hidden="true">thumb_up</i>Recommended</span><span>Ch. 76</span></span></span>
+</button>
+</div>
+</section>
+<form action="" class="browse-filters" id="browse-filters-form" method="GET"><input type="hidden" name="csrfmiddlewaretoken" value="oQrJ5s7WdlIRuux7y31VMaOxYoXBxRHnECURcjgkwKWcqtLz8jXgIm4D5GZoHORg">
+<div class="browse-filters__top-row">
+<div class="bf-group bf-group--search">
+<label class="bf-label" for="query">Search</label>
+<div class="bf-search-input-wrap">
+<input class="bf-input" id="query" name="q" placeholder="Search comics…" type="search" value="">
+<button aria-label="Search" class="bf-icon-btn" id="search-btn" type="button">
+<i class="fas fa-search"></i>
+</button>
+</div>
+</div>
+<div class="bf-group">
+<label class="bf-label" for="status">Status</label>
+<select class="bf-select" id="status" name="status">
+<option value="">All statuses</option>
+<option value="Ongoing">Ongoing</option>
+<option value="Completed">Completed</option>
+<option value="Hiatus">Hiatus</option>
+</select>
+</div>
+<div class="bf-group">
+<label class="bf-label" for="format">Type</label>
+<select class="bf-select" id="format" name="type">
+<option value="">All types</option>
+<option value="Manga">Manga</option>
+<option value="Manhwa">Manhwa</option>
+<option value="Manhua">Manhua</option>
+<option value="Webtoon">Webtoon</option>
+</select>
+</div>
+<div class="bf-group">
+<label class="bf-label" for="sort">Sort by</label>
+<select class="bf-select" id="sort" name="sort"></select>
+</div>
+
+<select class="bf-select" id="recommendation" aria-label="Minimum percentage of readers who recommend" title="Percentage of reviews marked Recommended">
+<option value="">Reviews %</option>
+<option value="0">Any reviews</option>
+<option value="50">Reviews 50%+</option>
+<option value="60">Reviews 60%+</option>
+<option value="70">Reviews 70%+</option>
+<option value="75">Reviews 75%+</option>
+<option value="80">Reviews 80%+</option>
+<option value="85">Reviews 85%+</option>
+<option value="90">Reviews 90%+</option>
+<option value="95">Reviews 95%+</option>
+<option value="100">Reviews 100%</option>
+</select>
+<button aria-controls="filters" aria-expanded="false" class="bf-advanced-toggle" data-collapsed="true" id="open" aria-label="Filters" type="button"><i class="fas fa-sliders-h"></i> Filters </button>
+</div>
+<div hidden="" id="filters">
+<div class="bf-actions-right">
+<label class="bf-switch">
+<input checked="" id="safe-mode" name="safe_mode" type="checkbox">
+<span class="bf-switch-slider"></span>
+<span>Hide NSFW</span>
+</label>
+<button class="bf-reset-btn" id="reset" type="button">
+                    Reset
+                </button>
+</div>
+<div class="af-group">
+<div class="chip-row"><strong class="af-title">Genres</strong>
+<button class="chip" id="include" type="button">+ Include</button><button class="chip" id="exclude" type="button">− Exclude</button></div>
+<div class="chip-row" id="genres"></div><button class="bf-advanced-toggle" id="more" type="button"></button></div>
+<div class="extras">
+<input class="bf-input" id="inkTags" aria-label="Include tags" placeholder="Include tags">
+<input class="bf-input" id="inkExclude" aria-label="Exclude tags" placeholder="Exclude tags">
+<label><input type="checkbox" id="inkLong"> 50+ chapters</label>
+<label><input type="checkbox" id="inkRecent"> Updated in 6 months</label>
+</div><div class="limits">
+<label class="bf-group"><span class="bf-label">Min chapters</span><input class="bf-input" id="low" min="0" placeholder="Any" type="number"/></label>
+<label class="bf-group"><span class="bf-label">Max chapters</span><input class="bf-input" id="high" min="0" placeholder="Any" type="number"/></label>
+<label class="bf-group"><span class="bf-label">Min rating</span><select class="bf-select" id="rating"><option value="0">Any</option><option value="3.5">3.5+</option><option value="4">4+</option><option value="4.5">4.5+</option></select></label>
+</div><button class="bf-reset-btn" id="apply" type="button"></button>
+</div></form>
+<div id="chips" class="chip-row" aria-label="Active filters"></div>
+<div class="toolbar"><span class="stat-item"><i class="fas fa-book-open"></i><span id="total" aria-live="polite"></span></span><button id="clearAll" type="button" aria-label="Clear all filters" hidden><i class="fas fa-undo-alt"></i> Clear</button><div id="sorts"></div>
+
+<button id="saved" aria-label="Show bookmarks" title="Bookmarks"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 1H21L19 23 11.5 17 3 23ZM7 3.5 18.4 3.5 17 18 11.7 14 5.6 18Z"/></svg><span> Saved</span></button>
+<div class="view-switch" role="group" aria-label="Results layout"><button id="grid" aria-label="Grid view"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M2 2H10L6 14H2ZM12.5 2H22V9H10.2ZM2 16H5.3L3.3 22H2ZM9.5 11H15V22H5.8ZM17 11H22V22H17Z"/></svg></button>
+<button id="list" aria-label="List view"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 2H10L9 11H2ZM12 3H24L23.7 5.5H11.7ZM11.4 7.5H20L19.7 10H11ZM2 13H9L8 22H1ZM11 14H23L22.7 16.5H10.7ZM10.4 18.5H19L18.7 21H10Z"/></svg></button></div></div>
+<div id="books" aria-busy="false" class="comics-grid novel-list" tabindex="-1" role="region" aria-label="Comic results"><article class="comic-card novel-item"><a class="book list-body" href="/manga/apex-future-martial-arts2/" target="_self" title="Logging 10,000 Years into the Future (Apex Future Martial Arts)">
+<span class="cover comic-card__cover novel-cover"><img src="https://imgsrv5.com/avatar/288x412/media/manga_covers/apex-future-martial-arts.jpg" alt=""><span class="score" title="Star rating"><i class="material-icons" aria-hidden="true">star</i>3.8</span></span>
+<span class="comic-card__content"><span class="name comic-card__title novel-title">Logging 10,000 Years into the Future (Apex Future Martial Arts)</span><span class="meta comic-card__meta novel-stats"><span aria-label="Ongoing" title="Ongoing" class="dot "></span>Ch. 378 &nbsp;&#183;&nbsp; 4 days ago</span>
+<span class="desc comic-card__description">At the beginning of the martial dao, abnormal beasts invaded the world. Humanity’s martials had to retreat in defeat time and time again. Lu Sheng transmigrates to that time, but in his dreams he enters a world 10 000 years later. The foundational body refining method from 10k years in the future is several thousand times more effective than the current one. Then there’s the breathing method, body refining pill formula, and sacred martial law from 10k years later… Despite developing martial arts for 10k years, humanity was annihilated! Their martial arts civilization reached the apex, and yet there was no one left to inherit it. Except Lu She</span></span></a>
+<button class="review-link" aria-label="Read reviews for Logging 10,000 Years into the Future (Apex Future Martial Arts)"><span class="approval negative"><i class="material-icons" aria-hidden="true">thumb_up</i>14%</span><span class="review-count">7 reviews<i class="material-icons" aria-hidden="true">chevron_right</i></span></button><button class="save" aria-label="Save Logging 10,000 Years into the Future (Apex Future Martial Arts)"></button></article><article class="comic-card novel-item"><a class="book list-body" href="/manga/catastrophic-necromancer/" target="_self" title="Catastrophic Necromancer">
+<span class="cover comic-card__cover novel-cover"><img src="https://imgsrv5.com/avatar/288x412/media/manga_covers/catarophic-necromancer.png" alt=""><span class="score" title="Star rating"><i class="material-icons" aria-hidden="true">star</i>4.2</span></span>
+<span class="comic-card__content"><span class="name comic-card__title novel-title">Catastrophic Necromancer</span><span class="meta comic-card__meta novel-stats"><span aria-label="Ongoing" title="Ongoing" class="dot "></span>Ch. 333 &nbsp;&#183;&nbsp; 19 hours ago</span>
+<span class="desc comic-card__description">The game has emerged into reality, the rules of the world have been turned upside down and humanity has entered the era of becoming players with the world set as a game stage. The only way to become a player is by leveling up to become stronger! The only way to rise to the top of the world! On the day of world fusion Lin Moyue chose to take on the sole hidden class, Necromancer. From then on, Lin Moyue would not die until his summoned creatures died out. &quot;I sit on the throne of bones as the God of the dead and walk between life and death.&quot; &quot;I am a walking catastrophe!&quot;</span></span></a>
+<button class="review-link" aria-label="Read reviews for Catastrophic Necromancer"><span class="approval positive"><i class="material-icons" aria-hidden="true">thumb_up</i>75%</span><span class="review-count">8 reviews<i class="material-icons" aria-hidden="true">chevron_right</i></span></button><button class="save" aria-label="Save Catastrophic Necromancer"></button></article><article class="comic-card novel-item"><a class="book list-body" href="/manga/the-regressed-mercenarys-machinations/" target="_self" title="The Regressed Mercenary&#x27;s Machinations">
+<span class="cover comic-card__cover novel-cover"><img src="https://imgsrv5.com/avatar/288x412/media/manga_covers/01J8FFNN5BR0T6NF6PVTRKJ29M-optimized.webp" alt=""><span class="score" title="Star rating"><i class="material-icons" aria-hidden="true">star</i>4.6</span></span>
+<span class="comic-card__content"><span class="name comic-card__title novel-title">The Regressed Mercenary&#x27;s Machinations</span><span class="meta comic-card__meta novel-stats"><span aria-label="Ongoing" title="Ongoing" class="dot "></span>Ch. 119 &nbsp;&#183;&nbsp; 6 days ago</span>
+<span class="desc comic-card__description">Ghislain Perdium, the Mercenary King and one of the continent&#x27;s top seven, started a great war in an attempt to avenge his fallen family.
+
+His plans of revenge were going smoothly until he was slain by Idun, who he had never expected to make an appearance. Ghislain thought he died, but he woke up as a younger version of himself from before the fall of his household.
+
+With this second chance, he decided to fix all the wrong pieces of the puzzle and avoid making the same mistakes he did in his past life!</span></span></a>
+<button class="review-link" aria-label="Read reviews for The Regressed Mercenary&#x27;s Machinations"><span class="approval positive"><i class="material-icons" aria-hidden="true">thumb_up</i>100%</span><span class="review-count">5 reviews<i class="material-icons" aria-hidden="true">chevron_right</i></span></button><button class="save" aria-label="Save The Regressed Mercenary&#x27;s Machinations"></button></article><article class="comic-card novel-item"><a class="book list-body" href="/manga/my-gift-lvl-9999-unlimited-gacha/" target="_self" title="My Gift LVL 9999 Unlimited Gacha">
+<span class="cover comic-card__cover novel-cover"><img src="https://imgsrv5.com/avatar/288x412/media/manga_covers/5c88c8fabd27390d2e73411840f71a65633e7279_681_1000_355548.jpeg" alt=""><span class="score" title="Star rating"><i class="material-icons" aria-hidden="true">star</i>3.6</span></span>
+<span class="comic-card__content"><span class="name comic-card__title novel-title">My Gift LVL 9999 Unlimited Gacha</span><span class="meta comic-card__meta novel-stats"><span aria-label="Ongoing" title="Ongoing" class="dot "></span>Ch. 223 &nbsp;&#183;&nbsp; 2 days ago</span>
+<span class="desc comic-card__description">Not Provided.</span></span></a>
+<button class="save" aria-label="Save My Gift LVL 9999 Unlimited Gacha"></button></article><article class="comic-card novel-item"><a class="book list-body" href="/manga/infinite-evolution-starting-from-zero/" target="_self" title="Infinite Evolution Starting from Zero">
+<span class="cover comic-card__cover novel-cover"><img src="https://imgsrv5.com/avatar/288x412/media/manga_covers/4kOQKx.webp" alt=""><span class="score" title="Star rating"><i class="material-icons" aria-hidden="true">star</i>3.9</span></span>
+<span class="comic-card__content"><span class="name comic-card__title novel-title">Infinite Evolution Starting from Zero</span><span class="meta comic-card__meta novel-stats"><span aria-label="Ongoing" title="Ongoing" class="dot "></span>Ch. 154 &nbsp;&#183;&nbsp; 3 days ago</span>
+<span class="desc comic-card__description">Exhausting all waste and decline, breaking the limits. Innate talent of a celestial being, a top scholar at the peak. Multiple forms, transcending evolution. Reborn, starting from zero, infinite evolution.</span></span></a>
+<button class="review-link" aria-label="Read reviews for Infinite Evolution Starting from Zero"><span class="approval negative"><i class="material-icons" aria-hidden="true">thumb_up</i>0%</span><span class="review-count">1 review<i class="material-icons" aria-hidden="true">chevron_right</i></span></button><button class="save" aria-label="Save Infinite Evolution Starting from Zero"></button></article><article class="comic-card novel-item"><a class="book list-body" href="/manga/top-tier-providence-secretly-cultivate-for-a-thousand-years/" target="_self" title="Top Tier Providence: Secretly Cultivate for a Thousand Years">
+<span class="cover comic-card__cover novel-cover"><img src="https://imgsrv5.com/avatar/288x412/media/manga_covers/top-tier-123-preo.jpg" alt=""><span class="score" title="Star rating"><i class="material-icons" aria-hidden="true">star</i>4.5</span></span>
+<span class="comic-card__content"><span class="name comic-card__title novel-title">Top Tier Providence: Secretly Cultivate for a Thousand Years</span><span class="meta comic-card__meta novel-stats"><span aria-label="Ongoing" title="Ongoing" class="dot "></span>Ch. 292 &nbsp;&#183;&nbsp; 2 days ago</span>
+<span class="desc comic-card__description">Being reincarnated in a cultivation world, Han Jue realizes that he can live his life like a video game. He con reroll his cultivation potential and connate providence. In pursuit of longevity, Han Jue decides to cultivate in a low-profile manner. A thousand years later, generations of cultivators have become history. That is when the immortals start cleansing the mortal world. Han Jue can no longer hide and must do something about it. Then he realizes, immortals aren’t that powerful after all…</span></span></a>
+<button class="review-link" aria-label="Read reviews for Top Tier Providence: Secretly Cultivate for a Thousand Years"><span class="approval positive"><i class="material-icons" aria-hidden="true">thumb_up</i>100%</span><span class="review-count">9 reviews<i class="material-icons" aria-hidden="true">chevron_right</i></span></button><button class="save" aria-label="Save Top Tier Providence: Secretly Cultivate for a Thousand Years"></button></article><article class="comic-card novel-item"><a class="book list-body" href="/manga/eternally-regressing-knight/" target="_self" title="Eternally Regressing Knight">
+<span class="cover comic-card__cover novel-cover"><img src="https://imgsrv5.com/avatar/288x412/media/manga_covers/sa.jpg" alt=""><span class="score" title="Star rating"><i class="material-icons" aria-hidden="true">star</i>4.7</span></span>
+<span class="comic-card__content"><span class="name comic-card__title novel-title">Eternally Regressing Knight</span><span class="meta comic-card__meta novel-stats"><span aria-label="Ongoing" title="Ongoing" class="dot "></span>Ch. 112 &nbsp;&#183;&nbsp; 2 weeks ago</span>
+<span class="desc comic-card__description">“You’re a genius.” Those words he heard as a child were poison. Encrid dreamed of becoming a knight, but he soon realized it was futile. “You want to live by the sword with that level of skill?” Some laughed at him. “Just give up.” Some advised him against it. Despite that, his dream remained steadfast. He slept less, ran more, and trained harder. One day, he died, having been stabbed in the neck. Encrid opened his eyes again to “today’s” morning.</span></span></a>
+<button class="review-link" aria-label="Read reviews for Eternally Regressing Knight"><span class="approval positive"><i class="material-icons" aria-hidden="true">thumb_up</i>100%</span><span class="review-count">7 reviews<i class="material-icons" aria-hidden="true">chevron_right</i></span></button><button class="save" aria-label="Save Eternally Regressing Knight"></button></article><article class="comic-card novel-item"><a class="book list-body" href="/manga/return-of-the-first-patriarch/" target="_self" title="Return of the First Patriarch: The Strongest Reincarnates into His Descendant 1000 Years Later">
+<span class="cover comic-card__cover novel-cover"><img src="https://imgsrv5.com/avatar/288x412/media/manga_covers/cover_x2-1-193x278.jpeg" alt=""><span class="score" title="Star rating"><i class="material-icons" aria-hidden="true">star</i>4.1</span></span>
+<span class="comic-card__content"><span class="name comic-card__title novel-title">Return of the First Patriarch: The Strongest Reincarnates into His Descendant 1000 Years Later</span><span class="meta comic-card__meta novel-stats"><span aria-label="Ongoing" title="Ongoing" class="dot "></span>Ch. 71 &nbsp;&#183;&nbsp; 5 days ago</span>
+<span class="desc comic-card__description">Gilphas Eldragon, the founding patriarch of the Eldragon family, dedicated his entire life to the pursuit of absolute strength. In search of eternal combat, he consumed a legendary fruit rumored to grant immortality under the protection of the divine dragon. Yet the rumor was false—Gilphas aged, and in the end, passed away in his son’s arms. Or so it seemed. When he next opened his eyes, Gilphas found himself reborn a thousand years later as Zeke Eldragon, heir to his own bloodline. But the world had changed: the Eldragon clan now thrived under a ruthless creed of survival of the fittest, and a new threat known as the “Chaos” loomed over huma</span></span></a>
+<button class="review-link" aria-label="Read reviews for Return of the First Patriarch: The Strongest Reincarnates into His Descendant 1000 Years Later"><span class="approval mixed"><i class="material-icons" aria-hidden="true">thumb_up</i>50%</span><span class="review-count">2 reviews<i class="material-icons" aria-hidden="true">chevron_right</i></span></button><button class="save" aria-label="Save Return of the First Patriarch: The Strongest Reincarnates into His Descendant 1000 Years Later"></button></article><article class="comic-card novel-item"><a class="book list-body" href="/manga/god-of-martial-arts-orignal/" target="_self" title="God of Martial Arts (Original Translation)">
+<span class="cover comic-card__cover novel-cover"><img src="https://imgsrv5.com/avatar/288x412/media/manga_covers/7NgB-m.jpg" alt=""><span class="score" title="Star rating"><i class="material-icons" aria-hidden="true">star</i>3.6</span></span>
+<span class="comic-card__content"><span class="name comic-card__title novel-title">God of Martial Arts (Original Translation)</span><span class="meta comic-card__meta novel-stats"><span aria-label="Ongoing" title="Ongoing" class="dot "></span>Ch. 1275 &nbsp;&#183;&nbsp; 1 day ago</span>
+<span class="desc comic-card__description">Original Translation of the manhua, This is released weekly and currently ahead of the fan made translations
+
+
+Chapter 456 =  154.3 
+
+Chapter 441 =  147.3
+
+
+In this world, respect is earned with martial arts.
+
+Weak martial artists have strengths of tens of thousands of pounds, capable of cracking boulders. And the strong ones can cut off rivers and split mountains.
+
+There are even martial kings who know everything and can travel across the universe.
+
+Martial art decides your fate as well as your life and death. The weak is humiliated while the strong looks down on the world. This is a a world where the strong bullies the weak.
+</span></span></a>
+<button class="save" aria-label="Save God of Martial Arts (Original Translation)"></button></article><article class="comic-card novel-item"><a class="book list-body" href="/manga/my-disciples-are-all-big-villains/" target="_self" title="My Disciples Are All Big Villains">
+<span class="cover comic-card__cover novel-cover"><img src="https://imgsrv5.com/avatar/288x412/media/manga_covers/my-disciples-are-all-big-villains.png" alt=""><span class="score" title="Star rating"><i class="material-icons" aria-hidden="true">star</i>4.4</span></span>
+<span class="comic-card__content"><span class="name comic-card__title novel-title">My Disciples Are All Big Villains</span><span class="meta comic-card__meta novel-stats"><span aria-label="Ongoing" title="Ongoing" class="dot "></span>Ch. 600 &nbsp;&#183;&nbsp; 2 days ago</span>
+<span class="desc comic-card__description">Lu Zhou woke up and became the world’s most powerful demonic patriarch, along with nine evil disciples who shocked the world. The first disciple has tens of thousands of demons under his command, and the second apprentice. Sword Demon will kill if he disagrees.. Without any cultivation, how to rescue these villains?</span></span></a>
+<button class="review-link" aria-label="Read reviews for My Disciples Are All Big Villains"><span class="approval positive"><i class="material-icons" aria-hidden="true">thumb_up</i>100%</span><span class="review-count">1 review<i class="material-icons" aria-hidden="true">chevron_right</i></span></button><button class="save" aria-label="Save My Disciples Are All Big Villains"></button></article><article class="comic-card novel-item"><a class="book list-body" href="/manga/regressed-life-of-the-sword-clans-ignoble-reincarnator/" target="_self" title="Regressing As The Reincarnated Bastard Of The Sword Clan">
+<span class="cover comic-card__cover novel-cover"><img src="https://imgsrv5.com/avatar/288x412/media/manga_covers/YgEJNM-m.jpg" alt=""><span class="score" title="Star rating"><i class="material-icons" aria-hidden="true">star</i>4.1</span></span>
+<span class="comic-card__content"><span class="name comic-card__title novel-title">Regressing As The Reincarnated Bastard Of The Sword Clan</span><span class="meta comic-card__meta novel-stats"><span aria-label="Ongoing" title="Ongoing" class="dot "></span>Ch. 124 &nbsp;&#183;&nbsp; 2 weeks ago</span>
+<span class="desc comic-card__description">회귀검가의 서자가 사는 법,
+Regressing as the Reincarnated Bastard of the Sword Clan,
+How to Survive as the Bastard of the Regression Sword Clan
+
+Theo, the young master of the powerful Ragnar family, worked tirelessly but lacked the talent to break the chains of his bloodline,
+ultimately being pushed out of the competition for the throne.
+However, even as a powerless young master, his brothers sought to eliminate him, and he was betrayed by his own mentor. In the end, Theo lost everything and faced his death.
+In his final moments, filled with regret over all his life choices, the unbelievable happened: he experienced a ‘rebirth.
+“This life will b</span></span></a>
+<button class="review-link" aria-label="Read reviews for Regressing As The Reincarnated Bastard Of The Sword Clan"><span class="approval positive"><i class="material-icons" aria-hidden="true">thumb_up</i>100%</span><span class="review-count">1 review<i class="material-icons" aria-hidden="true">chevron_right</i></span></button><button class="save" aria-label="Save Regressing As The Reincarnated Bastard Of The Sword Clan"></button></article><article class="comic-card novel-item"><a class="book list-body" href="/manga/evolution-begins-with-a-big-tree/" target="_self" title="Evolution Begins With A Big Tree">
+<span class="cover comic-card__cover novel-cover"><img src="https://imgsrv5.com/avatar/288x412/media/manga_covers/cong-da-shu-kaishi-de-jinhua.png" alt=""><span class="score" title="Star rating"><i class="material-icons" aria-hidden="true">star</i>4.0</span></span>
+<span class="comic-card__content"><span class="name comic-card__title novel-title">Evolution Begins With A Big Tree</span><span class="meta comic-card__meta novel-stats"><span aria-label="Ongoing" title="Ongoing" class="dot "></span>Ch. 548 &nbsp;&#183;&nbsp; 1 week ago</span>
+<span class="desc comic-card__description">Reborned as a willow tree! ? Resurrection of spiritual energy, rise of all things. The reborn willow has also embarked on the path of evolution. It can evolve infinitely, is it “divine power” or “curse”?</span></span></a>
+<button class="review-link" aria-label="Read reviews for Evolution Begins With A Big Tree"><span class="approval mixed"><i class="material-icons" aria-hidden="true">thumb_up</i>50%</span><span class="review-count">2 reviews<i class="material-icons" aria-hidden="true">chevron_right</i></span></button><button class="save" aria-label="Save Evolution Begins With A Big Tree"></button></article><article class="comic-card novel-item"><a class="book list-body" href="/manga/star-embracing-swordmaster-frjzo/" target="_self" title="Star-Embracing Swordmaster">
+<span class="cover comic-card__cover novel-cover"><img src="https://imgsrv5.com/avatar/288x412/media/manga_covers/replicate-prediction-a3ai4qjb7x7g4xoeyaxxzpau3u.webp" alt=""><span class="score" title="Star rating"><i class="material-icons" aria-hidden="true">star</i>4.7</span></span>
+<span class="comic-card__content"><span class="name comic-card__title novel-title">Star-Embracing Swordmaster</span><span class="meta comic-card__meta novel-stats"><span aria-label="Ongoing" title="Ongoing" class="dot "></span>Ch. 151 &nbsp;&#183;&nbsp; 5 days ago</span>
+<span class="desc comic-card__description">Vlad was a vagrant child of the slums who always admired knights. After an incident where he was struck by black lightning, he began hearing a voice. A knight of blue moonlight appeared one day, and Vlad’s back-alley life was turned upside down… Even an obscure star that does not shine in the highest peaks of the night sky is still a star if it wishes to shine.</span></span></a>
+<button class="save" aria-label="Save Star-Embracing Swordmaster"></button></article><article class="comic-card novel-item"><a class="book list-body" href="/manga/murim-login/" target="_self" title="Murim Login">
+<span class="cover comic-card__cover novel-cover"><img src="https://imgsrv5.com/avatar/288x412/media/manga_covers/854669655_29393509203671855_6886954002404884693_n.png" alt=""><span class="score" title="Star rating"><i class="material-icons" aria-hidden="true">star</i>4.6</span></span>
+<span class="comic-card__content"><span class="name comic-card__title novel-title">Murim Login</span><span class="meta comic-card__meta novel-stats"><span aria-label="Ongoing" title="Ongoing" class="dot "></span>Ch. 258 &nbsp;&#183;&nbsp; 2 days ago</span>
+<span class="desc comic-card__description">An era where hunters thrive on hunting monsters that come from Gates. Jin Tae-Kyung is a low-rank hunter who picks up a VR machine, and accidentally logs into the game, which is set in the world of Martial Arts. After many ups and downs, Tae-Kyung is able to escape this world. The strength and skills, which he received in the Murim were able to be carried over back to the real world. This allows him to continue making a living a hunter… but he decides to return back to the world of Murim, out of care for his NPC friends.
+</span></span></a>
+<button class="review-link" aria-label="Read reviews for Murim Login"><span class="approval positive"><i class="material-icons" aria-hidden="true">thumb_up</i>100%</span><span class="review-count">4 reviews<i class="material-icons" aria-hidden="true">chevron_right</i></span></button><button class="save" aria-label="Save Murim Login"></button></article><article class="comic-card novel-item"><a class="book list-body" href="/manga/full-time-awakening/" target="_self" title="Full-Time Awakening">
+<span class="cover comic-card__cover novel-cover"><img src="https://imgsrv5.com/avatar/288x412/media/manga_covers/full-time-awakening.webp" alt=""><span class="score" title="Star rating"><i class="material-icons" aria-hidden="true">star</i>3.7</span></span>
+<span class="comic-card__content"><span class="name comic-card__title novel-title">Full-Time Awakening</span><span class="meta comic-card__meta novel-stats"><span aria-label="Ongoing" title="Ongoing" class="dot "></span>Ch. 178 &nbsp;&#183;&nbsp; 22 hours ago</span>
+<span class="desc comic-card__description">As the captain of the Divine Legion and the strongest Awakener, Bai Yi is betrayed by a comrade, witnessing all his teammates die before his eyes. Only then does he realize he has always been a pawn of those in power. Having lost everything, he is reborn 20 years ago, back to his middle school days before awakening.
+
+At that time, his family and teammates are still alive. To save them, to avenge the betrayer, and to overthrow the entire corrupt ruling system, he embarks on a lonely path of strength.</span></span></a>
+<button class="save" aria-label="Save Full-Time Awakening"></button></article><article class="comic-card novel-item"><a class="book list-body" href="/manga/the-eternal-supreme/" target="_self" title="The Eternal Supreme">
+<span class="cover comic-card__cover novel-cover"><img src="https://imgsrv5.com/avatar/288x412/media/manga_covers/ET.jpg" alt=""><span class="score" title="Star rating"><i class="material-icons" aria-hidden="true">star</i>4.2</span></span>
+<span class="comic-card__content"><span class="name comic-card__title novel-title">The Eternal Supreme</span><span class="meta comic-card__meta novel-stats"><span aria-label="Ongoing" title="Ongoing" class="dot "></span>Ch. 596 &nbsp;&#183;&nbsp; 11 hours ago</span>
+<span class="desc comic-card__description">One of the Conferred Martial Emperors, Gu Feiyang, passed away in the Tiandang Mountains and was reincarnated 15 years later as Li Yunxiao of the State of Tianshui, embarking on a heaven-defying journey against the innumerable geniuses of the time. The nine levels of the Martial Art; the Divine Realms of the ten quarters. From then on, the whole world fell into chaos!</span></span></a>
+<button class="review-link" aria-label="Read reviews for The Eternal Supreme"><span class="approval positive"><i class="material-icons" aria-hidden="true">thumb_up</i>100%</span><span class="review-count">2 reviews<i class="material-icons" aria-hidden="true">chevron_right</i></span></button><button class="save" aria-label="Save The Eternal Supreme"></button></article><article class="comic-card novel-item"><a class="book list-body" href="/manga/after-improperly-licking-a-dog-i-became-a-billionaire/" target="_self" title="After Improperly Licking a Dog, I Became a Billionaire">
+<span class="cover comic-card__cover novel-cover"><img src="https://imgsrv5.com/avatar/288x412/media/manga_covers/after-improperly-licking-a-dog-i-became-a-billionaire.webp" alt=""><span class="score" title="Star rating"><i class="material-icons" aria-hidden="true">star</i>3.9</span></span>
+<span class="comic-card__content"><span class="name comic-card__title novel-title">After Improperly Licking a Dog, I Became a Billionaire</span><span class="meta comic-card__meta novel-stats"><span aria-label="Ongoing" title="Ongoing" class="dot "></span>Ch. 360 &nbsp;&#183;&nbsp; 3 days ago</span>
+<span class="desc comic-card__description">Read Manhua After Improperly Licking a Dog, I Became a Billionaire English complete and new in NewManhua. We provide Comic, Manhua, Manhwa that you can read online for free.
+
+After Improperly Licking a Dog, I Became a Billionaire Summary
+Lin Xinben was an ordinary licking dog. After being dumped, he got the Shenhao system, and he got trillions at the beginning! The bad thing is that this money can only be spent on girls! No way, in order to spend the money, Lin Xin embarked on an unusual path of Shenhao’s counterattack!</span></span></a>
+<button class="review-link" aria-label="Read reviews for After Improperly Licking a Dog, I Became a Billionaire"><span class="approval negative"><i class="material-icons" aria-hidden="true">thumb_up</i>0%</span><span class="review-count">1 review<i class="material-icons" aria-hidden="true">chevron_right</i></span></button><button class="save" aria-label="Save After Improperly Licking a Dog, I Became a Billionaire"></button></article><article class="comic-card novel-item"><a class="book list-body" href="/manga/after-the-school-belle-dumped-me-i-became-a-martial-arts-god/" target="_self" title="After the School Belle Dumped Me, I Became a Martial Arts God">
+<span class="cover comic-card__cover novel-cover"><img src="https://imgsrv5.com/avatar/288x412/media/manga_covers/after-the-school-belle-dumped-me-i-became-a-martial-arts-god.jpg" alt=""><span class="score" title="Star rating"><i class="material-icons" aria-hidden="true">star</i>4.2</span></span>
+<span class="comic-card__content"><span class="name comic-card__title novel-title">After the School Belle Dumped Me, I Became a Martial Arts God</span><span class="meta comic-card__meta novel-stats"><span aria-label="Ongoing" title="Ongoing" class="dot "></span>Ch. 140 &nbsp;&#183;&nbsp; 4 days ago</span>
+<span class="desc comic-card__description">Fang Yi transmigrated into a new world, only to be dumped by his school belle girlfriend right after arriving. He thought it was just the beginning of a cliché urban romance story… Until the system warned him: “Spiritual energy will awaken in one year. The world will face great upheaval. The apocalypse is coming.”
+
+“With a system by my side, why should I be afraid of anything?”</span></span></a>
+<button class="save" aria-label="Save After the School Belle Dumped Me, I Became a Martial Arts God"></button></article><article class="comic-card novel-item"><a class="book list-body" href="/manga/the-exiled-reincarnated-heavy-knight-is-unrivaled-in-game-knowledge/" target="_self" title="The Exiled Reincarnated Heavy Knight Is Unrivaled In Game Knowledge">
+<span class="cover comic-card__cover novel-cover"><img src="https://imgsrv5.com/avatar/288x412/media/manga_covers/the-exiled-reincarnated-heavy-knight-is-unrivaled-in-game-knowledge.jpg" alt=""><span class="score" title="Star rating"><i class="material-icons" aria-hidden="true">star</i>4.0</span></span>
+<span class="comic-card__content"><span class="name comic-card__title novel-title">The Exiled Reincarnated Heavy Knight Is Unrivaled In Game Knowledge</span><span class="meta comic-card__meta novel-stats"><span aria-label="Ongoing" title="Ongoing" class="dot "></span>Ch. 189 &nbsp;&#183;&nbsp; 20 hours ago</span>
+<span class="desc comic-card__description">“You good-for-nothing bastard. You are the son of a Sword Saint, yet you dare pull such a defective Class!?”
+
+During the〈Divine Blessing Ceremony〉of the 15-year-old Elma who came from a lineage of Sword Saints, he had manifested a commonly deemed defective class known as the Heavy Knight. He had been deprived of his position as the next head of the Edvan Household and was then exiled. The Heavy Knight class had an unbalanced status and useless skills, to top it off, it was even said to be a class cowardly and indolent people have.
+But, Elma knew better—that this world was the world of the game he had used to play before—and that the Heavy </span></span></a>
+<button class="save" aria-label="Save The Exiled Reincarnated Heavy Knight Is Unrivaled In Game Knowledge"></button></article><article class="comic-card novel-item"><a class="book list-body" href="/manga/martial-evolution-start-by-awakening-the-king-of-monsters/" target="_self" title="Martial Evolution: Start by Awakening the King of Monsters">
+<span class="cover comic-card__cover novel-cover"><img src="https://imgsrv5.com/avatar/288x412/media/manga_covers/Q8z7KW.webp" alt=""><span class="score" title="Star rating"><i class="material-icons" aria-hidden="true">star</i>4.2</span></span>
+<span class="comic-card__content"><span class="name comic-card__title novel-title">Martial Evolution: Start by Awakening the King of Monsters</span><span class="meta comic-card__meta novel-stats"><span aria-label="Ongoing" title="Ongoing" class="dot "></span>Ch. 169 &nbsp;&#183;&nbsp; 2 months ago</span>
+<span class="desc comic-card__description">A youth named Yi He is reborn into the world of powerful Martial arts and awakens the King of Monsters with the strongest bloodline!</span></span></a>
+<button class="save" aria-label="Save Martial Evolution: Start by Awakening the King of Monsters"></button></article><article class="comic-card novel-item"><a class="book list-body" href="/manga/awakening-the-purple-thunder-at-the-beginning/" target="_self" title="Awakening the Purple Thunder at the Beginning">
+<span class="cover comic-card__cover novel-cover"><img src="https://imgsrv5.com/avatar/288x412/media/manga_covers/awakening-the-purple-thunder-at-the-beginning.webp" alt=""><span class="score" title="Star rating"><i class="material-icons" aria-hidden="true">star</i>4.1</span></span>
+<span class="comic-card__content"><span class="name comic-card__title novel-title">Awakening the Purple Thunder at the Beginning</span><span class="meta comic-card__meta novel-stats"><span aria-label="Ongoing" title="Ongoing" class="dot "></span>Ch. 110 &nbsp;&#183;&nbsp; 1 day ago</span>
+<span class="desc comic-card__description">In the world of Blue Star, fierce beasts are rampant. Everyone can awaken superpowers and have the opportunity to become a strong man and dominate the world! However, Xu Jingming, who traveled through time, only had E-level superpowers. Fortunately, the Deep Blue System appeared, and the E-level weak electric superpower was upgraded to S-level Purple Thunder! Killing fierce beasts will earn you superpower points! Superpower points -1500000, Purple Thunder will evolve! SSS-level Chaos Thunder! Thus, the legend of Xu Jingming was left on Blue Star.</span></span></a>
+<button class="save" aria-label="Save Awakening the Purple Thunder at the Beginning"></button></article><article class="comic-card novel-item"><a class="book list-body" href="/manga/god-level-assassin-im-the-shadow/" target="_self" title="God-level Assassin, I’m the Shadow">
+<span class="cover comic-card__cover novel-cover"><img src="https://imgsrv5.com/avatar/288x412/media/manga_covers/god-level-assassin-im-the-shadow.webp" alt=""><span class="score" title="Star rating"><i class="material-icons" aria-hidden="true">star</i>4.1</span></span>
+<span class="comic-card__content"><span class="name comic-card__title novel-title">God-level Assassin, I’m the Shadow</span><span class="meta comic-card__meta novel-stats"><span aria-label="Ongoing" title="Ongoing" class="dot "></span>Ch. 165 &nbsp;&#183;&nbsp; 5 days ago</span>
+<span class="desc comic-card__description">Not Provided</span></span></a>
+<button class="review-link" aria-label="Read reviews for God-level Assassin, I’m the Shadow"><span class="approval positive"><i class="material-icons" aria-hidden="true">thumb_up</i>100%</span><span class="review-count">1 review<i class="material-icons" aria-hidden="true">chevron_right</i></span></button><button class="save" aria-label="Save God-level Assassin, I’m the Shadow"></button></article><article class="comic-card novel-item"><a class="book list-body" href="/manga/pick-me-up/" target="_self" title="Pick Me Up">
+<span class="cover comic-card__cover novel-cover"><img src="https://imgsrv5.com/avatar/288x412/media/manga_covers/pick-me-up.png" alt=""><span class="score" title="Star rating"><i class="material-icons" aria-hidden="true">star</i>4.4</span></span>
+<span class="comic-card__content"><span class="name comic-card__title novel-title">Pick Me Up</span><span class="meta comic-card__meta novel-stats"><span aria-label="Ongoing" title="Ongoing" class="dot "></span>Ch. 233 &nbsp;&#183;&nbsp; 4 days ago</span>
+<span class="desc comic-card__description">In the mobile gacha game infamous for its atrocious difficulty, ,
+the Master ranked 5th in the world, &#x27;Loki&#x27;, loses consciousness while raiding the Dungeon.
+
+&#x27;What? I&#x27;m a game character now?&#x27;
+
+After waking up, &#x27;Loki&#x27; realizes he has turned into a Level 1, 1-Star Hero—&#x27;Han Yslat&#x27;.
+To return to Earth, he must lead the newbie Master and heroes and clear the 100th floor of the Dungeon!
+
+&#x27;You messed with the wrong guy.&#x27;
+
+This is the story of hard carrying by Master Loki who never accepts even a single defeat.</span></span></a>
+<button class="review-link" aria-label="Read reviews for Pick Me Up"><span class="approval positive"><i class="material-icons" aria-hidden="true">thumb_up</i>100%</span><span class="review-count">2 reviews<i class="material-icons" aria-hidden="true">chevron_right</i></span></button><button class="save" aria-label="Save Pick Me Up"></button></article><article class="comic-card novel-item"><a class="book list-body" href="/manga/raising-villains-the-right-way/" target="_self" title="Raising Villains the Right Way">
+<span class="cover comic-card__cover novel-cover"><img src="https://imgsrv5.com/avatar/288x412/media/manga_covers/01K88JRW127VSQXJ8QH1CH3TW7-optimized.webp" alt=""><span class="score" title="Star rating"><i class="material-icons" aria-hidden="true">star</i>4.6</span></span>
+<span class="comic-card__content"><span class="name comic-card__title novel-title">Raising Villains the Right Way</span><span class="meta comic-card__meta novel-stats"><span aria-label="Ongoing" title="Ongoing" class="dot "></span>Ch. 67 &nbsp;&#183;&nbsp; 3 days ago</span>
+<span class="desc comic-card__description">I, a corporate slave, ended up possessing the body of a noble inside a game, but I’m supposed to be an extra fated to be killed by the future villains?
+
+No way. I’ll reform those brats and live out my noble life in peace!
+
+To stop the young villains from turning evil, I sponsored them and helped them overcome their harsh circumstances, and they all grew up to be admirable, upstanding, perfectly normal individuals as a result.
+
+And that’s how I ended up becoming the final boss of the kingdom...
+
+…Wait, what?</span></span></a>
+<button class="review-link" aria-label="Read reviews for Raising Villains the Right Way"><span class="approval positive"><i class="material-icons" aria-hidden="true">thumb_up</i>100%</span><span class="review-count">6 reviews<i class="material-icons" aria-hidden="true">chevron_right</i></span></button><button class="save" aria-label="Save Raising Villains the Right Way"></button></article>
+</div><div id="pages" role="navigation" aria-label="Comic pages">
+
+<a href="?page=1&amp;sort=popular_weekly&amp;safe_mode=1" aria-current="page">1</a><a href="?page=2&amp;sort=popular_weekly&amp;safe_mode=1">2</a><a href="?page=3&amp;sort=popular_weekly&amp;safe_mode=1">3</a><a href="?page=4&amp;sort=popular_weekly&amp;safe_mode=1">4</a><a href="?page=5&amp;sort=popular_weekly&amp;safe_mode=1">5</a>
+<a href="?page=2&amp;sort=popular_weekly&amp;safe_mode=1" class="step" aria-label="Next page"><svg viewBox="0 0 42 25" aria-hidden="true"><path fill="currentColor" d="M0 13 26 9 21 1 42 11 20 24 26 15 0 13ZM5 8 21 5 23 8ZM9 18 24 16 22 19Z"/></svg>
+<span>Next</span></a>
+
+</div>
+</div></section></article></main>
+<dialog id="detail"></dialog>
+
+
+
+
+
+
+
+<script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.13.10/dist/cdn.min.js">
+</script>
+
+<footer translate="no">
+<div class="wrapper">
+<div class="col logo">
+<img class="footer-logo" src="/static/img/logo_200x200.png" alt="logo-footer">
+<span class="copyright">2026 mgeko.cc</span>
+</div>
+
+<nav class="col links">
+<ul>
+
+
+<li>
+<a href="/privacy-policy">Privacy Policy</a>
+</li>
+
+<li>
+  <a href="/terms-and-conditions">Terms and conditions</a>
+  </li>
+
+<li>
+<a href="javascript:alert('Please *whois* search current domain name and email us there.')">Contact Us</a>
+</li>
+
+</ul>
+
+
+
+</nav>
+</div>
+</footer>
+<div id="alertbox_error" class="alertbox">
+<div class="alert-wrapper">
+<div class="alert-body">
+<h6 class="title">Something Wrong!</h6>
+<div class="msg">
+Something Wrong!
+</div>
+</div>
+<button class="closebtn">
+<i class="material-icons">close</i> Close
+</button>
+</div>
+</div>
+<div id="alertbox_question" class="alertbox">
+<div class="alert-wrapper">
+<div class="alert-body">
+<h6 class="title">Something Wrong!</h6>
+<div class="msg">
+Something Wrong!
+</div>
+</div>
+<div class="footer">
+<button class="closebtn">
+<i class="material-icons">close</i> Cancel
+</button>
+<button class="apply">
+<i class="material-icons">check</i> Apply
+</button>
+</div>
+</div>
+</div>
+<script>window.__restoreEventAPIs && window.__restoreEventAPIs();</script>
+<script src="/static/ln/jquery.js"></script>
+
+<script src="/static/ln/ajax.js"></script>
+<script src="/static/ln/sticky.js"></script>
+<script src="/static/ln/app.min.js?v=1acdsd8sdb563asdd64c86232def0e5ed9494e8c48d564e03fcd"></script>
+<script src="/static/ln/new_app.js?v=4"Â async></script>
+<script src="/static/reader-4e426ee151165506.js"></script>
+
+
+<script>(function(){function c(){var b=a.contentDocument||(a.contentWindow&&a.contentWindow.document);if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'a7101a891c3661ee',t:'MTc5ODQ1NjA3MA=='};var l=window.parent.location,o;try{o=new URL(l.origin).origin}catch(e){try{o=new URL(new URL(l.href).origin).origin}catch(e){o=''}}var u='/cdn-cgi/challenge-platform/scripts/jsd/main.js?ray=a7101a891c3661ee',a=document.createElement('script');a.src=o?new URL(u,o).href:u;document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>

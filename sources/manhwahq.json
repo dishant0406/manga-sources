@@ -1,0 +1,95 @@
+{
+  "schema": 1,
+  "id": "manhwahq",
+  "name": "ManhwaHQ",
+  "version": 1,
+  "lang": ["en"],
+  "nsfw": true,
+  "base_url": "https://manhwahq.com",
+  "rate_per_second": 2,
+  "page_size": 24,
+  "popular": {
+    "request": {
+      "url": "{base}/api/local-manga?page={page}&per_page=24&sort=popular"
+    },
+    "format": "json",
+    "rows": "data",
+    "total": "total",
+    "card": {
+      "id": "slug",
+      "title": "title",
+      "cover": "coverCard",
+      "chapters": "chapters"
+    }
+  },
+  "latest": {
+    "request": {
+      "url": "{base}/api/local-manga?page={page}&per_page=24&sort=latest"
+    },
+    "format": "json",
+    "rows": "data",
+    "total": "total",
+    "card": {
+      "id": "slug",
+      "title": "title",
+      "cover": "coverCard",
+      "chapters": "chapters"
+    }
+  },
+  "search": {
+    "request": {
+      "url": "{base}/api/local-manga?page={page}&per_page=24{?&search={term}?}"
+    },
+    "format": "json",
+    "rows": "data",
+    "total": "total",
+    "card": {
+      "id": "slug",
+      "title": "title",
+      "cover": "coverCard",
+      "chapters": "chapters"
+    }
+  },
+  "detail": {
+    "request": {
+      "url": "{base}/api/local-manga?id={id}"
+    },
+    "format": "json",
+    "title": "data.title",
+    "cover": "data.coverCard",
+    "description": "data.synopsis",
+    "authors": "data.authors.*",
+    "tags": "data.genres.*",
+    "status": "data.status"
+  },
+  "chapters": {
+    "request": {
+      "url": "{base}/api/local-manga?id={id}"
+    },
+    "format": "json",
+    "rows": "data.chapters_list",
+    "chapter": {
+      "id": [
+        { "path": "slug" },
+        { "template": "{^.urlCode}-{value}" }
+      ],
+      "number": "chapterNumber",
+      "title": "name",
+      "date": [
+        { "path": "date" },
+        { "date": ["iso"] }
+      ]
+    },
+    "order": "newest-first"
+  },
+  "pages": {
+    "request": {
+      "url": "{base}/title/{series}/{id}"
+    },
+    "images": [
+      { "css": "img[id^='page-']" },
+      { "attr": "src" }
+    ],
+    "reading": "longstrip"
+  }
+}

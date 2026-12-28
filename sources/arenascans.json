@@ -2,14 +2,14 @@
   "schema": 1,
   "id": "arenascans",
   "name": "Arena Scans",
-  "version": 6,
+  "version": 7,
   "lang": ["en"],
   "nsfw": false,
   "base_url": "https://arenascan.com",
   "rate_per_second": 2,
   "popular": {
     "request": {
-      "url": "{base}/manga/page/{page}/?order=popular"
+      "url": "{base}/?order=popular&paged={page}"
     },
     "rows": "div.bsx",
     "next": [{ "css": "a.r" }, "text"],
@@ -20,7 +20,7 @@
         { "regex": "/manga/([^/]+)/?$" }
       ],
       "title": ".tt",
-      "chapters": ".epxs",
+      "chapters": ".epxs, .chfiv .fivchap",
       "cover": [
         { "css": "img.ts-post-image" },
         { "attr": "data-src|data-lazy-src|src" },
@@ -30,7 +30,7 @@
   },
   "latest": {
     "request": {
-      "url": "{base}/manga/page/{page}/?order=update"
+      "url": "{base}/?order=update&paged={page}"
     },
     "rows": "div.bsx",
     "next": [{ "css": "a.r" }, "text"],
@@ -41,7 +41,7 @@
         { "regex": "/manga/([^/]+)/?$" }
       ],
       "title": ".tt",
-      "chapters": ".epxs",
+      "chapters": ".epxs, .chfiv .fivchap",
       "cover": [
         { "css": "img.ts-post-image" },
         { "attr": "data-src|data-lazy-src|src" },
@@ -61,7 +61,7 @@
         { "regex": "/manga/([^/]+)/?$" }
       ],
       "title": ".tt",
-      "chapters": ".epxs",
+      "chapters": ".epxs, .chfiv .fivchap",
       "cover": [
         { "css": "img.ts-post-image" },
         { "attr": "data-src|data-lazy-src|src" },
